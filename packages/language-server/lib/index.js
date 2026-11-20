@@ -6,7 +6,11 @@
  * @import {TextDocument} from 'vscode-languageserver-textdocument'
  */
 
-import {createTextDocument, doHover} from '@mdx-js/language-service'
+import {
+  createTextDocument,
+  doFoldingRanges,
+  doHover
+} from '@mdx-js/language-service'
 import {
   createConnection,
   TextDocuments,
@@ -44,9 +48,8 @@ connection.onInitialize((params) => {
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
-      hoverProvider: {
-        workDoneProgress: false
-      }
+      foldingRangeProvider: true,
+      hoverProvider: true
     }
   }
 })
@@ -60,5 +63,7 @@ connection.onHover(
     doHover(document, event, params.position)
   )
 )
+
+connection.onFoldingRanges(withDocument(doFoldingRanges))
 
 connection.listen()

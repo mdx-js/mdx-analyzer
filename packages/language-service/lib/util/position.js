@@ -1,5 +1,5 @@
 /**
- * @import {Token} from 'micromark-util-types';
+ * @import {Token, Point} from 'micromark-util-types';
  * @import {Position, Range} from 'vscode-languageserver';
  */
 
@@ -46,20 +46,23 @@ export function isAfter(token, position) {
 }
 
 /**
+ * @param {Point} point
+ * @returns {Position}
+ */
+function toPosition(point) {
+  return {
+    line: point.line - 1,
+    character: point.column - 1
+  }
+}
+
+/**
  * @param {Token} token
  * @returns {Range}
  */
 export function toRange(token) {
-  const {end, start} = token
-
   return {
-    start: {
-      line: start.line - 1,
-      character: start.column - 1
-    },
-    end: {
-      line: end.line - 1,
-      character: end.column - 1
-    }
+    start: toPosition(token.start),
+    end: toPosition(token.end)
   }
 }

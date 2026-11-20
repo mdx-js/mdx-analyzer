@@ -1,20 +1,17 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {createTextDocument, doHover} from '@mdx-js/language-service'
+import {doHover} from '@mdx-js/language-service'
 
-const m = createTextDocument()
+import {create} from './test-utils.js'
 
 describe('image', () => {
   test('full URL', () => {
-    const document = m.create(
-      'file:///test.mdx',
-      'mdx',
-      1,
+    const [document, events] = create('file:///test.mdx', [
       '![](https://example.com/image.png)'
-    )
+    ])
 
-    const result = doHover(document, m.getEvents(document), {
+    const result = doHover(document, events, {
       line: 0,
       character: 10
     })
@@ -33,9 +30,9 @@ describe('image', () => {
   })
 
   test('relative', () => {
-    const document = m.create('file:///test.mdx', 'mdx', 1, '![](flowers.jpeg)')
+    const [document, events] = create('file:///test.mdx', ['![](flowers.jpeg)'])
 
-    const result = doHover(document, m.getEvents(document), {
+    const result = doHover(document, events, {
       line: 0,
       character: 10
     })
@@ -53,14 +50,11 @@ describe('image', () => {
   })
 
   test('alt', () => {
-    const document = m.create(
-      'file:///test.mdx',
-      'mdx',
-      1,
+    const [document, events] = create('file:///test.mdx', [
       '![Yoshi](yoshi.png)'
-    )
+    ])
 
-    const result = doHover(document, m.getEvents(document), {
+    const result = doHover(document, events, {
       line: 0,
       character: 10
     })
@@ -78,14 +72,11 @@ describe('image', () => {
   })
 
   test('title', () => {
-    const document = m.create(
-      'file:///test.mdx',
-      'mdx',
-      1,
+    const [document, events] = create('file:///test.mdx', [
       '![](mario.png "Mario")'
-    )
+    ])
 
-    const result = doHover(document, m.getEvents(document), {
+    const result = doHover(document, events, {
       line: 0,
       character: 10
     })
@@ -105,14 +96,11 @@ describe('image', () => {
 
 describe('link', () => {
   test('full URL', () => {
-    const document = m.create(
-      'file:///test.mdx',
-      'mdx',
-      1,
+    const [document, events] = create('file:///test.mdx', [
       '[](https://example.com/favicon.ico)'
-    )
+    ])
 
-    const result = doHover(document, m.getEvents(document), {
+    const result = doHover(document, events, {
       line: 0,
       character: 10
     })

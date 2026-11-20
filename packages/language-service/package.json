@@ -35,28 +35,25 @@
     "test": "npm pack && npm run test-api"
   },
   "dependencies": {
-    "@types/estree": "^1.0.0",
-    "@types/mdast": "^4.0.0",
-    "@types/unist": "^3.0.0",
-    "@volar/language-service": "~2.4.0",
     "acorn": "^8.0.0",
     "acorn-jsx": "^5.0.0",
-    "acorn-loose": "^8.0.0",
-    "estree-util-scope": "^1.0.0",
-    "estree-walker": "^3.0.0",
-    "mdast-util-mdxjs-esm": "^2.0.0",
+    "mdast-util-gfm": "^3.0.0",
     "mdast-util-to-markdown": "^2.0.0",
-    "remark-mdx": "^3.0.0",
-    "remark-parse": "^11.0.0",
-    "unified": "^11.0.0",
+    "micromark": "^4.0.0",
+    "micromark-extension-mdx-expression": "^3.0.0",
+    "micromark-extension-mdx-jsx": "^3.0.0",
+    "micromark-extension-mdx-md": "^2.0.0",
+    "micromark-extension-mdxjs-esm": "^3.0.0",
+    "micromark-util-types": "^2.0.0",
     "unist-util-lsp": "^2.0.0",
     "unist-util-visit-parents": "^6.0.0",
     "vfile-message": "^4.0.0",
+    "vscode-languageserver-types": "^3.0.0",
+    "vscode-languageserver-textdocument": "^1.0.0",
     "vscode-uri": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "remark-frontmatter": "^5.0.0"
+    "@types/node": "^22.0.0"
   },
   "sideEffects": false
 }

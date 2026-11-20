@@ -1,51 +1,64 @@
 #!/usr/bin/env node
 
 /**
- * @import {PluggableList} from 'unified'
+ * @import {Event} from 'micromark-util-types'
+ * @import {TextDocumentIdentifier} from 'vscode-languageserver'
+ * @import {TextDocument} from 'vscode-languageserver-textdocument'
  */
 
-import {
-  createMdxLanguagePlugin,
-  createMdxServicePlugin
-} from '@mdx-js/language-service'
+import {createTextDocument, doHover} from '@mdx-js/language-service'
 import {
   createConnection,
-  createServer,
-  createSimpleProject
-} from '@volar/language-server/node.js'
-import remarkFrontmatter from 'remark-frontmatter'
-import remarkGfm from 'remark-gfm'
-import {create as createMarkdownServicePlugin} from 'volar-service-markdown'
+  TextDocuments,
+  TextDocumentSyncKind
+} from 'vscode-languageserver/node'
 
 process.title = 'mdx-language-server'
 
-/** @type {PluggableList} */
-const defaultPlugins = [[remarkFrontmatter, ['toml', 'yaml']], remarkGfm]
 const connection = createConnection()
-const server = createServer(connection)
+const micromarkDocuments = createTextDocument()
+const documents = new TextDocuments(micromarkDocuments)
+documents.listen(connection)
 
-connection.onInitialize((parameters) =>
-  server.initialize(
-    parameters,
-    createSimpleProject([
-      createMdxLanguagePlugin(defaultPlugins, [], false, 'react')
-    ]),
-    [
-      createMarkdownServicePlugin({
-        getDiagnosticOptions(document, context) {
-          return context.env.getConfiguration?.('mdx.validate')
-        }
-      }),
-      createMdxServicePlugin(connection.workspace)
-    ]
+/**
+ * @template {{textDocument: TextDocumentIdentifier}} Params
+ * @template Returns
+ * @param {(document: TextDocument, events: Event[], params: Params) => Returns} fn
+ * @returns {(params: Params) => Returns | undefined}
+ */
+function withDocument(fn) {
+  return (params) => {
+    const document = documents.get(params.textDocument.uri)
+    if (!document) {
+      return
+    }
+
+    const events = micromarkDocuments.getEvents(document)
+
+    return fn(document, events, params)
+  }
+}
+
+connection.onInitialize((params) => {
+  const asd = params.capabilities
+  return {
+    capabilities: {
+      textDocumentSync: TextDocumentSyncKind.Incremental,
+      hoverProvider: {
+        workDoneProgress: false
+      }
+    }
+  }
+})
+
+connection.onDidChangeConfiguration((params) => {
+  console.log(params.settings)
+})
+
+connection.onHover(
+  withDocument((document, event, params) =>
+    doHover(document, event, params.position)
   )
 )
-
-connection.onInitialized(() => {
-  const extensions = ['mdx']
-
-  server.initialized()
-  server.fileWatcher.watchFiles([`**/*.{${extensions.join(',')}}`])
-})
 
 connection.listen()

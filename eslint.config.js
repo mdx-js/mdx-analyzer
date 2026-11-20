@@ -15,6 +15,12 @@ export default define([
     rules: {
       'no-use-before-define': 'off',
       'no-param-reassign': 'off',
+      'jsdoc/no-blank-blocks': 'off',
+      'jsdoc/require-jsdoc': 'off',
+      'jsdoc/require-param-description': 'off',
+      'jsdoc/require-returns-check': 'off',
+      'jsdoc/require-returns-description': 'off',
+      'jsdoc/require-template-description': 'off',
       'n/hashbang': 'off'
     }
   }

@@ -8,6 +8,7 @@
 
 import {
   createTextDocument,
+  doDefinition,
   doFoldingRanges,
   doHover
 } from '@mdx-js/language-service'
@@ -48,6 +49,7 @@ connection.onInitialize((params) => {
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
+      definitionProvider: true,
       foldingRangeProvider: true,
       hoverProvider: true
     }
@@ -58,12 +60,16 @@ connection.onDidChangeConfiguration((params) => {
   console.log(params.settings)
 })
 
-connection.onHover(
-  withDocument((document, event, params) =>
-    doHover(document, event, params.position)
+connection.onDefinition(
+  withDocument((document, events, params) =>
+    doDefinition(document, events, params.position)
   )
 )
-
 connection.onFoldingRanges(withDocument(doFoldingRanges))
+connection.onHover(
+  withDocument((document, events, params) =>
+    doHover(document, events, params.position)
+  )
+)
 
 connection.listen()

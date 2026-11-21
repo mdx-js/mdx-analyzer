@@ -46,6 +46,15 @@ export function isAfter(token, position) {
 }
 
 /**
+ * @param {Token} token
+ * @param {Position} position
+ * @returns {boolean}
+ */
+export function contains(token, position) {
+  return !isBefore(token, position) && !isAfter(token, position)
+}
+
+/**
  * @param {Point} point
  * @returns {Position}
  */

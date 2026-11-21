@@ -10,7 +10,8 @@ import {
   createTextDocument,
   doDefinition,
   doFoldingRanges,
-  doHover
+  doHover,
+  doReferences
 } from '@mdx-js/language-service'
 import {
   createConnection,
@@ -46,12 +47,14 @@ function withDocument(fn) {
 
 connection.onInitialize((params) => {
   const asd = params.capabilities
+
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
       definitionProvider: true,
       foldingRangeProvider: true,
-      hoverProvider: true
+      hoverProvider: true,
+      referencesProvider: true
     }
   }
 })
@@ -69,6 +72,11 @@ connection.onFoldingRanges(withDocument(doFoldingRanges))
 connection.onHover(
   withDocument((document, events, params) =>
     doHover(document, events, params.position)
+  )
+)
+connection.onReferences(
+  withDocument((document, events, params) =>
+    doReferences(document, events, params.position)
   )
 )
 

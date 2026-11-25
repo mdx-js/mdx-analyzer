@@ -1,6 +1,8 @@
 import {readFile} from 'node:fs/promises'
 import {inspect} from 'node:util'
 
+import {Parser} from 'acorn'
+import jsx from 'acorn-jsx'
 import {parse, postprocess, preprocess} from 'micromark'
 import {frontmatter} from 'micromark-extension-frontmatter'
 import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
@@ -13,16 +15,16 @@ import {mdxJsx} from 'micromark-extension-mdx-jsx'
 import {mdxMd} from 'micromark-extension-mdx-md'
 import {mdxjsEsm} from 'micromark-extension-mdxjs-esm'
 
-// Import { acorn } from './lib/util/acorn.js'
+export const acorn = Parser.extend(jsx())
 
 const content = await readFile(process.argv[2], 'utf8')
 
 const events = postprocess(
   parse({
     extensions: [
-      // MdxJsx({ acorn }),
+      mdxJsx({acorn}),
       mdxMd(),
-      // MdxjsEsm({ acorn }),
+      mdxjsEsm({acorn}),
       frontmatter(['toml', 'yaml']),
       gfmAutolinkLiteral(),
       gfmFootnote(),

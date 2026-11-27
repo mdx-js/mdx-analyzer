@@ -37,6 +37,7 @@
   "dependencies": {
     "acorn": "^8.0.0",
     "acorn-jsx": "^5.0.0",
+    "github-slugger": "^2.0.0",
     "mdast-util-gfm": "^3.0.0",
     "mdast-util-to-markdown": "^2.0.0",
     "micromark": "^4.0.0",

@@ -5,7 +5,7 @@ import {doDefinition} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
-describe('link', () => {
+describe('link reference', () => {
   test('one', () => {
     const [document, events] = create('file:///test.mdx', [
       '[example][example.com]',
@@ -133,7 +133,7 @@ describe('link', () => {
   })
 })
 
-describe('image', () => {
+describe('image reference', () => {
   test('one', () => {
     const [document, events] = create('file:///test.mdx', [
       '![][yoshi]',
@@ -192,6 +192,135 @@ describe('image', () => {
         targetSelectionRange: {
           end: {character: 12, line: 0},
           start: {character: 1, line: 0}
+        },
+        targetUri: 'file:///test.mdx'
+      }
+    ])
+  })
+})
+
+describe('heading', () => {
+  test('hash link supports ATX', () => {
+    const [document, events] = create('file:///test.mdx', [
+      '# Heading A',
+      '',
+      '[heading](#heading-a)'
+    ])
+
+    const result = doDefinition(document, events, {
+      line: 2,
+      character: 15
+    })
+
+    assert.deepEqual(result, [
+      {
+        originSelectionRange: {
+          end: {character: 20, line: 2},
+          start: {character: 10, line: 2}
+        },
+        targetRange: {
+          end: {character: 11, line: 0},
+          start: {character: 2, line: 0}
+        },
+        targetSelectionRange: {
+          end: {character: 11, line: 0},
+          start: {character: 2, line: 0}
+        },
+        targetUri: 'file:///test.mdx'
+      }
+    ])
+  })
+
+  test('hash link supports setext', () => {
+    const [document, events] = create('file:///test.mdx', [
+      'Heading A',
+      '---',
+      '',
+      '[heading](#heading-a)'
+    ])
+
+    const result = doDefinition(document, events, {
+      line: 3,
+      character: 15
+    })
+
+    assert.deepEqual(result, [
+      {
+        originSelectionRange: {
+          end: {character: 20, line: 3},
+          start: {character: 10, line: 3}
+        },
+        targetRange: {
+          end: {character: 9, line: 0},
+          start: {character: 0, line: 0}
+        },
+        targetSelectionRange: {
+          end: {character: 9, line: 0},
+          start: {character: 0, line: 0}
+        },
+        targetUri: 'file:///test.mdx'
+      }
+    ])
+  })
+
+  test('hash link leads to first', () => {
+    const [document, events] = create('file:///test.mdx', [
+      '# Heading',
+      '# Heading',
+      '',
+      '[heading](#heading)'
+    ])
+
+    const result = doDefinition(document, events, {
+      line: 3,
+      character: 15
+    })
+
+    assert.deepEqual(result, [
+      {
+        originSelectionRange: {
+          end: {character: 18, line: 3},
+          start: {character: 10, line: 3}
+        },
+        targetRange: {
+          end: {character: 9, line: 0},
+          start: {character: 2, line: 0}
+        },
+        targetSelectionRange: {
+          end: {character: 9, line: 0},
+          start: {character: 2, line: 0}
+        },
+        targetUri: 'file:///test.mdx'
+      }
+    ])
+  })
+
+  test('hash link increments', () => {
+    const [document, events] = create('file:///test.mdx', [
+      '# Heading',
+      '# Heading',
+      '',
+      '[heading](#heading-1)'
+    ])
+
+    const result = doDefinition(document, events, {
+      line: 3,
+      character: 15
+    })
+
+    assert.deepEqual(result, [
+      {
+        originSelectionRange: {
+          end: {character: 20, line: 3},
+          start: {character: 10, line: 3}
+        },
+        targetRange: {
+          end: {character: 9, line: 1},
+          start: {character: 2, line: 1}
+        },
+        targetSelectionRange: {
+          end: {character: 9, line: 1},
+          start: {character: 2, line: 1}
         },
         targetUri: 'file:///test.mdx'
       }

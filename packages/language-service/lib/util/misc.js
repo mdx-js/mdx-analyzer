@@ -1,5 +1,3 @@
-import {start} from 'node:repl'
-
 /**
  * @template T
  * @param {T} value

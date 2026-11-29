@@ -46,24 +46,16 @@ function withDocument(fn) {
   }
 }
 
-connection.onInitialize((params) => {
-  const asd = params.capabilities
-
-  return {
-    capabilities: {
-      textDocumentSync: TextDocumentSyncKind.Incremental,
-      definitionProvider: true,
-      documentLinkProvider: true,
-      foldingRangeProvider: true,
-      hoverProvider: true,
-      referencesProvider: true
-    }
+connection.onInitialize(() => ({
+  capabilities: {
+    textDocumentSync: TextDocumentSyncKind.Incremental,
+    definitionProvider: true,
+    documentLinkProvider: {},
+    foldingRangeProvider: true,
+    hoverProvider: true,
+    referencesProvider: true
   }
-})
-
-connection.onDidChangeConfiguration((params) => {
-  console.log(params.settings)
-})
+}))
 
 connection.onDefinition(
   withDocument((document, events, params) =>

@@ -1,12 +1,12 @@
-import {isLineEnding} from '../util/micromark.js'
-import {findLast, nonNull} from '../util/misc.js'
-import {toRange} from '../util/position.js'
-
 /**
  * @import {Event, Token} from 'micromark-util-types'
  * @import {FoldingRange} from 'vscode-languageserver-types'
  * @import {TextDocument} from 'vscode-languageserver-textdocument';
  */
+
+import {isLineEnding} from '../util/micromark.js'
+import {findLast, nonNull} from '../util/misc.js'
+import {toRange} from '../util/position.js'
 
 /**
  * @param {TextDocument} document

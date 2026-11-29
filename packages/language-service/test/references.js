@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {doReferences} from '@mdx-js/language-service'
+import {provideReferences} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
@@ -36,7 +36,7 @@ test('definitions', () => {
     '[mdx-logo]: https://mdxjs.com/icon.svg'
   ])
 
-  const result = doReferences(document, events, {
+  const result = provideReferences(document, events, {
     line: 2,
     character: 10
   })

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {doHover} from '@mdx-js/language-service'
+import {provideHover} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
@@ -11,7 +11,7 @@ describe('image', () => {
       '![](https://example.com/image.png)'
     ])
 
-    const result = doHover(document, events, {
+    const result = provideHover(document, events, {
       line: 0,
       character: 10
     })
@@ -32,7 +32,7 @@ describe('image', () => {
   test('relative', () => {
     const [document, events] = create('file:///test.mdx', ['![](flowers.jpeg)'])
 
-    const result = doHover(document, events, {
+    const result = provideHover(document, events, {
       line: 0,
       character: 10
     })
@@ -54,7 +54,7 @@ describe('image', () => {
       '![Yoshi](yoshi.png)'
     ])
 
-    const result = doHover(document, events, {
+    const result = provideHover(document, events, {
       line: 0,
       character: 10
     })
@@ -76,7 +76,7 @@ describe('image', () => {
       '![](mario.png "Mario")'
     ])
 
-    const result = doHover(document, events, {
+    const result = provideHover(document, events, {
       line: 0,
       character: 10
     })
@@ -100,7 +100,7 @@ describe('link', () => {
       '[](https://example.com/favicon.ico)'
     ])
 
-    const result = doHover(document, events, {
+    const result = provideHover(document, events, {
       line: 0,
       character: 10
     })

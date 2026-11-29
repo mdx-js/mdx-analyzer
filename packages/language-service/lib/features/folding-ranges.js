@@ -13,7 +13,7 @@ import {toRange} from '../util/position.js'
  * @param {Event[]} events
  * @returns {FoldingRange[]}
  */
-export function doFoldingRanges(document, events) {
+export function provideFoldingRanges(document, events) {
   /** @type {FoldingRange[]} */
   const foldingRanges = []
   let tokenNesting = 0

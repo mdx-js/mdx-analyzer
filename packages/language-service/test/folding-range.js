@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {doFoldingRanges} from '@mdx-js/language-service'
+import {provideFoldingRanges} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
@@ -13,7 +13,7 @@ describe('block quote', () => {
       '> content'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [{endLine: 2, startLine: 0}])
   })
 
@@ -26,7 +26,7 @@ describe('block quote', () => {
       '> > > doublenested block quote'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [
       {endLine: 4, startLine: 0},
       {endLine: 4, startLine: 2},
@@ -43,7 +43,7 @@ describe('code block', () => {
       '```'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [{endLine: 2, startLine: 0}])
   })
 })
@@ -57,7 +57,7 @@ describe('list', () => {
       '4. fourth'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [{endLine: 3, startLine: 0}])
   })
 
@@ -69,7 +69,7 @@ describe('list', () => {
       '- fourth'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [{endLine: 3, startLine: 0}])
   })
 
@@ -81,7 +81,7 @@ describe('list', () => {
       '  2. fourth'
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [
       {endLine: 3, startLine: 0},
       {endLine: 1, startLine: 0},
@@ -143,7 +143,7 @@ describe('heading', () => {
       ''
     ])
 
-    const result = doFoldingRanges(document, events)
+    const result = provideFoldingRanges(document, events)
     assert.deepEqual(result, [
       {endLine: 2, startLine: 0},
       {endLine: 10, startLine: 8},

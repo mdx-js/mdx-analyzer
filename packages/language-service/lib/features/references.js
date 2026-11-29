@@ -12,7 +12,7 @@ import {contains, toRange} from '../util/position.js'
  * @param {Position} position
  * @returns {Location[]}
  */
-export function doReferences(document, events, position) {
+export function provideReferences(document, events, position) {
   /** @type {Location[]} */
   const references = []
 

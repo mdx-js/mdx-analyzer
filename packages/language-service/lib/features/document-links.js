@@ -11,7 +11,7 @@ import {toRange} from '../util/position.js'
  * @param {Event[]} events
  * @returns {DocumentLink[]}
  */
-export function doDocumentLinks(document, events) {
+export function provideDocumentLinks(document, events) {
   /** @type {DocumentLink[]} */
   const documentLinks = []
 

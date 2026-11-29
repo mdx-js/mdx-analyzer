@@ -8,11 +8,11 @@
 
 import {
   createTextDocument,
-  doDefinition,
-  doDocumentLinks,
-  doFoldingRanges,
-  doHover,
-  doReferences
+  provideDefinition,
+  provideDocumentLinks,
+  provideFoldingRanges,
+  provideHover,
+  provideReferences
 } from '@mdx-js/language-service'
 import {
   createConnection,
@@ -67,19 +67,19 @@ connection.onDidChangeConfiguration((params) => {
 
 connection.onDefinition(
   withDocument((document, events, params) =>
-    doDefinition(document, events, params.position)
+    provideDefinition(document, events, params.position)
   )
 )
-connection.onDocumentLinks(withDocument(doDocumentLinks))
-connection.onFoldingRanges(withDocument(doFoldingRanges))
+connection.onDocumentLinks(withDocument(provideDocumentLinks))
+connection.onFoldingRanges(withDocument(provideFoldingRanges))
 connection.onHover(
   withDocument((document, events, params) =>
-    doHover(document, events, params.position)
+    provideHover(document, events, params.position)
   )
 )
 connection.onReferences(
   withDocument((document, events, params) =>
-    doReferences(document, events, params.position)
+    provideReferences(document, events, params.position)
   )
 )
 

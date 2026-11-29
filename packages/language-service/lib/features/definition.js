@@ -15,7 +15,7 @@ import {contains, toRange} from '../util/position.js'
  * @param {Position} position
  * @returns {DefinitionLink[]}
  */
-export function doDefinition(document, events, position) {
+export function provideDefinition(document, events, position) {
   const slugger = new GithubSlugger()
 
   /** @type {Map<string, [definition: Token, definitionLabel: Token]>} */

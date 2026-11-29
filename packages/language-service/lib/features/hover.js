@@ -15,7 +15,7 @@ import {isAfter, isBefore, toRange} from '../util/position.js'
  * @param {Position} position
  * @returns {Hover | undefined}
  */
-export function doHover(document, events, position) {
+export function provideHover(document, events, position) {
   let isResource = false
 
   /** @type {Token | undefined} */

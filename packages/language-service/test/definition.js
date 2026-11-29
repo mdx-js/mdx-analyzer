@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {doDefinition} from '@mdx-js/language-service'
+import {provideDefinition} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
@@ -13,7 +13,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 0,
       character: 15
     })
@@ -46,7 +46,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 2,
       character: 15
     })
@@ -77,7 +77,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 0,
       character: 10
     })
@@ -109,7 +109,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 0,
       character: 0
     })
@@ -124,7 +124,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 1,
       character: 0
     })
@@ -141,7 +141,7 @@ describe('image reference', () => {
       '[yoshi]: https://image.example/yoshi.png'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 0,
       character: 5
     })
@@ -174,7 +174,7 @@ describe('image reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 2,
       character: 15
     })
@@ -207,7 +207,7 @@ describe('heading', () => {
       '[heading](#heading-a)'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 2,
       character: 15
     })
@@ -239,7 +239,7 @@ describe('heading', () => {
       '[heading](#heading-a)'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 3,
       character: 15
     })
@@ -271,7 +271,7 @@ describe('heading', () => {
       '[heading](#heading)'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 3,
       character: 15
     })
@@ -303,7 +303,7 @@ describe('heading', () => {
       '[heading](#heading-1)'
     ])
 
-    const result = doDefinition(document, events, {
+    const result = provideDefinition(document, events, {
       line: 3,
       character: 15
     })

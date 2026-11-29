@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {doDocumentLinks} from '@mdx-js/language-service'
+import {provideDocumentLinks} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
@@ -14,7 +14,7 @@ test('absolute', () => {
     '[reference]: https://reference.example'
   ])
 
-  const result = doDocumentLinks(document, events)
+  const result = provideDocumentLinks(document, events)
 
   assert.deepEqual(result, [
     {
@@ -50,7 +50,7 @@ test('relative', () => {
     '[reference]: /tmp/example.md'
   ])
 
-  const result = doDocumentLinks(document, events)
+  const result = provideDocumentLinks(document, events)
 
   assert.deepEqual(result, [
     {

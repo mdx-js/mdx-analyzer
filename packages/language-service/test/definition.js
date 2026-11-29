@@ -1,19 +1,21 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {provideDefinition} from '@mdx-js/language-service'
+import {createLanguageService} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
+const ls = createLanguageService()
+
 describe('link reference', () => {
   test('one', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[example][example.com]',
       '',
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 0,
       character: 15
     })
@@ -38,7 +40,7 @@ describe('link reference', () => {
   })
 
   test('first entry matches on conflict', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
       '',
       '[example][example.com]',
@@ -46,7 +48,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -71,13 +73,13 @@ describe('link reference', () => {
   })
 
   test('implicit', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[example.com]',
       '',
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 0,
       character: 10
     })
@@ -102,14 +104,14 @@ describe('link reference', () => {
   })
 
   test('before', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '',
       '[example][example.com]',
       '',
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 0,
       character: 0
     })
@@ -118,13 +120,13 @@ describe('link reference', () => {
   })
 
   test('after', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[example][example.com]',
       '',
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 1,
       character: 0
     })
@@ -135,13 +137,13 @@ describe('link reference', () => {
 
 describe('image reference', () => {
   test('one', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '![][yoshi]',
       '',
       '[yoshi]: https://image.example/yoshi.png'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 0,
       character: 5
     })
@@ -166,7 +168,7 @@ describe('image reference', () => {
   })
 
   test('first entry matches on conflict', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
       '',
       '[example][example.com]',
@@ -174,7 +176,7 @@ describe('image reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -201,13 +203,13 @@ describe('image reference', () => {
 
 describe('heading', () => {
   test('hash link supports ATX', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '# Heading A',
       '',
       '[heading](#heading-a)'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -232,14 +234,14 @@ describe('heading', () => {
   })
 
   test('hash link supports setext', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       'Heading A',
       '---',
       '',
       '[heading](#heading-a)'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 3,
       character: 15
     })
@@ -264,14 +266,14 @@ describe('heading', () => {
   })
 
   test('hash link leads to first', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '# Heading',
       '# Heading',
       '',
       '[heading](#heading)'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 3,
       character: 15
     })
@@ -296,14 +298,14 @@ describe('heading', () => {
   })
 
   test('hash link increments', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '# Heading',
       '# Heading',
       '',
       '[heading](#heading-1)'
     ])
 
-    const result = provideDefinition(document, events, {
+    const result = ls.provideDefinition(document, {
       line: 3,
       character: 15
     })

@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {provideHover} from '@mdx-js/language-service'
+import {createLanguageService} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
+const ls = createLanguageService()
+
 describe('image', () => {
   test('full URL', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '![](https://example.com/image.png)'
     ])
 
-    const result = provideHover(document, events, {
+    const result = ls.provideHover(document, {
       line: 0,
       character: 10
     })
@@ -30,9 +32,9 @@ describe('image', () => {
   })
 
   test('relative', () => {
-    const [document, events] = create('file:///test.mdx', ['![](flowers.jpeg)'])
+    const document = create('file:///test.mdx', ['![](flowers.jpeg)'])
 
-    const result = provideHover(document, events, {
+    const result = ls.provideHover(document, {
       line: 0,
       character: 10
     })
@@ -50,11 +52,9 @@ describe('image', () => {
   })
 
   test('alt', () => {
-    const [document, events] = create('file:///test.mdx', [
-      '![Yoshi](yoshi.png)'
-    ])
+    const document = create('file:///test.mdx', ['![Yoshi](yoshi.png)'])
 
-    const result = provideHover(document, events, {
+    const result = ls.provideHover(document, {
       line: 0,
       character: 10
     })
@@ -72,11 +72,9 @@ describe('image', () => {
   })
 
   test('title', () => {
-    const [document, events] = create('file:///test.mdx', [
-      '![](mario.png "Mario")'
-    ])
+    const document = create('file:///test.mdx', ['![](mario.png "Mario")'])
 
-    const result = provideHover(document, events, {
+    const result = ls.provideHover(document, {
       line: 0,
       character: 10
     })
@@ -96,11 +94,11 @@ describe('image', () => {
 
 describe('link', () => {
   test('full URL', () => {
-    const [document, events] = create('file:///test.mdx', [
+    const document = create('file:///test.mdx', [
       '[](https://example.com/favicon.ico)'
     ])
 
-    const result = provideHover(document, events, {
+    const result = ls.provideHover(document, {
       line: 0,
       character: 10
     })

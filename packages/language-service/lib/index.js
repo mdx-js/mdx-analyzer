@@ -1,6 +1,88 @@
-export {provideDefinition} from './features/definition.js'
-export {provideDocumentLinks} from './features/document-links.js'
-export {provideFoldingRanges} from './features/folding-ranges.js'
-export {provideHover} from './features/hover.js'
-export {provideReferences} from './features/references.js'
-export {createTextDocument} from './micromark-text-document.js'
+/**
+ * @import {Event, Extension} from 'micromark-util-types'
+ * @import {TextDocument} from 'vscode-languageserver-textdocument'
+ * @import {
+ *   DefinitionLink,
+ *   DocumentLink,
+ *   FoldingRange,
+ *   Hover,
+ *   Location,
+ *   Position
+ * } from 'vscode-languageserver-types'
+ */
+
+import {mdxExpression} from 'micromark-extension-mdx-expression'
+import {mdxJsx} from 'micromark-extension-mdx-jsx'
+import {mdxMd} from 'micromark-extension-mdx-md'
+import {mdxjsEsm} from 'micromark-extension-mdxjs-esm'
+
+import {provideDefinition} from './features/definition.js'
+import {provideDocumentLinks} from './features/document-links.js'
+import {provideFoldingRanges} from './features/folding-ranges.js'
+import {provideHover} from './features/hover.js'
+import {provideReferences} from './features/references.js'
+import {acorn} from './util/acorn.js'
+import {parseDocument} from './util/micromark.js'
+
+/**
+ * @typedef MdxLanguageService
+ * @property {(document: TextDocument, position: Position) => DefinitionLink[]} provideDefinition
+ * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
+ * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
+ * @property {(document: TextDocument, position: Position) => Hover | undefined} provideHover
+ * @property {(document: TextDocument, position: Position) => Location[]} provideReferences
+ * @property {(extensions: Extension[]) => undefined} setExtensions
+ */
+
+/**
+ * @returns {MdxLanguageService}
+ */
+export function createLanguageService() {
+  /** @type {WeakMap<TextDocument, Event[]>} */
+  let eventMap = new WeakMap()
+
+  /** @type {Extension[]} */
+  let micromarkExtensions = []
+
+  /**
+   * @template {unknown[]} Params
+   * @template Returns
+   * @param {(document: TextDocument, events: Event[], ...params: Params) => Returns} fn
+   * @returns {(document: TextDocument, ...params: Params) => Returns}
+   */
+  function withEvents(fn) {
+    return (document, ...params) => {
+      let events = eventMap.get(document)
+
+      if (!events) {
+        const text = document.getText()
+        events = parseDocument(text, [
+          [
+            mdxExpression({acorn}),
+            mdxJsx({acorn}),
+            mdxMd(),
+            mdxjsEsm({acorn}),
+            ...micromarkExtensions
+          ],
+          [mdxMd(), ...micromarkExtensions]
+        ])
+
+        eventMap.set(document, events)
+      }
+
+      return fn(document, events, ...params)
+    }
+  }
+
+  return {
+    provideDefinition: withEvents(provideDefinition),
+    provideDocumentLinks: withEvents(provideDocumentLinks),
+    provideFoldingRanges: withEvents(provideFoldingRanges),
+    provideHover: withEvents(provideHover),
+    provideReferences: withEvents(provideReferences),
+    setExtensions(extensions) {
+      micromarkExtensions = extensions
+      eventMap = new WeakMap()
+    }
+  }
+}

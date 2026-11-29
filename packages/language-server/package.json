@@ -32,7 +32,8 @@
   },
   "dependencies": {
     "@mdx-js/language-service": "0.7.4",
-    "vscode-languageserver": "^11.0.0"
+    "vscode-languageserver": "^11.0.0",
+    "vscode-languageserver-textdocument": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0"

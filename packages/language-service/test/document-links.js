@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {provideDocumentLinks} from '@mdx-js/language-service'
+import {createLanguageService} from '@mdx-js/language-service'
 
 import {create} from './test-utils.js'
 
+const ls = createLanguageService()
+
 test('absolute', () => {
-  const [document, events] = create('file:///test.mdx', [
+  const document = create('file:///test.mdx', [
     '[](https://example.com/)',
     '',
     '![](https://example.com/image.png)',
@@ -14,7 +16,7 @@ test('absolute', () => {
     '[reference]: https://reference.example'
   ])
 
-  const result = provideDocumentLinks(document, events)
+  const result = ls.provideDocumentLinks(document)
 
   assert.deepEqual(result, [
     {
@@ -42,7 +44,7 @@ test('absolute', () => {
 })
 
 test('relative', () => {
-  const [document, events] = create('file:///home/user/project/test.mdx', [
+  const document = create('file:///home/user/project/test.mdx', [
     '[](./document.mdx)',
     '',
     '![](../assets/image.svg)',
@@ -50,7 +52,7 @@ test('relative', () => {
     '[reference]: /tmp/example.md'
   ])
 
-  const result = provideDocumentLinks(document, events)
+  const result = ls.provideDocumentLinks(document)
 
   assert.deepEqual(result, [
     {

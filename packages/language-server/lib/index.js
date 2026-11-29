@@ -9,6 +9,7 @@
 import {
   createTextDocument,
   doDefinition,
+  doDocumentLinks,
   doFoldingRanges,
   doHover,
   doReferences
@@ -52,6 +53,7 @@ connection.onInitialize((params) => {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
       definitionProvider: true,
+      documentLinkProvider: true,
       foldingRangeProvider: true,
       hoverProvider: true,
       referencesProvider: true
@@ -68,6 +70,7 @@ connection.onDefinition(
     doDefinition(document, events, params.position)
   )
 )
+connection.onDocumentLinks(withDocument(doDocumentLinks))
 connection.onFoldingRanges(withDocument(doFoldingRanges))
 connection.onHover(
   withDocument((document, events, params) =>

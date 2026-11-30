@@ -1,5 +1,6 @@
 /**
  * @import {LanguageServerHandle} from '@volar/test-utils'
+ * @import {RegistrationParams} from 'vscode-languageserver-protocol'
  */
 import assert from 'node:assert/strict'
 import {afterEach, beforeEach, test} from 'node:test'
@@ -70,5 +71,26 @@ test('initialize', async () => {
       },
       workspaceSymbolProvider: {}
     }
+  })
+})
+
+test('register a watcher for MDX files', {timeout: 10_000}, async () => {
+  /** @type {Promise<RegistrationParams>} */
+  const registration = new Promise((resolve) => {
+    serverHandle.connection.onRequest('client/registerCapability', resolve)
+  })
+
+  await serverHandle.initialize(
+    fixtureUri('node16'),
+    {},
+    {
+      workspace: {didChangeWatchedFiles: {dynamicRegistration: true}}
+    }
+  )
+
+  const [watcher] = (await registration).registrations
+  assert.equal(watcher.method, 'workspace/didChangeWatchedFiles')
+  assert.deepEqual(watcher.registerOptions, {
+    watchers: [{globPattern: '**/*.mdx'}]
   })
 })

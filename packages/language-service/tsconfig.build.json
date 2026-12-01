@@ -5,6 +5,7 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "types",
-    "rootDir": "lib"
+    "rootDir": "lib",
+    "types": ["micromark-extension-gfm"]
   }
 }

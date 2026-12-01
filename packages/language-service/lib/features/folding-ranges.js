@@ -38,10 +38,12 @@ export function provideFoldingRanges(document, events) {
         current >= headingDepth;
         current -= 1
       ) {
-        foldingRanges.push({
-          startLine: headings[current].start.line - 1,
-          endLine: previousEvent[1].end.line - 1
-        })
+        try {
+          foldingRanges.push({
+            startLine: headings[current].start.line - 1,
+            endLine: previousEvent[1].end.line - 1
+          })
+        } catch {}
       }
     }
   }

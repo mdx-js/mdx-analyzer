@@ -7,6 +7,7 @@
 import {createLanguageService} from '@mdx-js/language-service'
 import {
   createConnection,
+  Range,
   TextDocuments,
   TextDocumentSyncKind
 } from 'vscode-languageserver/node'
@@ -42,6 +43,9 @@ connection.onInitialize(() => ({
     textDocumentSync: TextDocumentSyncKind.Incremental,
     definitionProvider: true,
     documentLinkProvider: {},
+    executeCommandProvider: {
+      commands: Object.keys(ls.commands).map((command) => `mdx.${command}`)
+    },
     foldingRangeProvider: true,
     hoverProvider: true,
     referencesProvider: true
@@ -63,5 +67,44 @@ connection.onReferences(
     ls.provideReferences(document, params.position)
   )
 )
+
+/**
+ * @param {string} command
+ * @returns {string}
+ */
+function unprefixCommand(command) {
+  if (command.startsWith('mdx.')) {
+    return command.slice(4)
+  }
+
+  return command
+}
+
+connection.onExecuteCommand(async (params) => {
+  const command = unprefixCommand(params.command)
+  switch (command) {
+    case 'toggleDelete':
+    case 'toggleEmphasis':
+    case 'toggleInlineCode':
+    case 'toggleStrong': {
+      if (!params.arguments) {
+        return
+      }
+
+      const [uri, range] = params.arguments
+      if (!Range.is(range)) {
+        return
+      }
+
+      const document = documents.get(uri)
+      if (!document) {
+        return
+      }
+
+      const edit = ls.commands[command](document, range)
+      await connection.workspace.applyEdit(edit)
+    }
+  }
+})
 
 connection.listen()

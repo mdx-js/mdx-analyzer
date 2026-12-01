@@ -1,6 +1,6 @@
 /**
  * @import {Token, Point} from 'micromark-util-types';
- * @import {Position, Range} from 'vscode-languageserver';
+ * @import {Position, Range} from 'vscode-languageserver-types';
  */
 
 /**
@@ -55,6 +55,15 @@ export function contains(token, position) {
 }
 
 /**
+ * @param {Token} token
+ * @param {Range} range
+ * @returns {boolean}
+ */
+export function tokenInRange(token, range) {
+  return !isAfter(token, range.start) && !isBefore(token, range.end)
+}
+
+/**
  * @param {Point} point
  * @returns {Position}
  */
@@ -74,4 +83,13 @@ export function toRange(token) {
     start: toPosition(token.start),
     end: toPosition(token.end)
   }
+}
+
+/**
+ * @param {Position} a
+ * @param {Position} b
+ * @returns {boolean}
+ */
+export function arePositionsEqual(a, b) {
+  return a.line === b.line && a.character === b.character
 }

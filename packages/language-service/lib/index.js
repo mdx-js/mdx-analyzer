@@ -7,7 +7,9 @@
  *   FoldingRange,
  *   Hover,
  *   Location,
- *   Position
+ *   Position,
+ *   Range,
+ *   WorkspaceEdit
  * } from 'vscode-languageserver-types'
  */
 
@@ -16,6 +18,10 @@ import {mdxJsx} from 'micromark-extension-mdx-jsx'
 import {mdxMd} from 'micromark-extension-mdx-md'
 import {mdxjsEsm} from 'micromark-extension-mdxjs-esm'
 
+import {toggleDelete} from './commands/toggle-delete.js'
+import {toggleEmphasis} from './commands/toggle-emphasis.js'
+import {toggleInlineCode} from './commands/toggle-inline-code.js'
+import {toggleStrong} from './commands/toggle-strong.js'
 import {provideDefinition} from './features/definition.js'
 import {provideDocumentLinks} from './features/document-links.js'
 import {provideFoldingRanges} from './features/folding-ranges.js'
@@ -25,7 +31,16 @@ import {acorn} from './util/acorn.js'
 import {parseDocument} from './util/micromark.js'
 
 /**
+ * @typedef MdxLanguageServiceCommands
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleDelete
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleEmphasis
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleInlineCode
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleStrong
+ */
+
+/**
  * @typedef MdxLanguageService
+ * @property {MdxLanguageServiceCommands} commands
  * @property {(document: TextDocument, position: Position) => DefinitionLink[]} provideDefinition
  * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
  * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
@@ -78,6 +93,12 @@ export function createLanguageService() {
   }
 
   return {
+    commands: {
+      toggleDelete: withEvents(toggleDelete),
+      toggleEmphasis: withEvents(toggleEmphasis),
+      toggleInlineCode: withEvents(toggleInlineCode),
+      toggleStrong: withEvents(toggleStrong)
+    },
     provideDefinition: withEvents(provideDefinition),
     provideDocumentLinks: withEvents(provideDocumentLinks),
     provideFoldingRanges: withEvents(provideFoldingRanges),

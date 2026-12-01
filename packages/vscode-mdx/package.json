@@ -42,11 +42,10 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.82.0",
-    "@volar/language-server": "~2.4.0",
-    "@volar/vscode": "~2.4.0",
     "@vscode/vsce": "^4.0.0",
     "rolldown": "^1.0.0",
-    "ovsx": "^1.0.0"
+    "ovsx": "^1.0.0",
+    "vscode-languageclient": "^12.0.0"
   },
   "vsce": {
     "dependencies": false

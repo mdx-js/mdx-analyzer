@@ -12,10 +12,7 @@
     "mdx.trace.server.verbosity": "compact"
   },
   "extensions": {
-    "recommendations": [
-      "johnsoncodehk.volarjs-labs",
-      "typescriptteam.native-preview"
-    ]
+    "recommendations": ["typescriptteam.native-preview"]
   },
   "folders": [{"path": "."}, {"path": "../packages/content-mapper/fixtures"}]
 }

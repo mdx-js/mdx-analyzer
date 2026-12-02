@@ -38,7 +38,7 @@ import {parseDocument} from './util/micromark.js'
  * @returns {MdxLanguageService}
  */
 export function createLanguageService() {
-  /** @type {WeakMap<TextDocument, Event[]>} */
+  /** @type {WeakMap<TextDocument, {version: number, events: Event[]}>} */
   let eventMap = new WeakMap()
 
   /** @type {Extension[]} */
@@ -52,25 +52,28 @@ export function createLanguageService() {
    */
   function withEvents(fn) {
     return (document, ...params) => {
-      let events = eventMap.get(document)
+      let state = eventMap.get(document)
 
-      if (!events) {
+      if (state?.version !== document.version) {
         const text = document.getText()
-        events = parseDocument(text, [
-          [
-            mdxExpression({acorn}),
-            mdxJsx({acorn}),
-            mdxMd(),
-            mdxjsEsm({acorn}),
-            ...micromarkExtensions
-          ],
-          [mdxMd(), ...micromarkExtensions]
-        ])
+        state = {
+          version: document.version,
+          events: parseDocument(text, [
+            [
+              mdxExpression({acorn}),
+              mdxJsx({acorn}),
+              mdxMd(),
+              mdxjsEsm({acorn}),
+              ...micromarkExtensions
+            ],
+            [mdxMd(), ...micromarkExtensions]
+          ])
+        }
 
-        eventMap.set(document, events)
+        eventMap.set(document, state)
       }
 
-      return fn(document, events, ...params)
+      return fn(document, state.events, ...params)
     }
   }
 

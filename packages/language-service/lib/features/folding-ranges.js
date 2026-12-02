@@ -38,12 +38,10 @@ export function provideFoldingRanges(document, events) {
         current >= headingDepth;
         current -= 1
       ) {
-        try {
-          foldingRanges.push({
-            startLine: headings[current].start.line - 1,
-            endLine: previousEvent[1].end.line - 1
-          })
-        } catch {}
+        foldingRanges.push({
+          startLine: headings[current].end.line - 1,
+          endLine: previousEvent[1].end.line - 1
+        })
       }
     }
   }
@@ -53,6 +51,22 @@ export function provideFoldingRanges(document, events) {
       tokenNesting += 1
     } else {
       tokenNesting -= 1
+    }
+
+    if (token.type === 'setextHeading') {
+      if (event === 'exit') {
+        continue
+      }
+
+      if (tokenNesting !== 1) {
+        continue
+      }
+
+      const heading = document.getText(toRange(token))
+      const headingDepth = heading.endsWith('===') ? 1 : 2
+
+      foldSection(index - 1, headingDepth)
+      headings.splice(headingDepth, Infinity, token)
     }
 
     if (token.type === 'atxHeading') {

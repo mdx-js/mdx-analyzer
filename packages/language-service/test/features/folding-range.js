@@ -93,7 +93,7 @@ describe('list', () => {
 })
 
 describe('heading', () => {
-  test('nested', () => {
+  test('ATX', () => {
     const document = create('file:///test.mdx', [
       '# Heading 1.1',
       '',
@@ -159,6 +159,79 @@ describe('heading', () => {
       {endLine: 46, startLine: 20},
       {endLine: 46, startLine: 12},
       {endLine: 46, startLine: 4}
+    ])
+  })
+
+  test('setext', () => {
+    const document = create('file:///test.mdx', [
+      'Heading 1.1',
+      '===',
+      '',
+      'paragraph text.',
+      '',
+      'Heading 1.2',
+      '===',
+      '',
+      'paragraph text.',
+      '',
+      'Heading 2.1',
+      '---',
+      '',
+      'paragraph text.',
+      '',
+      'Heading 2.2',
+      '---',
+      '',
+      'paragraph text.',
+      '',
+      '### Heading 3.1',
+      '',
+      'paragraph text.',
+      '',
+      '### Heading 3.2',
+      '',
+      'paragraph text.',
+      '',
+      '#### Heading 4.1',
+      '',
+      'paragraph text.',
+      '',
+      '#### Heading 4.2',
+      '',
+      'paragraph text.',
+      '',
+      '##### Heading 5.1',
+      '',
+      'paragraph text.',
+      '',
+      '##### Heading 5.2',
+      '',
+      'paragraph text.',
+      '',
+      '###### Heading 6.1',
+      '',
+      'paragraph text.',
+      '',
+      '###### Heading 6.2',
+      '',
+      'paragraph text.',
+      ''
+    ])
+
+    const result = ls.provideFoldingRanges(document)
+    assert.deepEqual(result, [
+      {endLine: 13, startLine: 11},
+      {endLine: 18, startLine: 16},
+      {endLine: 22, startLine: 20},
+      {endLine: 30, startLine: 28},
+      {endLine: 38, startLine: 36},
+      {endLine: 46, startLine: 44},
+      {endLine: 50, startLine: 48},
+      {endLine: 50, startLine: 40},
+      {endLine: 50, startLine: 32},
+      {endLine: 50, startLine: 24},
+      {endLine: 50, startLine: 6},
+      {endLine: 50, startLine: 1}
     ])
   })
 })

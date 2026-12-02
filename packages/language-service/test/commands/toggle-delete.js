@@ -1,5 +1,5 @@
 /**
- * @import {ToggleTestCase} from './test-utils.js'
+ * @import {ToggleTestCase} from '../test-utils.js'
  */
 
 import assert from 'node:assert/strict'
@@ -10,8 +10,8 @@ import {createLanguageService} from '@mdx-js/language-service'
 import {gfm} from 'micromark-extension-gfm'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
-import {nonNull} from '../lib/util/misc.js'
-import {emptyRange} from './test-utils.js'
+import {nonNull} from '../../lib/util/misc.js'
+import {emptyRange} from '../test-utils.js'
 
 const ls = createLanguageService()
 ls.setExtensions([gfm()])

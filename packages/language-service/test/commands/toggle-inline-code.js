@@ -1,5 +1,5 @@
 /**
- * @import {ToggleTestCase} from './test-utils.js'
+ * @import {ToggleTestCase} from '../test-utils.js'
  */
 
 import assert from 'node:assert/strict'
@@ -9,8 +9,8 @@ import {inspect} from 'node:util'
 import {createLanguageService} from '@mdx-js/language-service'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
-import {nonNull} from '../lib/util/misc.js'
-import {emptyRange} from './test-utils.js'
+import {nonNull} from '../../lib/util/misc.js'
+import {emptyRange} from '../test-utils.js'
 
 const ls = createLanguageService()
 

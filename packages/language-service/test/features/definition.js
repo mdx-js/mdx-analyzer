@@ -3,7 +3,7 @@ import {describe, test} from 'node:test'
 
 import {createLanguageService} from '@mdx-js/language-service'
 
-import {create} from './test-utils.js'
+import {create} from '../test-utils.js'
 
 const ls = createLanguageService()
 

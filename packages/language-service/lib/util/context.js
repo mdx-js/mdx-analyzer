@@ -77,3 +77,52 @@ export function createDocumentHeadings(document) {
     }
   }
 }
+
+/**
+ * @typedef DefinitionTokens
+ * @property {Token} definition
+ * @property {Token} definitionLabel
+ */
+
+/**
+ * @typedef DocumentReferences
+ * @property {Map<string, DefinitionTokens>} result
+ * @property {(event: 'enter' | 'exit', token: Token) => undefined} collect
+ */
+
+/**
+ * @param {TextDocument} document
+ * @returns {DocumentReferences}
+ */
+export function createDocumentDefinitions(document) {
+  /** @type {Map<string, DefinitionTokens>} */
+  const result = new Map()
+
+  /** @type {Token | undefined} */
+  let definitionToken
+
+  return {
+    result,
+    collect(event, token) {
+      if (event === 'exit') {
+        return
+      }
+
+      if (token.type === 'definition') {
+        definitionToken = token
+        return
+      }
+
+      if (token.type === 'definitionLabelString') {
+        const text = document.getText(toRange(token)).toLowerCase()
+
+        if (!result.has(text)) {
+          result.set(text, {
+            definition: nonNull(definitionToken),
+            definitionLabel: token
+          })
+        }
+      }
+    }
+  }
+}

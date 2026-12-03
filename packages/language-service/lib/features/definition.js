@@ -4,8 +4,10 @@
  * @import {TextDocument} from 'vscode-languageserver-textdocument';
  */
 
-import {createDocumentHeadings} from '../util/headings.js'
-import {nonNull} from '../util/misc.js'
+import {
+  createDocumentDefinitions,
+  createDocumentHeadings
+} from '../util/context.js'
 import {contains, toRange} from '../util/position.js'
 
 /**
@@ -16,14 +18,9 @@ import {contains, toRange} from '../util/position.js'
  */
 export function provideDefinition(document, events, position) {
   const headings = createDocumentHeadings(document)
-
-  /** @type {Map<string, [definition: Token, definitionLabel: Token]>} */
-  const definitions = new Map()
+  const definitions = createDocumentDefinitions(document)
 
   let isReference = false
-
-  /** @type {Token | undefined} */
-  let currentDefinition
 
   /** @type {Range | undefined} */
   let originSelectionRange
@@ -33,6 +30,8 @@ export function provideDefinition(document, events, position) {
 
   for (const [event, token] of events) {
     headings.collect(event, token)
+    definitions.collect(event, token)
+
     if (event === 'exit') {
       if (token.type === 'link' || token.type === 'image') {
         if (!originSelectionRange && labelText) {
@@ -49,21 +48,6 @@ export function provideDefinition(document, events, position) {
         labelText = token
         isReference = true
       }
-      continue
-    }
-
-    if (token.type === 'definition') {
-      currentDefinition = token
-      continue
-    }
-
-    if (token.type === 'definitionLabelString') {
-      const value = document.getText(toRange(token)).toLowerCase()
-      if (!definitions.has(value)) {
-        definitions.set(value, [nonNull(currentDefinition), token])
-      }
-
-      currentDefinition = undefined
       continue
     }
 
@@ -90,9 +74,11 @@ export function provideDefinition(document, events, position) {
   const originSelectionText = document.getText(originSelectionRange)
 
   if (isReference) {
-    const definition = definitions.get(originSelectionText.toLowerCase())
+    const definitionTokens = definitions.result.get(
+      originSelectionText.toLowerCase()
+    )
 
-    if (!definition) {
+    if (!definitionTokens) {
       return []
     }
 
@@ -100,8 +86,8 @@ export function provideDefinition(document, events, position) {
       {
         originSelectionRange,
         targetUri: document.uri,
-        targetRange: toRange(definition[0]),
-        targetSelectionRange: toRange(definition[1])
+        targetRange: toRange(definitionTokens.definition),
+        targetSelectionRange: toRange(definitionTokens.definitionLabel)
       }
     ]
   }

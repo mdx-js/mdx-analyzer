@@ -4,8 +4,7 @@
  * @import {TextDocument} from 'vscode-languageserver-textdocument';
  */
 
-import GithubSlugger from 'github-slugger'
-
+import {createDocumentHeadings} from '../util/headings.js'
 import {nonNull} from '../util/misc.js'
 import {contains, toRange} from '../util/position.js'
 
@@ -16,15 +15,12 @@ import {contains, toRange} from '../util/position.js'
  * @returns {DefinitionLink[]}
  */
 export function provideDefinition(document, events, position) {
-  const slugger = new GithubSlugger()
+  const headings = createDocumentHeadings(document)
 
   /** @type {Map<string, [definition: Token, definitionLabel: Token]>} */
   const definitions = new Map()
 
   let isReference = false
-
-  /** @type {Map<string, Token>} */
-  const headingMap = new Map()
 
   /** @type {Token | undefined} */
   let currentDefinition
@@ -35,40 +31,16 @@ export function provideDefinition(document, events, position) {
   /** @type {Token | undefined} */
   let labelText
 
-  /** @type {string | undefined} */
-  let atxHeadingText = ''
-
   for (const [event, token] of events) {
+    headings.collect(event, token)
     if (event === 'exit') {
       if (token.type === 'link' || token.type === 'image') {
         if (!originSelectionRange && labelText) {
           originSelectionRange = toRange(labelText)
         }
         labelText = undefined
-        continue
       }
 
-      if (
-        token.type === 'atxHeadingText' ||
-        token.type === 'setextHeadingText'
-      ) {
-        const slug = slugger.slug(nonNull(atxHeadingText))
-        headingMap.set(slug, token)
-        atxHeadingText = undefined
-        continue
-      }
-      continue
-    }
-
-    if (token.type === 'atxHeadingText' || token.type === 'setextHeadingText') {
-      atxHeadingText = ''
-      continue
-    }
-
-    if (token.type === 'data') {
-      if (atxHeadingText != null) {
-        atxHeadingText += document.getText(toRange(token))
-      }
       continue
     }
 
@@ -140,20 +112,18 @@ export function provideDefinition(document, events, position) {
     return []
   }
 
-  const headingToken = headingMap.get(text.slice(1))
+  const headingTokens = headings.result.get(text.slice(1))
 
-  if (!headingToken) {
+  if (!headingTokens) {
     return []
   }
-
-  const headingRange = toRange(headingToken)
 
   return [
     {
       originSelectionRange,
       targetUri: document.uri,
-      targetRange: headingRange,
-      targetSelectionRange: headingRange
+      targetRange: toRange(headingTokens.heading),
+      targetSelectionRange: toRange(headingTokens.headingText)
     }
   ]
 }

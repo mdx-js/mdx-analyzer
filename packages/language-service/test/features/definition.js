@@ -222,7 +222,7 @@ describe('heading', () => {
         },
         targetRange: {
           end: {character: 11, line: 0},
-          start: {character: 2, line: 0}
+          start: {character: 0, line: 0}
         },
         targetSelectionRange: {
           end: {character: 11, line: 0},
@@ -253,7 +253,7 @@ describe('heading', () => {
           start: {character: 10, line: 3}
         },
         targetRange: {
-          end: {character: 9, line: 0},
+          end: {character: 3, line: 1},
           start: {character: 0, line: 0}
         },
         targetSelectionRange: {
@@ -286,7 +286,7 @@ describe('heading', () => {
         },
         targetRange: {
           end: {character: 9, line: 0},
-          start: {character: 2, line: 0}
+          start: {character: 0, line: 0}
         },
         targetSelectionRange: {
           end: {character: 9, line: 0},
@@ -318,7 +318,7 @@ describe('heading', () => {
         },
         targetRange: {
           end: {character: 9, line: 1},
-          start: {character: 2, line: 1}
+          start: {character: 0, line: 1}
         },
         targetSelectionRange: {
           end: {character: 9, line: 1},

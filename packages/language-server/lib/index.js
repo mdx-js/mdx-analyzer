@@ -42,10 +42,8 @@ connection.onInitialize((parameters) =>
 )
 
 connection.onInitialized(() => {
-  const extensions = ['mdx']
-
   server.initialized()
-  server.fileWatcher.watchFiles([`**/*.{${extensions.join(',')}}`])
+  server.fileWatcher.watchFiles(['**/*'])
 })
 
 connection.listen()

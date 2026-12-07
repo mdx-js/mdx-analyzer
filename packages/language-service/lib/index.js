@@ -2,6 +2,7 @@
  * @import {Event, Extension} from 'micromark-util-types'
  * @import {TextDocument} from 'vscode-languageserver-textdocument'
  * @import {
+ *   CompletionItem,
  *   DefinitionLink,
  *   DocumentLink,
  *   FoldingRange,
@@ -22,6 +23,7 @@ import {toggleDelete} from './commands/toggle-delete.js'
 import {toggleEmphasis} from './commands/toggle-emphasis.js'
 import {toggleInlineCode} from './commands/toggle-inline-code.js'
 import {toggleStrong} from './commands/toggle-strong.js'
+import {provideCompletion} from './features/completion.js'
 import {provideDefinition} from './features/definition.js'
 import {provideDocumentLinks} from './features/document-links.js'
 import {provideFoldingRanges} from './features/folding-ranges.js'
@@ -41,6 +43,7 @@ import {parseDocument} from './util/micromark.js'
 /**
  * @typedef MdxLanguageService
  * @property {MdxLanguageServiceCommands} commands
+ * @property {(document: TextDocument, position: Position) => CompletionItem[]} provideCompletion
  * @property {(document: TextDocument, position: Position) => DefinitionLink[]} provideDefinition
  * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
  * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
@@ -99,6 +102,7 @@ export function createLanguageService() {
       toggleInlineCode: withEvents(toggleInlineCode),
       toggleStrong: withEvents(toggleStrong)
     },
+    provideCompletion: withEvents(provideCompletion),
     provideDefinition: withEvents(provideDefinition),
     provideDocumentLinks: withEvents(provideDocumentLinks),
     provideFoldingRanges: withEvents(provideFoldingRanges),

@@ -41,6 +41,7 @@ function withDocument(fn) {
 connection.onInitialize(() => ({
   capabilities: {
     textDocumentSync: TextDocumentSyncKind.Incremental,
+    completionProvider: {},
     definitionProvider: true,
     documentLinkProvider: {},
     executeCommandProvider: {
@@ -51,7 +52,11 @@ connection.onInitialize(() => ({
     referencesProvider: true
   }
 }))
-
+connection.onCompletion(
+  withDocument((document, params) =>
+    ls.provideCompletion(document, params.position)
+  )
+)
 connection.onDefinition(
   withDocument((document, params) =>
     ls.provideDefinition(document, params.position)

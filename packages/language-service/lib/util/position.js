@@ -67,7 +67,7 @@ export function tokenInRange(token, range) {
  * @param {Point} point
  * @returns {Position}
  */
-function toPosition(point) {
+export function toPosition(point) {
   return {
     line: point.line - 1,
     character: point.column - 1

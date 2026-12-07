@@ -13,6 +13,8 @@ import {
 } from 'vscode-languageserver/node'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
+import pkg from '../package.json' with {type: 'json'}
+
 process.title = 'mdx-language-server'
 
 const connection = createConnection()
@@ -46,6 +48,10 @@ function withDocument(fn) {
 }
 
 connection.onInitialize(() => ({
+  serverInfo: {
+    name: pkg.version,
+    version: pkg.version
+  },
   capabilities: {
     textDocumentSync: TextDocumentSyncKind.Incremental,
     completionProvider: {},

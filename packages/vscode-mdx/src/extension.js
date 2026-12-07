@@ -74,7 +74,7 @@ async function registerContentMapper(context) {
       `${packageJSON.publisher}.${packageJSON.name}`,
       [
         {
-          extensions: ['.mdx'],
+          extensions: typescript.contentMapper.extensions,
           inferredProjectContribution: {
             manifest: {
               name,

@@ -10,10 +10,16 @@ import {toMarkup} from '../util/mdast.js'
 import {isAfter, isBefore, toRange} from '../util/position.js'
 
 /**
+ * Provide LSP hover information for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to hover information for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Position} position
+ *   The LSP position of the cursor.
  * @returns {Hover | undefined}
+ *   The hover information at the cursor.
  */
 export function provideHover(document, events, position) {
   let isResource = false

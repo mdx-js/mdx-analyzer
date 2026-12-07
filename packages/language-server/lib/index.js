@@ -21,10 +21,17 @@ const documents = new TextDocuments(TextDocument)
 documents.listen(connection)
 
 /**
+ * Turn a function that accepts a text document into one that accepts a
+ * text document identifier.
+ *
  * @template {{textDocument: TextDocumentIdentifier}} Params
+ *   The LSP request params that include a text document identifier.
  * @template Returns
+ *   The function return type.
  * @param {(document: TextDocument, params: Params) => Returns} fn
+ *   The unwrapped function.
  * @returns {(params: Params) => Returns | undefined}
+ *   The wrapped function.
  */
 function withDocument(fn) {
   return (params) => {
@@ -74,8 +81,12 @@ connection.onReferences(
 )
 
 /**
+ * Remove the `mdx.` prefix from a command.
+ *
  * @param {string} command
+ *   The command to unprefix.
  * @returns {string}
+ *   The unprefixed command.
  */
 function unprefixCommand(command) {
   if (command.startsWith('mdx.')) {

@@ -1,19 +1,34 @@
+/**
+ * @import {Event, Token, TokenType} from 'micromark-util-types'
+ * @import {TextDocument} from 'vscode-languageserver-textdocument'
+ * @import {
+ *   Position,
+ *   Range,
+ *   TextEdit,
+ *   WorkspaceEdit
+ * } from 'vscode-languageserver-types'
+ */
+
 import {nonNull} from './misc.js'
 import {arePositionsEqual, contains, tokenInRange, toRange} from './position.js'
 
 /**
- * @import {Event, Token, TokenType} from 'micromark-util-types'
- * @import {TextDocument} from 'vscode-languageserver-textdocument'
- * @import {Position, Range, TextEdit, WorkspaceEdit} from 'vscode-languageserver-types'
- */
-
-/**
+ * Toggle markdown syntax at a given position.
+ *
+ * This toggles the syntax for a word.
+ *
  * @param {TextDocument} document
+ *   The text document.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Position} position
+ *   The position to toggle at.
  * @param {string} insert
+ *   The syntax token to insert.
  * @param {TokenType} tokenType
+ *   The token type to remove.
  * @returns {TextEdit[]}
+ *   An array of text edit instructions to apply.
  */
 function togglePosition(document, events, position, insert, tokenType) {
   /** @type {Token | undefined} */
@@ -73,22 +88,23 @@ function togglePosition(document, events, position, insert, tokenType) {
 }
 
 /**
- * @param {TextDocument} document
+ * Toggle markdown syntax at a wider range.
+ *
+ * This either removes all matching syntax tokens, or inserts them at the range
+ * start and edn.
+ *
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Range} range
+ *   The range to toggle at.
  * @param {string} insert
+ *   The syntax token to insert.
  * @param {TokenType} tokenType
- * @param {TokenType} contentTokenType
+ *   The token type to remove.
  * @returns {TextEdit[]}
+ *   An array of text edit instructions to apply.
  */
-function toggleRange(
-  document,
-  events,
-  range,
-  insert,
-  tokenType,
-  contentTokenType
-) {
+function toggleRange(events, range, insert, tokenType) {
   /** @type {[Token, Token] | undefined} */
   let currentFormatting
 
@@ -144,24 +160,22 @@ function toggleRange(
 
 /**
  * @param {TextDocument} document
+ *   The text document.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Range} range
+ *   The range to toggle at.
  * @param {string} insert
+ *   The syntax token to insert.
  * @param {TokenType} tokenType
- * @param {TokenType} [contentTokenType]
+ *   The token type to remove.
  * @returns {WorkspaceEdit}
+ *   The LSP workspace edit that can be applied to trigger the toggle.
  */
-export function toggleSyntax(
-  document,
-  events,
-  range,
-  insert,
-  tokenType,
-  contentTokenType = 'data'
-) {
+export function toggleSyntax(document, events, range, insert, tokenType) {
   const edits = arePositionsEqual(range.start, range.end)
     ? togglePosition(document, events, range.start, insert, tokenType)
-    : toggleRange(document, events, range, insert, tokenType, contentTokenType)
+    : toggleRange(events, range, insert, tokenType)
 
   return {
     changes: {

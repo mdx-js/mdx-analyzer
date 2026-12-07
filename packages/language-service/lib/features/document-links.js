@@ -7,9 +7,14 @@
 import {toRange} from '../util/position.js'
 
 /**
+ * Provide LSP document links for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to provide document links for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @returns {DocumentLink[]}
+ *   LSP document links for the entire document.
  */
 export function provideDocumentLinks(document, events) {
   /** @type {DocumentLink[]} */

@@ -9,9 +9,14 @@ import {findLast, nonNull} from '../util/misc.js'
 import {toRange} from '../util/position.js'
 
 /**
+ * Provide LSP folding ranges for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to provide folding ranges for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @returns {FoldingRange[]}
+ *   LSP folding ranges for the entire document.
  */
 export function provideFoldingRanges(document, events) {
   /** @type {FoldingRange[]} */
@@ -23,7 +28,9 @@ export function provideFoldingRanges(document, events) {
 
   /**
    * @param {number} index
+   *   The index of the current token in the event stream.
    * @param {number} headingDepth
+   *   The depth of the section heading to fold.
    */
   const foldSection = (index, headingDepth) => {
     const previousEvent = findLast(

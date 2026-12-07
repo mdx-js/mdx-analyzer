@@ -18,10 +18,16 @@ import {toMarkup} from '../util/mdast.js'
 import {contains, toPosition, toRange} from '../util/position.js'
 
 /**
+ * Convert document headings to completion items at a given range.
+ *
  * @param {TextDocument} document
+ *   The document for which to create completion items.
  * @param {DocumentHeadings} headings
+ *   The headings to provide completion items for.
  * @param {Range} range
+ *   The range that should be replaced with the completion items.
  * @returns {CompletionItem[]}
+ *   Completion items for all headings.
  */
 function fromHeadings(document, headings, range) {
   return Array.from(
@@ -44,10 +50,16 @@ function fromHeadings(document, headings, range) {
 }
 
 /**
+ * Provide LSP completion for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to provide completions for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Position} position
+ *   The LSP position of the cursor.
  * @returns {CompletionItem[]}
+ *   LSP completion items at the cursor.
  */
 export function provideCompletion(document, events, position) {
   const headings = createDocumentHeadings(document)

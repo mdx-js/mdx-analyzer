@@ -11,10 +11,16 @@ import {
 import {contains, toRange} from '../util/position.js'
 
 /**
+ * Provide LSP definitions for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to provide definitions for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Position} position
+ *   The LSP position of the cursor.
  * @returns {DefinitionLink[]}
+ *   LSP definitions at the cursor.
  */
 export function provideDefinition(document, events, position) {
   const headings = createDocumentHeadings(document)

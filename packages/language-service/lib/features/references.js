@@ -7,10 +7,16 @@
 import {contains, toRange} from '../util/position.js'
 
 /**
+ * Provide LSP references for a text document.
+ *
  * @param {TextDocument} document
+ *   The text document to refrences for.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Position} position
+ *   The LSP position of the cursor.
  * @returns {Location[]}
+ *   The matching references at the cursor.
  */
 export function provideReferences(document, events, position) {
   /** @type {Location[]} */

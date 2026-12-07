@@ -7,10 +7,16 @@
 import {toggleSyntax} from '../util/syntax-toggle.js'
 
 /**
+ * Toggle markdown **strong** syntax at a given range.
+ *
  * @param {TextDocument} document
+ *   The text document.
  * @param {Event[]} events
+ *   The text document parsed into micromark events.
  * @param {Range} range
+ *   The range to toggle at.
  * @returns {WorkspaceEdit}
+ *   The LSP workspace edit that can be applied to trigger the toggle.
  */
 export function toggleStrong(document, events, range) {
   return toggleSyntax(document, events, range, '**', 'strong')

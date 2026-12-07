@@ -10,19 +10,29 @@ import {toRange} from './position.js'
 
 /**
  * @typedef HeadingTokens
+ *   Tokens that represent a heading.
  * @property {Token} heading
+ *   The token that contains the full heading.
  * @property {Token} headingText
+ *   The token that contains the text of the heading.
  */
 
 /**
  * @typedef DocumentHeadings
+ *   A representation of all headings in a document.
  * @property {Map<string, HeadingTokens>} result
+ *   A map that maps a heading slug to its relevant tokens.
  * @property {(event: 'enter' | 'exit', token: Token) => undefined} collect
+ *   Collect information about document headings.
  */
 
 /**
+ * Create a document headings context.
+ *
  * @param {TextDocument} document
+ *   The text document to create a context for.
  * @returns {DocumentHeadings}
+ *   The document headings object.
  */
 export function createDocumentHeadings(document) {
   const slugger = new GithubSlugger()
@@ -80,19 +90,29 @@ export function createDocumentHeadings(document) {
 
 /**
  * @typedef DefinitionTokens
+ *   Tokens that represent a definition.
  * @property {Token} definition
+ *   The token that contains the full definition.
  * @property {Token} definitionLabel
+ *   The token that contains the label of the definition.
  */
 
 /**
  * @typedef DocumentReferences
+ *   A representation of all definitions in a document.
  * @property {Map<string, DefinitionTokens>} result
+ *   A map that maps a definition string to its relevant tokens.
  * @property {(event: 'enter' | 'exit', token: Token) => undefined} collect
+ *   Collect information about document definitions.
  */
 
 /**
+ * Create a document definitions context.
+ *
  * @param {TextDocument} document
+ *   The text document to create a context for.
  * @returns {DocumentReferences}
+ *   The document headings definitions.
  */
 export function createDocumentDefinitions(document) {
   /** @type {Map<string, DefinitionTokens>} */

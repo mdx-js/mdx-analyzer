@@ -34,26 +34,62 @@ import {parseDocument} from './util/micromark.js'
 
 /**
  * @typedef MdxLanguageServiceCommands
+ *   LSP-based
+ *   [commands](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#workspace_executeCommand)
+ *   to execute on a markdown document.
  * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleDelete
+ *   Toggle GFM ~~delete~~ syntax.
  * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleEmphasis
+ *   Toggle markdown *emphasis* syntax.
  * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleInlineCode
+ *   Toggle markdown `inline code` syntax.
  * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleStrong
+ *   Toggle markdown **strong** syntax.
  */
 
 /**
  * @typedef MdxLanguageService
+ *   An LSP-based language service for MDX documents.
  * @property {MdxLanguageServiceCommands} commands
+ *   LSP-based
+ *   [commands](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#workspace_executeCommand)
+ *   to execute on a markdown document.
  * @property {(document: TextDocument, position: Position) => CompletionItem[]} provideCompletion
+ *   Provide LSP
+ *   [completions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_completion)
+ *   for a text document at the given position.
  * @property {(document: TextDocument, position: Position) => DefinitionLink[]} provideDefinition
+ *   Provide LSP
+ *   [definitions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition)
+ *   for a text document at the given position.
  * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
+ *   Provide LSP
+ *   [document links](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink)
+ *   for a text document.
  * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
+ *   Provide LSP
+ *   [folding ranges](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange)
+ *   for a text document at the given position.
  * @property {(document: TextDocument, position: Position) => Hover | undefined} provideHover
+ *   Provide LSP
+ *   [hover information](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_hover)
+ *   for a text document at the given position.
  * @property {(document: TextDocument, position: Position) => Location[]} provideReferences
+ *   Provide LSP
+ *   [references](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_references)
+ *   for a text document at the given position.
  * @property {(extensions: Extension[]) => undefined} setExtensions
+ *   Update the micromark extension of the language service.
  */
 
 /**
+ * Create an MDX language service.
+ *
+ * The language service provides an LSP-compatible API. Internally it caches
+ * micromark events between requests.
+ *
  * @returns {MdxLanguageService}
+ *   The language service that was created.
  */
 export function createLanguageService() {
   /** @type {WeakMap<TextDocument, {version: number, events: Event[]}>} */
@@ -63,10 +99,17 @@ export function createLanguageService() {
   let micromarkExtensions = []
 
   /**
+   * Wrap a function that accepts a text document, so it uses cached micromark
+   * events.
+   *
    * @template {unknown[]} Params
+   *   The function arguments.
    * @template Returns
+   *   The return value.
    * @param {(document: TextDocument, events: Event[], ...params: Params) => Returns} fn
+   *   The function to wrap, which accepts a text document and events.
    * @returns {(document: TextDocument, ...params: Params) => Returns}
+   *   A function that doesn’t need events.
    */
   function withEvents(fn) {
     return (document, ...params) => {

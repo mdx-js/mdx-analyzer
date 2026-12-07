@@ -159,6 +159,7 @@ async function startServer() {
   }
 }
 
+// eslint-disable-next-line jsdoc/require-returns-check
 /**
  * Execute a command with correct arguments.
  *

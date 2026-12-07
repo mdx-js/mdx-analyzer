@@ -32,7 +32,10 @@
         "allowJs",
         "jsxImportSource"
       ],
-      "dynamicConfig": false
+      "dynamicConfig": false,
+      "extensions": [
+        ".mdx"
+      ]
     }
   },
   "scripts": {

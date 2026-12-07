@@ -38,7 +38,6 @@ In your [`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) file, add th
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
         // Content mapper options go here.
       }
@@ -49,9 +48,10 @@ In your [`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) file, add th
 
 ### Extensions
 
-The `extensions` field tells TypeScript which file extensions to let the content mapper handle.
-Typically you want to add `.mdx`, but you should also add `.md` for example if you use the MDX
-compiler to compile regular Markdown files.
+The `extensions` field tells TypeScript which file extensions to let the content mapper handle. It
+defaults to `[".mdx"]`. If you use the MDX compiler to compile regular Markdown files, list every
+extension you want to check, for example `[".mdx", ".md"]`. The list you specify replaces the
+default. TypeScript versions before 7.1 RC don’t read the default, so they need `extensions` listed.
 
 ### Options
 

@@ -1,12 +1,22 @@
 #!/usr/bin/env node
 
 /**
+ * @import {Extension} from 'micromark-util-types'
  * @import {TextDocumentIdentifier} from 'vscode-languageserver'
  */
 
 import {createLanguageService} from '@mdx-js/language-service'
+import {directive} from 'micromark-extension-directive'
+import {frontmatter} from 'micromark-extension-frontmatter'
+import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
+import {gfmFootnote} from 'micromark-extension-gfm-footnote'
+import {gfmStrikethrough} from 'micromark-extension-gfm-strikethrough'
+import {gfmTable} from 'micromark-extension-gfm-table'
+import {gfmTaskListItem} from 'micromark-extension-gfm-task-list-item'
+import {math} from 'micromark-extension-math'
 import {
   createConnection,
+  DidChangeConfigurationNotification,
   Range,
   TextDocuments,
   TextDocumentSyncKind
@@ -14,6 +24,7 @@ import {
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
 import pkg from '../package.json' with {type: 'json'}
+import {asRecord} from './utils.js'
 
 process.title = 'mdx-language-server'
 
@@ -65,6 +76,13 @@ connection.onInitialize(() => ({
     referencesProvider: true
   }
 }))
+
+connection.onInitialized(async () => {
+  await connection.client.register(DidChangeConfigurationNotification.type, {
+    section: 'mdx'
+  })
+})
+
 connection.onCompletion(
   withDocument((document, params) =>
     ls.provideCompletion(document, params.position)
@@ -85,6 +103,33 @@ connection.onReferences(
     ls.provideReferences(document, params.position)
   )
 )
+
+connection.onDidChangeConfiguration((params) => {
+  const extensionsConfig = asRecord(params.settings?.mdx?.extensions)
+
+  /** @type {Extension[]} */
+  const extensions = []
+  if (extensionsConfig.directive === true) {
+    extensions.push(directive())
+  }
+  if (extensionsConfig.frontmatter !== false) {
+    extensions.push(frontmatter(['toml', 'yaml']))
+  }
+  if (extensionsConfig.gfm !== false) {
+    extensions.push(
+      gfmAutolinkLiteral(),
+      gfmFootnote(),
+      gfmStrikethrough(),
+      gfmTable(),
+      gfmTaskListItem()
+    )
+  }
+  if (extensionsConfig.math === true) {
+    extensions.push(math())
+  }
+
+  ls.setExtensions(extensions)
+})
 
 /**
  * Remove the `mdx.` prefix from a command.

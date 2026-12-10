@@ -14,5 +14,5 @@
   "extensions": {
     "recommendations": ["typescriptteam.native-preview"]
   },
-  "folders": [{"path": "."}, {"path": "../packages/content-mapper/fixtures"}]
+  "folders": [{"path": "../packages/content-mapper/fixtures"}]
 }

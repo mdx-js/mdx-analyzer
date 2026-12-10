@@ -74,7 +74,7 @@ But since this project contains a [Visual Studio Code][vscode] extension, it’s
 most convenient to use Visual Studio Code.
 This project contains a debugging configuration for Visual Studio Code.
 From within the editor, press <kbd>F5</kbd> to build and debug the extension.
-This will open the [fixtures](./fixtures/fixtures.code-workspace) workspace with
+This will open the [fixtures](./.vscode/fixtures.code-workspace) workspace with
 a new profile.
 Use the [Volar Labs][] extension to inspect virtual code.
 

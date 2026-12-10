@@ -8,6 +8,21 @@ Please read through the following guidelines.
 > By interacting with this repository, organization, or community you agree to
 > abide by its terms.
 
+## Contents
+
+* [Contributions](#contributions)
+  * [Improve docs](#improve-docs)
+  * [Improve issues](#improve-issues)
+  * [Write code](#write-code)
+* [Submitting an issue](#submitting-an-issue)
+* [Submitting a pull request](#submitting-a-pull-request)
+* [Project](#project)
+  * [Structure](#structure)
+  * [Debug](#debug)
+  * [Tests](#tests)
+  * [Release](#release)
+* [Resources](#resources)
+
 ## Contributions
 
 There’s several ways to contribute, not just by writing code.
@@ -74,9 +89,42 @@ But since this project contains a [Visual Studio Code][vscode] extension, it’s
 most convenient to use Visual Studio Code.
 This project contains a debugging configuration for Visual Studio Code.
 From within the editor, press <kbd>F5</kbd> to build and debug the extension.
-This will open the [fixtures](./.vscode/fixtures.code-workspace) workspace with
-a new profile.
-Use the [Volar Labs][] extension to inspect virtual code.
+This will open the [fixtures](./.vscode/debug.code-workspace) workspace with a
+new profile.
+The debugger is attached to the Visual Studio Code extension, the MDX language
+server, and the MDX content mapper.
+You can set any breakpoints to start debugging.
+
+#### Language server
+
+The debugger is attached to the language server.
+You can trace MDX language server communication in the *MDX* output panel of the
+debugged Visual Studio Code instance.
+Make sure the log level is set to *Trace*.
+
+#### Content mapper
+
+You can trace the TypeScript language server communication in the *TypeScript*
+output panel of the debugged Visual Studio Code instance.
+Make sure the log level is set to *Trace*.
+
+Content mappers use STDIN and STDOUT for communication, so you can’t just log
+anything to the console.
+You can use STDERR (`console.error`).
+This logging will be forwarded to the TypeScript 7 output.
+
+You can also use the [content mapper inspector][] extension to inspect virtual
+code and its mappings.
+
+You can also debug the content mapper using `tsc` by setting the environment
+variable `TS_CONTENT_MAPPER_DEBUG`.
+This will log all content mapper communication.
+
+For example:
+
+```sh
+TS_CONTENT_MAPPER_DEBUG=1 tsc -b examples/react-router/tsconfig.json --runExternalCode
+```
 
 ### Tests
 
@@ -103,6 +151,8 @@ Studio Code extension to the [marketplace][], and create GitHub releases.
 
 [coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
+[content mapper inspector]: https://github.com/andrewbranch/vscode-content-mapper-inspector
+
 [marketplace]: https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx
 
 [project]: #project
@@ -110,7 +160,5 @@ Studio Code extension to the [marketplace][], and create GitHub releases.
 [sponsor]: https://mdxjs.com/community/sponsor/
 
 [support]: https://mdxjs.com/community/support/
-
-[volar labs]: https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volarjs-labs
 
 [vscode]: https://code.visualstudio.com

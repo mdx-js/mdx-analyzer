@@ -12,7 +12,10 @@
     "mdx.trace.server.verbosity": "compact"
   },
   "extensions": {
-    "recommendations": ["typescriptteam.native-preview"]
+    "recommendations": [
+      "andrewbranch.vscode-content-mapper-inspector",
+      "typescriptteam.native-preview"
+    ]
   },
   "folders": [
     {"path": "../examples"},

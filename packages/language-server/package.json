@@ -22,6 +22,8 @@
   ],
   "keywords": [
     "IntelliSense",
+    "language-server",
+    "lsp",
     "mdx",
     "typescript",
     "unified"

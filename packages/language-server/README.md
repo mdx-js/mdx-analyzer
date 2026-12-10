@@ -23,6 +23,7 @@ A [language server][lsp] for [MDX][].
   * [Visual Studio Code](#visual-studio-code)
 * [Compatibility](#compatibility)
 * [Security](#security)
+* [Related](#related)
 * [Contribute](#contribute)
 * [Sponsor](#sponsor)
 * [Changelog](#changelog)
@@ -31,18 +32,17 @@ A [language server][lsp] for [MDX][].
 ## What is this?
 
 This package provides a [language server][lsp] for [MDX][].
-The language server provides editor support based on [Volar][].
 
 ## When should I use this?
 
 You can use this package if you want to enhance your editor for [MDX][] files
-with features such as autocomplete and error diagnostics.
+with features such as autocomplete and definitions.
 Some editors can consume this package directly, others need a plugin in order to
 consume this package.
 
 ## Install
 
-In Node.js (version 16+), install with [npm][]:
+In Node.js (version 22+), install with [npm][]:
 
 ```sh
 npm install @mdx-js/language-server
@@ -58,13 +58,22 @@ same transports are supported.
 
 ### Language server features
 
-This language server supports all features supported by
-[`volar-service-markdown`][volar-service-markdown], plus some additional
-features specific to MDX.
+This language server supports the following [LSP][] features:
+
+* [Commands][lsp commands]; See the [Commands](#commands) section.
+* [Completions][lsp completion] for local headings.
+* [Definitions][lsp definition] for local headings and resource references.
+* [Document links][lsp document link] for image and link definitions and
+  resources.
+* [Folding ranges][lsp folding range] for block quotes, code fence, lists, and
+  sections.
+* [Hover information][lsp hover] for image previews in image and link
+  definitions and resources.
+* [References][lsp references] for resource references.
 
 #### Commands
 
-The language server supports the following [LSP commands][]:
+The language server supports the following [commands][lsp commands]:
 
 ##### `mdx.toggleDelete`
 
@@ -124,37 +133,16 @@ It uses the `workspace/applyEdit` command to apply edits.
 
 ### Configuration
 
-MDX language server supports the following LSP configuration options:
+MDX language server supports the following configuration options:
 
-* `mdx.trace.server.verbosity` (`"off"` | `"messages"` | `"compact"` |
-  `"verbose"`, default: `"off"`) —
-  Trace MDX language server requests in the output console.
-* `mdx.trace.server.format` (`"text"` | `"json"`, default: `"text"`) —
-  How to format traced MDX language server requests.
-* `mdx.validate.validateReferences` (`"ignore"` | `"hint"` | `"warning"` |
-  `"error"`, default: `"warning"`) —
-  Diagnostic level for invalid reference links, e.g. `[text][no-such-ref]`.
-* `mdx.validate.validateFragmentLinks` (`"ignore"` | `"hint"` | `"warning"` |
-  `"error"`, default: `"warning"`) —
-  Diagnostic level for fragments links to headers in the current file that don’t
-  exist, e.g. `[text](#no-such-header)`
-* `mdx.validate.validateFileLinks` (`"ignore"` | `"hint"` | `"warning"` |
-  `"error"`, default: `"warning"`) —
-  Diagnostic level for links to local files that don’t exist, e.g.
-  `[text](./no-such-file.png)`.
-* `mdx.validate.validateMarkdownFileLinkFragments` (`"ignore"` | `"hint"` |
-  `"warning"` | `"error"`, default: `"warning"`) —
-  Diagnostic level for the fragment part of links to other local markdown files,
-  e.g. `[text](./no-such-file.png)`.
-* `mdx.validate.validateUnusedLinkDefinitions` (`"ignore"` | `"hint"` |
-  `"warning"` | `"error"`, default: `"warning"`) —
-  Diagnostic level for link definitions that aren’t used anywhere.
-  `[never-used]: http://example.com`.
-* `mdx.validate.validateDuplicateLinkDefinitions` (`"ignore"` | `"hint"` |
-  `"warning"` | `"error"`, default: `"warning"`) —
-  Diagnostic level for duplicate link definitions.
-* `mdx.validate.ignoreLinks` (`Array<string>`, optional) —
-  Glob of links that should not be validated.
+* `mdx.extensions.directive` (boolean, default: false) —
+  Enable the [directive][] syntax extension in the MDX language server.
+* `mdx.extensions.frontmatter` (boolean, default: true) —
+  Enable the [frontmatter][] syntax extension in the MDX language server.
+* `mdx.extensions.gfm` (boolean, default: true) —
+  Enable the [GFM][] syntax extension in the MDX language server.
+* `mdx.extensions.math` (boolean, default: false) —
+  Enable the [math][] syntax extension in the MDX language server.
 
 ## Editors
 
@@ -189,8 +177,8 @@ Use [`unifiedjs.vscode-mdx`][vscode-mdx] to use the MDX language server with
 
 This project is compatible Node.js 22+.
 
-This project uses [`vscode-languageserver`][vscode-languageserver] 9, which
-implements language server protocol 3.17.4.
+This project uses [`vscode-languageserver`][vscode-languageserver] 11, which
+implements language server protocol 3.18.
 It should work anywhere where LSP 3.6.0 or later is implemented.
 
 ## Security
@@ -199,6 +187,11 @@ This package provides IntelliSense for [MDX][] files.
 Some IntelliSense features modify your source code, for example suggestions and
 automatic refactors.
 It is recommended to keep your source code under version control.
+
+## Related
+
+* [`mdxlint-language-server`][mdxlint-language-server] —
+  A language server that provides MDX linting
 
 ## Contribute
 
@@ -309,17 +302,39 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx-analyzer/main.svg
 
+[directive]: https://github.com/micromark/micromark-extension-directive
+
 [downloads]: https://www.npmjs.com/package/@mdx-js/language-server
 
 [downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/language-server.svg
 
+[frontmatter]: https://github.com/micromark/micromark-extension-frontmatter
+
+[gfm]: https://github.com/micromark/micromark-extension-gfm
+
 [lsp]: https://microsoft.github.io/language-server-protocol
 
-[lsp commands]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#command
+[lsp commands]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#command
+
+[lsp completion]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/
+
+[lsp definition]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition
+
+[lsp document link]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink
+
+[lsp folding range]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange
+
+[lsp hover]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_hover
+
+[lsp references]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_references
 
 [lsp-mode]: https://github.com/emacs-lsp/lsp-mode
 
+[math]: https://github.com/micromark/micromark-extension-math
+
 [mdx]: https://mdxjs.com
+
+[mdxlint-language-server]: https://github.com/remcohaszing/mdxlint-language-server
 
 [mit]: LICENSE
 
@@ -334,10 +349,6 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
 
 [support]: https://mdxjs.com/community/support/
-
-[volar]: https://volarjs.dev
-
-[volar-service-markdown]: https://github.com/volarjs/services/tree/master/packages/markdown
 
 [vscode]: https://code.visualstudio.com
 

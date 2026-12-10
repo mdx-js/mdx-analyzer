@@ -19,6 +19,7 @@
 * [ESLint](#eslint)
 * [Auto-close tags](#auto-close-tags)
 * [Prettier](#prettier)
+* [mdxlint](#mdxlint)
 * [Sponsor](#sponsor)
 * [Changelog](#changelog)
 * [License](#license)
@@ -37,10 +38,15 @@ ext install unifiedjs.vscode-mdx
 
 All [MDX language server configurations][] can be configured via
 [Visual Studio Code][vscode] settings.
-MDX for VSCode supports the following additional setting:
+MDX for VSCode supports the following additional settings:
 
 * `mdx.server.enable` (`boolean`, default: `true`) —
   Enable the MDX language server.
+* `mdx.trace.server.verbosity` (`"off"` | `"messages"` | `"compact"` |
+  `"verbose"`, default: `"off"`) —
+  Trace MDX language server requests in the output console.
+* `mdx.trace.server.format` (`"text"` | `"json"`, default: `"text"`) —
+  How to format traced MDX language server requests.
 
 ## TypeScript
 
@@ -188,6 +194,12 @@ To opt out, add the following line to your `.prettierignore` file:
 *.mdx
 ```
 
+## mdxlint
+
+You can lint files with [mdxlint][].
+To integrate mdxlint in Visual Studio Code, install the
+[VS Code mdxlint extension][vscode-mdxlint].
+
 ## Sponsor
 
 See [§ Sponsor][sponsor] on our site for how to help financially.
@@ -300,6 +312,8 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [mdx language server configurations]: https://github.com/mdx-js/mdx-analyzer/blob/main/packages/language-server#configuration
 
+[mdxlint]: https://github.com/remcohaszing/mdxlint
+
 [mit]: http://opensource.org/licenses/MIT
 
 [openvsx]: https://open-vsx.org/extension/unifiedjs/vscode-mdx
@@ -315,3 +329,5 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [vscode]: https://code.visualstudio.com
 
 [vscode-eslint]: https://github.com/microsoft/vscode-eslint
+
+[vscode-mdxlint]: https://github.com/remcohaszing/vscode-mdxlint

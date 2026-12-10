@@ -22,8 +22,8 @@ This repository contains the code to provide editor tooling support for [MDX][].
 
 This repository contains the following workspaces:
 
-* [`@mdx-js/language-service`][] provides utilities to integrate MDX into
-  [Volar][].
+* [`@mdx-js/language-service`][] provides an [LSP][]-based programmatic language
+* service for [MDX][].
 * [`@mdx-js/language-server`][] provides an MDX language server using the
   [Language Server Protocol][].
 * [`vscode-mdx`][] integrates the MDX language server into
@@ -293,6 +293,8 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 
 [language server protocol]: https://microsoft.github.io/language-server-protocol/
 
+[lsp]: https://microsoft.github.io/language-server-protocol
+
 [mdx]: https://github.com/mdx-js/mdx
 
 [mit]: http://opensource.org/licenses/MIT
@@ -314,5 +316,3 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 [support]: https://mdxjs.com/community/support/
 
 [visual studio code]: https://code.visualstudio.com/
-
-[volar]: https://volarjs.dev

@@ -7,6 +7,6 @@
     }
   ],
   "access": "public",
-  "ignore": ["./package.json"],
+  "ignore": ["./examples/*/package.json", "./package.json"],
   "privatePackages": true
 }

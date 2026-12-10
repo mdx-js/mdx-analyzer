@@ -47,31 +47,24 @@ async function registerContentMapper(context) {
     }
 
     const {name, typescript, version} = pkg
-    const {compilerOptions, dynamicConfig} = typescript.contentMapper
 
-    const {packageJSON} = context.extension
-
-    contentMapper = api.registerContentMappers(
-      `${packageJSON.publisher}.${packageJSON.name}`,
-      [
-        {
-          extensions: typescript.contentMapper.extensions,
-          inferredProjectContribution: {
-            manifest: {
-              name,
-              version,
-              exec: [
-                process.execPath,
-                context.asAbsolutePath('dist/mdx-content-mapper.js')
-              ],
-              cwd: extension.extensionUri,
-              compilerOptions,
-              dynamicConfig
-            }
+    contentMapper = api.registerContentMappers(context.extension.id, [
+      {
+        extensions: typescript.contentMapper.extensions,
+        inferredProjectContribution: {
+          manifest: {
+            ...typescript.contentMapper,
+            name,
+            version,
+            exec: [
+              process.execPath,
+              context.asAbsolutePath('dist/mdx-content-mapper.js')
+            ],
+            cwd: extension.extensionUri
           }
         }
-      ]
-    )
+      }
+    ])
   }
 
   context.subscriptions.push({dispose: unregister})

@@ -14,13 +14,13 @@
         "--skip-release-notes",
         "--skip-welcome",
         "--extensionDevelopmentPath=${workspaceFolder}/packages/vscode-mdx",
-        "${workspaceFolder}/.vscode/fixtures.code-workspace"
+        "${workspaceFolder}/.vscode/debug.code-workspace"
       ],
       "env": {
         "NODE_OPTIONS": "--enable-source-maps"
       },
       "outFiles": ["${workspaceFolder}/packages/vscode-mdx/dist/**/*.js"],
-      "skipFiles": ["<node_internals>/**", "**/typescript/**"],
+      "skipFiles": ["<node_internals>/**"],
       "preLaunchTask": "build"
     }
   ]

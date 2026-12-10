@@ -73,7 +73,7 @@ test('tsconfig.json', async () => {
     names
       .filter((name) => name !== 'tsconfig.json')
       .sort()
-      .map((name) => `    { "path": "./${name}/tsconfig.json" }`)
+      .map((name) => `    {"path": "./${name}/tsconfig.json"}`)
       .join(',\n'),
     '  ]',
     '}',

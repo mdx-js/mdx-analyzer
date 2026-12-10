@@ -24,7 +24,6 @@
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
         "preset": "next",
         "providerImportSource": "./mdx-components.tsx"

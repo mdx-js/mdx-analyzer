@@ -14,7 +14,6 @@
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
         "preset": "@react-router/fs-routes",
         "providerImportSource": "#mdx-components"

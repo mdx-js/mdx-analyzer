@@ -8,7 +8,6 @@
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
         "providerImportSource": "./mdx-components.tsx"
       }

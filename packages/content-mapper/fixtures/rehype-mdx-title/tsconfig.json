@@ -7,7 +7,6 @@
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
         "rehypePlugins": ["rehype-mdx-title"]
       }

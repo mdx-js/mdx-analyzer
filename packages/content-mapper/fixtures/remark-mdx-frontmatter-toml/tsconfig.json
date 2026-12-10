@@ -7,9 +7,11 @@
   "contentMappers": [
     {
       "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"],
       "options": {
-        "remarkPlugins": [["remark-frontmatter", ["toml", "yaml"]], "remark-mdx-frontmatter"]
+        "remarkPlugins": [
+          ["remark-frontmatter", ["toml", "yaml"]],
+          "remark-mdx-frontmatter"
+        ]
       }
     }
   ]

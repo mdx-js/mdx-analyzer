@@ -7,8 +7,7 @@
   },
   "contentMappers": [
     {
-      "package": "@mdx-js/content-mapper",
-      "extensions": [".mdx"]
+      "package": "@mdx-js/content-mapper"
     }
   ]
 }

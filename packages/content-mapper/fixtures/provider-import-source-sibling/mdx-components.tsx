@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type {ComponentProps, ReactNode} from 'react'
 
 function Heading(props: ComponentProps<'h1'>): ReactNode {
   return <h1 {...props} />

@@ -1,4 +1,5 @@
 out/
-packages/content-mapper/fixtures
+*.markdown
+*.mkdn
 *.md
 *.mdx

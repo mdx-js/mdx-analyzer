@@ -1,37 +1,18 @@
 /**
- * @import {ExecuteCommandSignature, LabsInfo} from '@volar/vscode'
  * @import {ExtensionAPI} from '@typescript/native/vscode'
- * @import {ExtensionContext} from 'vscode'
+ * @import {Disposable, ExtensionContext} from 'vscode'
+ * @import {ExecuteCommandSignature} from 'vscode-languageclient';
  */
 
 // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
 import pkg from '@mdx-js/content-mapper/package.json' with {type: 'json'}
-// eslint-disable-next-line import-x/no-extraneous-dependencies
-import * as languageServerProtocol from '@volar/language-server/protocol.js'
-import {
-  activateAutoInsertion,
-  activateDocumentDropEdit,
-  createLabsInfo
-} from '@volar/vscode'
-// eslint-disable-next-line import-x/no-extraneous-dependencies
-import {LanguageClient, TransportKind} from '@volar/vscode/node.js'
-import {
-  Disposable,
-  extensions,
-  ProgressLocation,
-  window,
-  workspace
-} from 'vscode'
+import {extensions, ProgressLocation, window, workspace} from 'vscode'
+import {LanguageClient, TransportKind} from 'vscode-languageclient/node'
 
 /**
  * @type {LanguageClient}
  */
 let client
-
-/**
- * @type {Disposable}
- */
-let disposable
 
 /**
  * @param {ExtensionContext} context
@@ -103,10 +84,7 @@ async function registerContentMapper(context) {
  *
  * @param {ExtensionContext} context
  *   The extension context as given by VSCode.
- * @returns {Promise<LabsInfo>}
- *   Info for the
- *   [Volar,js Labs](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volarjs-labs)
- *   extension.
+ * @returns {Promise<undefined>}
  */
 export async function activate(context) {
   await registerContentMapper(context)
@@ -137,11 +115,6 @@ export async function activate(context) {
     })
   )
 
-  const volarLabs = createLabsInfo(languageServerProtocol)
-  volarLabs.addLanguageClient(client)
-
-  return volarLabs.extensionExports
-
   /**
    * Stop the language server. Then restart it if the config enables it.
    */
@@ -165,8 +138,6 @@ export async function deactivate() {
  */
 async function stopServer() {
   if (client?.needsStop()) {
-    disposable.dispose()
-
     await client.stop()
   }
 }
@@ -183,11 +154,6 @@ async function startServer() {
       },
       async () => {
         await client.start()
-
-        disposable = Disposable.from(
-          activateAutoInsertion('mdx', client),
-          activateDocumentDropEdit('mdx', client)
-        )
       }
     )
   }

@@ -8,7 +8,7 @@
 [![Backers][backers-badge]][collective]
 [![Chat][chat-badge]][chat]
 
-[MDX][] support for [Volar][].
+An [LSP][]-based language service for [MDX][].
 
 ## Contents
 
@@ -17,9 +17,9 @@
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`createMdxLanguagePlugin([plugins][, checkMdx][, jsxImportSource])`](#createmdxlanguagepluginplugins-checkmdx-jsximportsource)
-  * [`createMdxServicePlugin(options)`](#createmdxservicepluginoptions)
-  * [`resolvePlugins(mdxConfig, resolvePlugin)`](#resolvepluginsmdxconfig-resolveplugin)
+  * [`createLanguageService()`](#createlanguageservice)
+  * [`MdxLanguageService`](#mdxlanguageservice)
+  * [`MdxLanguageServiceCommands`](#mdxlanguageservicecommands)
 * [Compatibility](#compatibility)
 * [Types](#types)
 * [Security](#security)
@@ -30,22 +30,19 @@
 
 ## What is this?
 
-This package implements the logic needed to integrate [MDX][] into [Volar][].
-It implements a language plugin which makes Volar understand MDX files.
-It also implements a service plugin, which provides some additional
-functionality specific to MDX files.
+This package exports a programmatic [LSP][] interface which can be used to build
+[MDX][] editor features.
 
 ## When should I use this?
 
 This package is intended for use by
 [`@mdx-js/language-server`][mdx-language-server].
-It can also be used with other [Volar][] integrations, such as
-[`@volar/monaco`][volar-monaco].
+It can also be used to integrate MDX editor features into other projects.
 
 ## Install
 
 This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+In Node.js (version 22+), install with [npm][]:
 
 ```sh
 npm install @mdx-js/language-service
@@ -55,9 +52,7 @@ In Deno with [`esm.sh`][esmsh]:
 
 ```js
 import {
-  createMdxLanguagePlugin,
-  createMdxServicePlugin,
-  resolvePlugins
+  createLanguageService
 } from 'https://esm.sh/@mdx-js/language-service'
 ```
 
@@ -66,97 +61,105 @@ In browsers with [`esm.sh`][esmsh]:
 ```html
 <script type="module">
   import {
-    createMdxLanguagePlugin,
-    createMdxServicePlugin,
-    resolvePlugins
+    createLanguageService
   } from 'https://esm.sh/@mdx-js/language-service?bundle'
 </script>
 ```
 
 ## Use
 
-This package exports functions for use with [Volar][].
-See the [API][] documentation for each function to see what it does.
+* First, create a language service.
+  This language service creates an internal cache, so each document is only
+  parsed once.
+* Optionally, configure [micromark extensions][]
+* Lastly, provide editor integration by handling editor requests.
+
+```js
+import {createLanguageService} from '@mdx-js/language-service'
+import {gfm} from 'micromark-extension-gfm'
+import {TextDocument} from 'vscode-languageserver-textdocument'
+import {Position} from 'vscode-languageserver-types'
+
+// Create a stateful language service.
+const ls = createLanguageService()
+
+// Optionally, configure micromark extensions.
+ls.setExtensions([gfm()])
+
+// Get a document somehow. Typically these are synchronized by an editor integration.
+const document = TextDocument.create(
+  'file:///home/user/Projects/example.mdx',
+  'mdx',
+  1,
+  '![MDX icon](https://mdxjs.com/icon.svg)'
+)
+
+// Get hover information at a given position.
+const position = Position.create(0, 30)
+const hover = ls.provideHover(document, position)
+
+// Do something with this hover information.
+console.log(hover)
+```
 
 ## API
 
-This package exports the identifiers `createMdxLanguagePlugin`,
-`createMdxServicePlugin`, and `resolveRemarkPlugins`.
+This package exports the identifier `createLanguageService`.
 There is no default export.
 
-### `createMdxLanguagePlugin([plugins][, checkMdx][, jsxImportSource])`
+### `createLanguageService()`
 
-Create a [Volar][] language plugin to support [MDX][].
+Create an MDX language service.
 
-#### Parameters
-
-* `plugins` ([`PluggableList`][pluggablelist], optional) —
-  A list of remark syntax plugins.
-  Only syntax plugins are supported.
-  Transformers are unused.
-* `checkMdx` (`boolean`, default: `false`) —
-  If true, check MDX files strictly.
-* `jsxImportSource` (`string`, default: `react`) —
-  The JSX import source to use in the embedded JavaScript file.
+The language service provides an LSP-compatible API.
+Internally it caches micromark events between requests.
 
 #### Returns
 
-A Volar language plugin to support MDX.
+([`MdxLanguageService`][mdxlanguageservice])
 
-### `createMdxServicePlugin(options)`
+### `MdxLanguageService`
 
-Create a [Volar][] service module to support [MDX][].
-The service supports:
+An LSP-based language service for MDX documents.
 
-* Reporting diagnostics for parsing errors.
-* Document drop support for images.
-* Custom commands.
+#### Fields
 
-The following commands are supported:
+* `commands` ([`MdxLanguageServiceCommands`][mdxlanguageservicecommands])
+  — LSP-based [commands][lsp commands] to execute on a markdown document.
+* `provideCompletion(document: TextDocument, position: Position): CompletionItem[]`
+  — Provide LSP [completions][lsp completion] for a text document at the given
+  position.
+* `provideDefinition(document: TextDocument, position: Position): DefinitionLink[]`
+  — Provide LSP [definitions][lsp definition] for a text document at the given
+  position.
+* `provideDocumentLinks(document: TextDocument): DocumentLink[]`
+  — Provide LSP [document links][lsp document link] for a text document.
+* `provideFoldingRanges(document: TextDocument): FoldingRange[]`
+  — Provide LSP [folding ranges][lsp folding range] for a text document at the
+  given position.
+* `provideHover(document: TextDocument, position: Position): Hover | undefined`
+  — Provide LSP [hover information][lsp hover] for a text document at the given
+  position.
+* `provideReferences(document: TextDocument, position: Position): Location[]`
+  — Provide LSP [references][lsp references] for a text document at the given
+  position.
+* `setExtensions(extensions: Extension[]): undefined`
+  — Update the micromark extension of the language service.
 
-* `mdx.toggleDelete` — Toggle delete syntax at the cursor position.
-  This takes the URI as its first argument, and the LSP selection range as its
-  second argument.
-* `mdx.toggleEmphasis` — Toggle emphasis syntax at the cursor position.
-  This takes the URI as its first argument, and the LSP selection range as its
-  second argument.
-* `mdx.toggleInlineCode` — Toggle inline code syntax at the cursor position.
-  This takes the URI as its first argument, and the LSP selection range as its
-  second argument.
-* `mdx.toggleStrong` — Toggle strong syntax at the cursor position.
-  This takes the URI as its first argument, and the LSP selection range as its
-  second argument.
+### `MdxLanguageServiceCommands`
 
-#### Parameters
+LSP-based [commands][lsp commands] to execute on a markdown document.
 
-* `options` — An object with the following properties:
-  * `applyEdit` — A function to apply an LSP workspace edit.
+#### Fields
 
-#### Returns
-
-The Volar service plugin for MDX files.
-
-### `resolvePlugins(mdxConfig, resolvePlugin)`
-
-Resolve plugins from TypeScript’s parsed command line options.
-
-#### Parameters
-
-* `mdxConfig` (`unknown`) —
-  The parsed command line options from which to resolve plugins.
-* `resolvePlugin` (`Function`) —
-  A function which takes a plugin name, and resolvs it to a remark plugin.
-
-#### Returns
-
-A tuple where the first item is n array of resolved plugins,
-or `undefined` in case of an invalid configuration.
-The second item is an array of supported transformer plugins.
-The supported transformer plugins are:
-
-* [`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)
-* [`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)
-* [`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter)
+* `toggleDelete(document: TextDocument, range: Range): WorkspaceEdit`
+  — Toggle GFM ~~delete~~ syntax.
+* `toggleEmphasis(document: TextDocument, range: Range): WorkspaceEdit`
+  — Toggle markdown *emphasis* syntax.
+* `toggleInlineCode(document: TextDocument, range: Range): WorkspaceEdit`
+  — Toggle markdown `inline code` syntax.
+* `toggleStrong(document: TextDocument, range: Range): WorkspaceEdit`
+  — Toggle markdown **strong** syntax.
 
 ## Compatibility
 
@@ -260,8 +263,6 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [MIT][] © [Remco Haszing][author]
 
-[api]: #api
-
 [author]: https://github.com/remcohaszing
 
 [backers-badge]: https://opencollective.com/unified/backers/badge.svg
@@ -292,15 +293,35 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [esmsh]: https://esm.sh
 
+[lsp]: https://microsoft.github.io/language-server-protocol
+
+[lsp commands]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#command
+
+[lsp completion]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/
+
+[lsp definition]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition
+
+[lsp document link]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink
+
+[lsp folding range]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange
+
+[lsp hover]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_hover
+
+[lsp references]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_references
+
 [mdx]: https://mdxjs.com
 
 [mdx-language-server]: https://github.com/mdx-js/mdx-analyzer/tree/main/packages/language-server
 
+[mdxlanguageservice]: #mdxlanguageservice
+
+[mdxlanguageservicecommands]: #mdxlanguageservicecommands
+
+[micromark extensions]: https://github.com/micromark/micromark#extensions
+
 [mit]: LICENSE
 
 [npm]: https://docs.npmjs.com/cli/install
-
-[pluggablelist]: https://github.com/unifiedjs/unified?tab=readme-ov-file#pluggablelist
 
 [size]: https://bundlejs.com/?q=@mdx-js/language-service
 
@@ -313,7 +334,3 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [support]: https://mdxjs.com/community/support/
 
 [typescript]: https://typescriptlang.org
-
-[volar]: https://volarjs.dev
-
-[volar-monaco]: https://github.com/volarjs/volar.js/tree/master/packages/monaco

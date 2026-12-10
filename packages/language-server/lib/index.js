@@ -1,51 +1,177 @@
 #!/usr/bin/env node
 
 /**
- * @import {PluggableList} from 'unified'
+ * @import {Extension} from 'micromark-util-types'
+ * @import {TextDocumentIdentifier} from 'vscode-languageserver'
  */
 
-import {
-  createMdxLanguagePlugin,
-  createMdxServicePlugin
-} from '@mdx-js/language-service'
+import {createLanguageService} from '@mdx-js/language-service'
+import {directive} from 'micromark-extension-directive'
+import {frontmatter} from 'micromark-extension-frontmatter'
+import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
+import {gfmFootnote} from 'micromark-extension-gfm-footnote'
+import {gfmStrikethrough} from 'micromark-extension-gfm-strikethrough'
+import {gfmTable} from 'micromark-extension-gfm-table'
+import {gfmTaskListItem} from 'micromark-extension-gfm-task-list-item'
+import {math} from 'micromark-extension-math'
 import {
   createConnection,
-  createServer,
-  createSimpleProject
-} from '@volar/language-server/node.js'
-import remarkFrontmatter from 'remark-frontmatter'
-import remarkGfm from 'remark-gfm'
-import {create as createMarkdownServicePlugin} from 'volar-service-markdown'
+  DidChangeConfigurationNotification,
+  Range,
+  TextDocuments,
+  TextDocumentSyncKind
+} from 'vscode-languageserver/node'
+import {TextDocument} from 'vscode-languageserver-textdocument'
+
+import pkg from '../package.json' with {type: 'json'}
+import {asRecord} from './utils.js'
 
 process.title = 'mdx-language-server'
 
-/** @type {PluggableList} */
-const defaultPlugins = [[remarkFrontmatter, ['toml', 'yaml']], remarkGfm]
 const connection = createConnection()
-const server = createServer(connection)
+const ls = createLanguageService()
+const documents = new TextDocuments(TextDocument)
+documents.listen(connection)
 
-connection.onInitialize((parameters) =>
-  server.initialize(
-    parameters,
-    createSimpleProject([
-      createMdxLanguagePlugin(defaultPlugins, [], false, 'react')
-    ]),
-    [
-      createMarkdownServicePlugin({
-        getDiagnosticOptions(document, context) {
-          return context.env.getConfiguration?.('mdx.validate')
-        }
-      }),
-      createMdxServicePlugin(connection.workspace)
-    ]
+/**
+ * Turn a function that accepts a text document into one that accepts a
+ * text document identifier.
+ *
+ * @template {{textDocument: TextDocumentIdentifier}} Params
+ *   The LSP request params that include a text document identifier.
+ * @template Returns
+ *   The function return type.
+ * @param {(document: TextDocument, params: Params) => Returns} fn
+ *   The unwrapped function.
+ * @returns {(params: Params) => Returns | undefined}
+ *   The wrapped function.
+ */
+function withDocument(fn) {
+  return (params) => {
+    const document = documents.get(params.textDocument.uri)
+
+    if (!document) {
+      return
+    }
+
+    return fn(document, params)
+  }
+}
+
+connection.onInitialize(() => ({
+  serverInfo: {
+    name: pkg.version,
+    version: pkg.version
+  },
+  capabilities: {
+    textDocumentSync: TextDocumentSyncKind.Incremental,
+    completionProvider: {},
+    definitionProvider: true,
+    documentLinkProvider: {},
+    executeCommandProvider: {
+      commands: Object.keys(ls.commands).map((command) => `mdx.${command}`)
+    },
+    foldingRangeProvider: true,
+    hoverProvider: true,
+    referencesProvider: true
+  }
+}))
+
+connection.onInitialized(async () => {
+  await connection.client.register(DidChangeConfigurationNotification.type, {
+    section: 'mdx'
+  })
+})
+
+connection.onCompletion(
+  withDocument((document, params) =>
+    ls.provideCompletion(document, params.position)
+  )
+)
+connection.onDefinition(
+  withDocument((document, params) =>
+    ls.provideDefinition(document, params.position)
+  )
+)
+connection.onDocumentLinks(withDocument(ls.provideDocumentLinks))
+connection.onFoldingRanges(withDocument(ls.provideFoldingRanges))
+connection.onHover(
+  withDocument((document, params) => ls.provideHover(document, params.position))
+)
+connection.onReferences(
+  withDocument((document, params) =>
+    ls.provideReferences(document, params.position)
   )
 )
 
-connection.onInitialized(() => {
-  const extensions = ['mdx']
+connection.onDidChangeConfiguration((params) => {
+  const extensionsConfig = asRecord(params.settings?.mdx?.extensions)
 
-  server.initialized()
-  server.fileWatcher.watchFiles([`**/*.{${extensions.join(',')}}`])
+  /** @type {Extension[]} */
+  const extensions = []
+  if (extensionsConfig.directive === true) {
+    extensions.push(directive())
+  }
+  if (extensionsConfig.frontmatter !== false) {
+    extensions.push(frontmatter(['toml', 'yaml']))
+  }
+  if (extensionsConfig.gfm !== false) {
+    extensions.push(
+      gfmAutolinkLiteral(),
+      gfmFootnote(),
+      gfmStrikethrough(),
+      gfmTable(),
+      gfmTaskListItem()
+    )
+  }
+  if (extensionsConfig.math === true) {
+    extensions.push(math())
+  }
+
+  ls.setExtensions(extensions)
+})
+
+/**
+ * Remove the `mdx.` prefix from a command.
+ *
+ * @param {string} command
+ *   The command to unprefix.
+ * @returns {string}
+ *   The unprefixed command.
+ */
+function unprefixCommand(command) {
+  if (command.startsWith('mdx.')) {
+    return command.slice(4)
+  }
+
+  return command
+}
+
+connection.onExecuteCommand(async (params) => {
+  const command = unprefixCommand(params.command)
+  switch (command) {
+    case 'toggleDelete':
+    case 'toggleEmphasis':
+    case 'toggleInlineCode':
+    case 'toggleStrong': {
+      if (!params.arguments) {
+        return
+      }
+
+      const [uri, range] = params.arguments
+      if (!Range.is(range)) {
+        return
+      }
+
+      const document = documents.get(uri)
+      if (!document) {
+        return
+      }
+
+      const edit = ls.commands[command](document, range)
+      await connection.workspace.applyEdit(edit)
+    }
+  }
 })
 
 connection.listen()

@@ -96,20 +96,16 @@ jobs:
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
-      - run: npm install
+      - run: npm ci
       - if: needs.pack.outputs.extension == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: vscode-extension
           path: vscode-extension
       - if: needs.pack.outputs.extension == 'true'
-        run: npx ovsx publish --packagePath vscode-extension/*.vsix --skip-duplicate
-        env:
-          OVSX_PAT: ${{secrets.OPEN_VSX_TOKEN}}
+        run: npx ovsx publish --packagePath vscode-extension/*.vsix --skip-duplicate --trusted-publishing
       - if: needs.pack.outputs.extension == 'true'
-        run: npx vsce publish --packagePath vscode-extension/*.vsix --skip-duplicate
-        env:
-          VSCE_PAT: ${{secrets.VSCE_TOKEN}}
+        run: npx vsce publish --packagePath vscode-extension/*.vsix --skip-duplicate --oidc
       - uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           pack-dir-artifact-id: ${{needs.pack.outputs.pack-dir-artifact-id}}

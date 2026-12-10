@@ -7,6 +7,6 @@
     }
   ],
   "access": "public",
-  "ignore": ["./examples/*/package.json", "./package.json"],
+  "ignore": ["mdx-analyzer", "@examples/*"],
   "privatePackages": true
 }

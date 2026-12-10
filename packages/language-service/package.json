@@ -48,15 +48,12 @@
     "micromark-extension-mdx-md": "^2.0.0",
     "micromark-extension-mdxjs-esm": "^3.0.0",
     "micromark-util-types": "^2.0.0",
-    "unist-util-lsp": "^2.0.0",
-    "unist-util-visit-parents": "^6.0.0",
-    "vfile-message": "^4.0.0",
     "vscode-languageserver-types": "^3.0.0",
-    "vscode-languageserver-textdocument": "^1.0.0",
-    "vscode-uri": "^3.0.0"
+    "vscode-languageserver-textdocument": "^1.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/mdast": "^4.0.0",
+    "@types/node": "^26.0.0",
     "micromark-extension-gfm": "^3.0.0"
   },
   "sideEffects": false

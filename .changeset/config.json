@@ -3,6 +3,7 @@
   "changelog": [
     "@changesets/changelog-github",
     {
+      "disableThanks": true,
       "repo": "mdx-js/mdx-analyzer"
     }
   ],

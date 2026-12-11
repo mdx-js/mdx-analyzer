@@ -9,5 +9,6 @@
   ],
   "access": "public",
   "ignore": ["mdx-analyzer", "@examples/*"],
-  "privatePackages": true
+  "privatePackages": true,
+  "stagedPublishing": true
 }

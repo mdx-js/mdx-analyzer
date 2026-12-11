@@ -29,7 +29,14 @@ import {asRecord} from './utils.js'
 process.title = 'mdx-language-server'
 
 const connection = createConnection()
-const ls = createLanguageService()
+const ls = createLanguageService({
+  readDirectory(uri) {
+    return connection.sendRequest(
+      'mdx/fs/readDirectory',
+      /** @satisfies {TextDocumentIdentifier} */ ({uri})
+    )
+  }
+})
 const documents = new TextDocuments(TextDocument)
 documents.listen(connection)
 

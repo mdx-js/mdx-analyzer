@@ -12,6 +12,7 @@
  *   Range,
  *   WorkspaceEdit
  * } from 'vscode-languageserver-types'
+ * @import {Promisable} from './util/types.js'
  */
 
 import {mdxExpression} from 'micromark-extension-mdx-expression'
@@ -31,6 +32,22 @@ import {provideHover} from './features/hover.js'
 import {provideReferences} from './features/references.js'
 import {acorn} from './util/acorn.js'
 import {parseDocument} from './util/micromark.js'
+
+/**
+ * @typedef FileEntry
+ *   Metadata about a file.
+ * @property {string} name
+ *   The file name.
+ * @property {boolean} isDirectory
+ *   Whether or not a file is a directory.
+ */
+
+/**
+ * @typedef MdxLanguageServiceOptions
+ *   Options for creating an MDX language service.
+ * @property {(directory: string) => Promisable<FileEntry[]>} readDirectory
+ *   Read the contents of a given directory
+ */
 
 /**
  * @typedef MdxLanguageServiceCommands
@@ -54,7 +71,8 @@ import {parseDocument} from './util/micromark.js'
  *   LSP-based
  *   [commands](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#workspace_executeCommand)
  *   to execute on a markdown document.
- * @property {(document: TextDocument, position: Position) => CompletionItem[]} provideCompletion
+ * @property {(document: TextDocument, position: Position) => Promise<CompletionItem[]>}
+ *     provideCompletion
  *   Provide LSP
  *   [completions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_completion)
  *   for a text document at the given position.
@@ -88,10 +106,12 @@ import {parseDocument} from './util/micromark.js'
  * The language service provides an LSP-compatible API. Internally it caches
  * micromark events between requests.
  *
+ * @param {MdxLanguageServiceOptions} options
+ *   Options for creating the language service.
  * @returns {MdxLanguageService}
  *   The language service that was created.
  */
-export function createLanguageService() {
+export function createLanguageService(options) {
   /** @type {WeakMap<TextDocument, {version: number, events: Event[]}>} */
   let eventMap = new WeakMap()
 
@@ -138,6 +158,22 @@ export function createLanguageService() {
     }
   }
 
+  /**
+   * Wrap a function that accepts a text document, so it receives options as its first argument.
+   *
+   * @template {unknown[]} Params
+   *   The function arguments.
+   * @template Returns
+   *   The return value.
+   * @param {(options: MdxLanguageServiceOptions, ...params: Params) => Returns} fn
+   *   The function to wrap, which accepts a text document and events.
+   * @returns {(...params: Params) => Returns}
+   *   A function that doesn’t need events.
+   */
+  function withOptions(fn) {
+    return (...params) => fn(options, ...params)
+  }
+
   return {
     commands: {
       toggleDelete: withEvents(toggleDelete),
@@ -145,7 +181,7 @@ export function createLanguageService() {
       toggleInlineCode: withEvents(toggleInlineCode),
       toggleStrong: withEvents(toggleStrong)
     },
-    provideCompletion: withEvents(provideCompletion),
+    provideCompletion: withEvents(withOptions(provideCompletion)),
     provideDefinition: withEvents(provideDefinition),
     provideDocumentLinks: withEvents(provideDocumentLinks),
     provideFoldingRanges: withEvents(provideFoldingRanges),

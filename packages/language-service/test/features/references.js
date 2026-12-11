@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {createLanguageService} from '@mdx-js/language-service'
-
-import {create} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {create, createTestService} from '../test-utils.js'
 
 test('definitions', () => {
+  const ls = createTestService()
   const document = create('file:///test.mdx', [
     '[mdx-logo]: https://mdxjs.com/icon.svg',
     '',

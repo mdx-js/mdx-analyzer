@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {createLanguageService} from '@mdx-js/language-service'
-
-import {create} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {create, createTestService} from '../test-utils.js'
 
 describe('image', () => {
   test('full URL', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '![](https://example.com/image.png)'
     ])
@@ -32,6 +29,7 @@ describe('image', () => {
   })
 
   test('relative', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', ['![](flowers.jpeg)'])
 
     const result = ls.provideHover(document, {
@@ -52,6 +50,7 @@ describe('image', () => {
   })
 
   test('alt', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', ['![Yoshi](yoshi.png)'])
 
     const result = ls.provideHover(document, {
@@ -72,6 +71,7 @@ describe('image', () => {
   })
 
   test('title', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', ['![](mario.png "Mario")'])
 
     const result = ls.provideHover(document, {
@@ -94,6 +94,7 @@ describe('image', () => {
 
 describe('link', () => {
   test('full URL', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[](https://example.com/favicon.ico)'
     ])

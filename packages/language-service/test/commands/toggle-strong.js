@@ -6,13 +6,10 @@ import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 import {inspect} from 'node:util'
 
-import {createLanguageService} from '@mdx-js/language-service'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
 import {nonNull} from '../../lib/util/misc.js'
-import {emptyRange} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {createTestService, emptyRange} from '../test-utils.js'
 
 /**
  * @type {ToggleTestCase[]}
@@ -78,6 +75,7 @@ const testCases = [
 describe('toggle strong', () => {
   for (const testCase of testCases) {
     test(`${inspect(testCase.input)} → ${inspect(testCase.expected)}`, () => {
+      const ls = createTestService()
       const uri = 'file:///test.mdx'
       const document = TextDocument.create(uri, 'mdx', 1, testCase.input)
       const result = ls.commands.toggleStrong(document, testCase.range)

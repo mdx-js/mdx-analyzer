@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {createLanguageService} from '@mdx-js/language-service'
-
-import {create} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {create, createTestService} from '../test-utils.js'
 
 describe('link reference', () => {
   test('one', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example][example.com]',
       '',
@@ -40,6 +37,7 @@ describe('link reference', () => {
   })
 
   test('first entry matches on conflict', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
       '',
@@ -73,6 +71,7 @@ describe('link reference', () => {
   })
 
   test('implicit', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]',
       '',
@@ -104,6 +103,7 @@ describe('link reference', () => {
   })
 
   test('before', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '',
       '[example][example.com]',
@@ -120,6 +120,7 @@ describe('link reference', () => {
   })
 
   test('after', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example][example.com]',
       '',
@@ -137,6 +138,7 @@ describe('link reference', () => {
 
 describe('image reference', () => {
   test('one', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '![][yoshi]',
       '',
@@ -168,6 +170,7 @@ describe('image reference', () => {
   })
 
   test('first entry matches on conflict', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
       '',
@@ -203,6 +206,7 @@ describe('image reference', () => {
 
 describe('heading', () => {
   test('hash link supports ATX', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading A',
       '',
@@ -234,6 +238,7 @@ describe('heading', () => {
   })
 
   test('hash link supports setext', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       'Heading A',
       '---',
@@ -266,6 +271,7 @@ describe('heading', () => {
   })
 
   test('hash link leads to first', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading',
       '# Heading',
@@ -298,6 +304,7 @@ describe('heading', () => {
   })
 
   test('hash link increments', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading',
       '# Heading',

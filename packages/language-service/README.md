@@ -17,7 +17,7 @@ An [LSP][]-based language service for [MDX][].
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`createLanguageService()`](#createlanguageservice)
+  * [`createLanguageService(options: MdxLanguageServiceOptions)`](#createlanguageserviceoptions-mdxlanguageserviceoptions)
   * [`MdxLanguageService`](#mdxlanguageservice)
   * [`MdxLanguageServiceCommands`](#mdxlanguageservicecommands)
 * [Compatibility](#compatibility)
@@ -107,12 +107,17 @@ console.log(hover)
 This package exports the identifier `createLanguageService`.
 There is no default export.
 
-### `createLanguageService()`
+### `createLanguageService(options: MdxLanguageServiceOptions)`
 
 Create an MDX language service.
 
 The language service provides an LSP-compatible API.
 Internally it caches micromark events between requests.
+
+#### Options
+
+* `readDirectory(uri: string): FileEntry[]`
+  — Read the directory of the given URI.
 
 #### Returns
 

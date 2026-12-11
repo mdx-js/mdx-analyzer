@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
-import {createLanguageService} from '@mdx-js/language-service'
-
-import {create} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {create, createTestService} from '../test-utils.js'
 
 describe('block quote', () => {
   test('one', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '> block',
       '> quote',
@@ -20,6 +17,7 @@ describe('block quote', () => {
   })
 
   test('nested', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '> top level block quote',
       '>',
@@ -39,6 +37,7 @@ describe('block quote', () => {
 
 describe('code block', () => {
   test('one', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '```js',
       'console.log("Hello mdx!")',
@@ -52,6 +51,7 @@ describe('code block', () => {
 
 describe('list', () => {
   test('ordered', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '1. first',
       '2. second',
@@ -64,6 +64,7 @@ describe('list', () => {
   })
 
   test('unordered', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '- first',
       '- second',
@@ -76,6 +77,7 @@ describe('list', () => {
   })
 
   test('nested', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '- 1. first',
       '  2. second',
@@ -94,6 +96,7 @@ describe('list', () => {
 
 describe('heading', () => {
   test('ATX', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading 1.1',
       '',
@@ -163,6 +166,7 @@ describe('heading', () => {
   })
 
   test('setext', () => {
+    const ls = createTestService()
     const document = create('file:///test.mdx', [
       'Heading 1.1',
       '===',

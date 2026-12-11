@@ -1,12 +1,20 @@
 /**
+ * @import {FileEntry} from '@mdx-js/language-service'
  * @import {ExtensionAPI} from '@typescript/native/vscode'
  * @import {Disposable, ExtensionContext} from 'vscode'
- * @import {ExecuteCommandSignature} from 'vscode-languageclient';
+ * @import {ExecuteCommandSignature, TextDocumentIdentifier} from 'vscode-languageclient';
  */
 
 // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
 import pkg from '@mdx-js/content-mapper/package.json' with {type: 'json'}
-import {extensions, ProgressLocation, window, workspace} from 'vscode'
+import {
+  extensions,
+  FileType,
+  ProgressLocation,
+  Uri,
+  window,
+  workspace
+} from 'vscode'
 import {LanguageClient, TransportKind} from 'vscode-languageclient/node'
 
 /**
@@ -95,6 +103,27 @@ export async function activate(context) {
         supportHtml: true
       },
       middleware: {executeCommand}
+    }
+  )
+
+  client.onRequest(
+    'mdx/fs/readDirectory',
+
+    /**
+     * Read a directory in a workspace.
+     *
+     * @param {TextDocumentIdentifier} identifier
+     *   The identifier that represents the directory to read.
+     */
+    async ({uri}) => {
+      const entries = await workspace.fs.readDirectory(Uri.parse(uri))
+      return entries.map(
+        ([name, fileType]) =>
+          /** @satisfies {FileEntry} */ ({
+            name,
+            isDirectory: fileType === FileType.Directory
+          })
+      )
     }
   )
 

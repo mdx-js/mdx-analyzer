@@ -6,15 +6,11 @@ import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 import {inspect} from 'node:util'
 
-import {createLanguageService} from '@mdx-js/language-service'
 import {gfm} from 'micromark-extension-gfm'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
 import {nonNull} from '../../lib/util/misc.js'
-import {emptyRange} from '../test-utils.js'
-
-const ls = createLanguageService()
-ls.setExtensions([gfm()])
+import {createTestService, emptyRange} from '../test-utils.js'
 
 /**
  * @type {ToggleTestCase[]}
@@ -80,6 +76,8 @@ const testCases = [
 describe('toggle delete', () => {
   for (const testCase of testCases) {
     test(`${inspect(testCase.input)} → ${inspect(testCase.expected)}`, () => {
+      const ls = createTestService()
+      ls.setExtensions([gfm()])
       const uri = 'file:///test.mdx'
       const document = TextDocument.create(uri, 'mdx', 1, testCase.input)
       const result = ls.commands.toggleDelete(document, testCase.range)

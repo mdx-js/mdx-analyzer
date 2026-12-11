@@ -1,8 +1,12 @@
 /**
  * @import {Range} from 'vscode-languageserver-types'
+ * @import {FileEntry, MdxLanguageService} from '@mdx-js/language-service'
  */
 
+import {Volume} from '@jsonjoy.com/fs-node'
 import {TextDocument} from 'vscode-languageserver-textdocument'
+
+import {createLanguageService} from '../lib/index.js'
 
 /**
  * @typedef ToggleTestCase
@@ -37,4 +41,43 @@ export function create(uri, lines) {
  */
 export function emptyRange(line, character) {
   return {start: {line, character}, end: {line, character}}
+}
+
+/**
+ * Create a language service with preconfigured a file system.
+ *
+ * @param {Record<string, string>} [files]
+ *   A mapping of files on the virtual file system.
+ * @returns {MdxLanguageService}
+ *   A language service for testing purposes.
+ */
+export function createTestService(files = {}) {
+  const vol = Volume.fromJSON(files)
+
+  return createLanguageService({
+    readDirectory(uri) {
+      /** @type {FileEntry[]} */
+      const result = []
+
+      try {
+        for (const dir of vol.readdirSync(new URL(uri), {
+          withFileTypes: true
+        })) {
+          if (typeof dir === 'string') {
+            continue
+          }
+
+          if (Buffer.isBuffer(dir)) {
+            continue
+          }
+
+          result.push({name: String(dir.name), isDirectory: dir.isDirectory()})
+        }
+      } catch {
+        // Do nothing
+      }
+
+      return result
+    }
+  })
 }

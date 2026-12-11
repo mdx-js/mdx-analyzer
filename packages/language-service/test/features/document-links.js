@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {createLanguageService} from '@mdx-js/language-service'
-
-import {create} from '../test-utils.js'
-
-const ls = createLanguageService()
+import {create, createTestService} from '../test-utils.js'
 
 test('absolute', () => {
+  const ls = createTestService()
   const document = create('file:///test.mdx', [
     '[](https://example.com/)',
     '',
@@ -44,6 +41,7 @@ test('absolute', () => {
 })
 
 test('relative', () => {
+  const ls = createTestService()
   const document = create('file:///home/user/project/test.mdx', [
     '[](./document.mdx)',
     '',

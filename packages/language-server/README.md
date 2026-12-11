@@ -17,6 +17,7 @@ A [language server][lsp] for [MDX][].
 * [Use](#use)
   * [Language server features](#language-server-features)
   * [Configuration](#configuration)
+  * [Client requests](#client-requests)
 * [Editors](#editors)
   * [Emacs](#emacs)
   * [Neovim](#neovim)
@@ -143,6 +144,25 @@ MDX language server supports the following configuration options:
   Enable the [GFM][] syntax extension in the MDX language server.
 * `mdx.extensions.math` (boolean, default: false) —
   Enable the [math][] syntax extension in the MDX language server.
+
+### Client requests
+
+The LSP client is expected to implement the following requests:
+
+#### `mdx/fs/readDirectory`
+
+##### Parameters
+
+* `uri` — The URI of the directory to read.
+
+##### Returns
+
+An array of file entries.
+Each file entry should contain the following fields:
+
+* `name` (string) — The file name
+* `isDirectory` (boolean) — A boolean indicating whether or not the file entry
+  is a directory.
 
 ## Editors
 

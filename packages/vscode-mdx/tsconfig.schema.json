@@ -4,65 +4,158 @@
       "type": "array",
       "items": {
         "if": {
-          "required": ["package"],
+          "required": [
+            "package"
+          ],
           "properties": {
             "package": {
-              "const": "@mdx-js/content-mapper"
+              "const": "@mdx-js/content-mapper",
+              "markdownDescription": "A content mapper for [MDX](https://mdxjs.com) files.\n\nFor more information, see https://github.com/mdx-js/mdx-analyzer/tree/main/packages/content-mapper."
             }
           }
         },
         "then": {
           "properties": {
+            "extensions": {
+              "type": "array",
+              "markdownDescription": "Custom extensions to apply the content mapper to.",
+              "default": [
+                ".mdx"
+              ],
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\.\\w+$"
+                  },
+                  {
+                    "enum": [
+                      ".mdx",
+                      ".md",
+                      ".markdown",
+                      ".mdown",
+                      ".mdwn",
+                      ".mkd",
+                      ".mkdn",
+                      ".mkdown",
+                      ".ron",
+                      ".ronn"
+                    ]
+                  }
+                ]
+              }
+            },
             "options": {
               "type": "object",
               "properties": {
                 "checkCodeBlocks": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "markdownDescription": "If enabled, code blocks with the following languages are type checked:\n\n- `cjs`\n- `cts`\n- `javascript`\n- `javascriptreact`\n- `js`\n- `json`\n- `jsonc`\n- `jsx`\n- `mjs`\n- `mts`\n- `ts`\n- `tsx`\n- `typescript`\n- `typescriptreact`\n\nNote that you must enable `allowJs` or `checkJs` to allow type checking of JavaScript code blocks.\n"
                 },
                 "checkMdx": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "markdownDescription": "If you didn’t specify `checkJs` in your compiler options, you can use this option to enable type\nchecking for MDX content. Note that you need to specify `allowJs` in the compiler options for this\nto work.\n"
                 },
                 "mdExtensions": {
                   "type": "array",
+                  "default": [
+                    ".markdown",
+                    ".md",
+                    ".mdown",
+                    ".mdwn",
+                    ".mkd",
+                    ".mkdn",
+                    ".mkdown",
+                    ".ron",
+                    ".ronn"
+                  ],
+                  "markdownDescription": "The MDX compiler compiles `.mdx` files to components, but it can also compile regular markdown\nfiles. By default it uses the\n[`markdown-extensions`](https://github.com/sindresorhus/markdown-extensions) to determine which file\nto treat as markdown. You can use the `mdExtensions` field to override this.\n\nDon’t forget to add any additional extensions you want to check to the [`extensions`](#extensions)\nfield as well.\n",
                   "items": {
-                    "type": "string",
-                    "pattern": "\\.\\w+$"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "\\.\\w+$"
+                      },
+                      {
+                        "enum": [
+                          ".md",
+                          ".markdown",
+                          ".mdown",
+                          ".mdwn",
+                          ".mkd",
+                          ".mkdn",
+                          ".mkdown",
+                          ".ron",
+                          ".ronn"
+                        ]
+                      }
+                    ]
                   }
                 },
                 "preset": {
-                  "enum": ["@react-router/fs-routes", "next"]
+                  "markdownDescription": "A preset helps infer MDX props for some popular frameworks.",
+                  "enum": [
+                    "@react-router/fs-routes",
+                    "next"
+                  ],
+                  "markdownEnumDescriptions": [
+                    "Infer the props for [React Router](https://reactrouter.com)’s [file route conventions](https://reactrouter.com/how-to/file-route-conventions). This depends on the [route module type safety](https://reactrouter.com/how-to/route-module-type-safety).",
+                    "Infer the props for the [Next.js](https://nextjs.org) [App Router](https://nextjs.org/docs/app). This depends on the [route props helpers](https://nextjs.org/docs/app/getting-started/layouts-and-pages#route-props-helpers)."
+                  ]
                 },
                 "providerImportSource": {
-                  "type": "string"
+                  "type": "string",
+                  "markdownDescription": "This option allows you to define an MDX provider import source from which `useMDXComponents` is\nimported. This is then used to type check the components you provide to your MDX files. This is\nresolved relative to your `tsconfig.json` file.\n\nNext.js supports the\n[`mdx-components`](https://nextjs.org/docs/app/api-reference/file-conventions/mdx-components) file.\nIf you have this file, set this option to `./mdx-components` or `./src/mdx-components` respectively.\n\nIf you are using [`@mdx-js/react`](https://mdxjs.com/packages/react/),\n[`@mdx-js/preact`](https://mdxjs.com/packages/preact/), or\n[`@mdx-js/vue`](https://mdxjs.com/packages/vue/), you should ask yourself if you even need this\npackage. If you only use the provider in one place, you don’t. Instead, you can create a file named\n`mdx-components.tsx` that exports a function named `useMDXComponents`:\n\n```tsx\nimport { Banner } from './components/banner'\nimport { Button } from './components/button'\nimport { Chart } from './components/chart'\n\nconst components = {\n  Banner,\n  Button,\n  Chart\n} as const\n\nexport function useMDXComponents(): typeof components {\n  return components\n}\n```\n\nNow configure a [subpath import](https://nodejs.org/api/packages.html#subpath-imports) in your\n`package.json` that points `#mdx-components` to this file. This will make your bundler and\nTypeScript understand `#mdx-components` imports.\n\n```jsonc\n{\n  \"name\": \"your-app\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"imports\": {\n    \"#mdx-components\": \"./mdx-components.tsx\"\n    // Optional additional subpath umports…\n  }\n  // Rest of package.json…\n}\n```\n\nNow set the MDX option `providerImportSource` to `#mdx-components` in your bundler configuration,\nsuch as [`vite.config.js`](https://vite.dev/config/) or\n[`webpack.config.js`](https://webpack.js.org/configuration/). Also set this option in the content\nmapper.\n\nIf you **must** use multiple providers or provide components dynamically in some other way, you can\nhave a look at TypeScript\n[project references](https://www.typescriptlang.org/docs/handbook/project-references.html).\n"
                 },
                 "recmaPlugins": {
                   "type": "array",
+                  "markdownDescription": "An array of recma plugin names or plugin tuples to use. Currently the only supported plugin is\n[`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)\n",
                   "items": {
                     "anyOf": [
-                      {"enum": ["recma-export-filepath"]},
+                      {
+                        "enum": [
+                          "recma-export-filepath"
+                        ]
+                      },
                       {
                         "type": "array",
                         "additionalItems": false,
-                        "items": [{"const": "recma-export-filepath"}, {}]
+                        "items": [
+                          {
+                            "const": "recma-export-filepath"
+                          },
+                          {}
+                        ]
                       }
                     ]
                   }
                 },
                 "rehypePlugins": {
                   "type": "array",
+                  "markdownDescription": "An array of rehype plugin names or plugin tuples to use. Currently the only supported plugin is\n[`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)\n",
                   "items": {
                     "anyOf": [
-                      {"enum": ["rehype-mdx-title"]},
+                      {
+                        "enum": [
+                          "rehype-mdx-title"
+                        ]
+                      },
                       {
                         "type": "array",
                         "additionalItems": false,
-                        "items": [{"const": "rehype-mdx-title"}, {}]
+                        "items": [
+                          {
+                            "const": "rehype-mdx-title"
+                          },
+                          {}
+                        ]
                       }
                     ]
                   }
                 },
                 "remarkPlugins": {
                   "type": "array",
+                  "markdownDescription": "An array of remark plugin names or plugin tuples to use. Currently the only supported transformer\nplugin is [`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter).\n\nAdditionally, remark plugins are supported that extend MDX at the parser level. If you use such\nplugins, you must make sure they are installed in your `node_modules`. Some popular plugins are:\n\n- [`remark-directives`](https://github.com/remarkjs/remark-directives)\n- [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)\n- [`remark-gfm`](https://github.com/remarkjs/remark-gfm)\n- [`remark-math`](https://github.com/remarkjs/remark-math)\n",
                   "items": {
                     "anyOf": [
                       {
@@ -75,7 +168,12 @@
                       },
                       {
                         "type": "array",
-                        "items": [{"const": "remark-mdx-frontmatter"}, {}]
+                        "items": [
+                          {
+                            "const": "remark-mdx-frontmatter"
+                          },
+                          {}
+                        ]
                       },
                       {
                         "type": "array",

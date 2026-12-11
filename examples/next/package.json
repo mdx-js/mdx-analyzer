@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
-    "@mdx-js/content-mapper": "^0.0.4",
+    "@mdx-js/content-mapper": "^0.1.0",
     "@mdx-js/loader": "^3.0.0",
     "@next/mdx": "^16.0.0",
     "@types/react": "^19.0.0",

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0
+
+### Major Changes
+
+- [`56f37e0`](https://github.com/mdx-js/mdx-analyzer/commit/56f37e05208f9a00e3b7a14eed8d0acdc87ab6d1) - Remove support for VSCode 1.145 and below.
+
+- [#548](https://github.com/mdx-js/mdx-analyzer/pull/548) [`9ff58ad`](https://github.com/mdx-js/mdx-analyzer/commit/9ff58ad465060ff8e6d7cf4f70578d4d32ab8780) - Integrate `@mdx-js/content-mapper`.
+
+- [#552](https://github.com/mdx-js/mdx-analyzer/pull/552) [`bd0a9b1`](https://github.com/mdx-js/mdx-analyzer/commit/bd0a9b1a12c9c65a16f73addfd419d066ac3d8df) - Update the MDX language server.
+
+### Patch Changes
+
+- [#551](https://github.com/mdx-js/mdx-analyzer/pull/551) [`aae4a46`](https://github.com/mdx-js/mdx-analyzer/commit/aae4a46dd65714220d9e8a3e106e176e3a07112e) - Declare `.mdx` as the default extension in the content mapper manifest.
+  The `extensions` field in `tsconfig.json` is now optional with TypeScript 7.1 RC and later.
+
 ## 1.8.18
 
 ### Patch Changes

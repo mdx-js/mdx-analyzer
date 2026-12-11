@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "changeset-version": "changeset version && npm install --package-lock-only",
     "generate": "npm --workspace vscode-mdx run generate",
     "format": "remark . -qfo && prettier . -w --log-level warn && eslint --fix",
     "test-types": "tsc --build --clean packages && tsc --build packages",

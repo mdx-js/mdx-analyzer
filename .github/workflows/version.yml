@@ -43,6 +43,8 @@ jobs:
           node-version: 26
       - run: npm install
       - uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          script: npm run changeset-version
 
   pack:
     needs: select-mode

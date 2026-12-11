@@ -72,7 +72,9 @@ connection.onInitialize(() => ({
   },
   capabilities: {
     textDocumentSync: TextDocumentSyncKind.Incremental,
-    completionProvider: {},
+    completionProvider: {
+      triggerCharacters: ['#', '.', '(']
+    },
     definitionProvider: true,
     documentLinkProvider: {},
     executeCommandProvider: {

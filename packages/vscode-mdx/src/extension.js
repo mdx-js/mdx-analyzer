@@ -115,16 +115,16 @@ export async function activate(context) {
      * @param {TextDocumentIdentifier} identifier
      *   The identifier that represents the directory to read.
      */
-    async ({uri}) => {
-      const entries = await workspace.fs.readDirectory(Uri.parse(uri))
-      return entries.map(
-        ([name, fileType]) =>
-          /** @satisfies {FileEntry} */ ({
-            name,
-            isDirectory: fileType === FileType.Directory
-          })
+    ({uri}) =>
+      workspace.fs.readDirectory(Uri.parse(uri)).then((entries) =>
+        entries.map(
+          ([name, fileType]) =>
+            /** @satisfies {FileEntry} */ ({
+              name,
+              isDirectory: fileType === FileType.Directory
+            })
+        )
       )
-    }
   )
 
   tryRestartServer()

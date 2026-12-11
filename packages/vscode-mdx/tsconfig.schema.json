@@ -1,15 +1,115 @@
 {
   "properties": {
-    "mdx": {
-      "title": "MDX language server options",
-      "properties": {
-        "checkMdx": {
-          "type": "boolean",
-          "default": false,
-          "markdownDescription": "Enable error reporting in type-checked MDX files."
+    "contentMappers": {
+      "type": "array",
+      "items": {
+        "if": {
+          "required": ["package"],
+          "properties": {
+            "package": {
+              "const": "@mdx-js/content-mapper"
+            }
+          }
         },
-        "plugins": {
-          "$ref": "https://json.schemastore.org/remarkrc.json#/properties/plugins"
+        "then": {
+          "properties": {
+            "options": {
+              "type": "object",
+              "properties": {
+                "checkCodeBlocks": {
+                  "type": "boolean"
+                },
+                "checkMdx": {
+                  "type": "boolean"
+                },
+                "mdExtensions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\.\\w+$"
+                  }
+                },
+                "preset": {
+                  "enum": ["@react-router/fs-routes", "next"]
+                },
+                "providerImportSource": {
+                  "type": "string"
+                },
+                "recmaPlugins": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {"enum": ["recma-export-filepath"]},
+                      {
+                        "type": "array",
+                        "additionalItems": false,
+                        "items": [{"const": "recma-export-filepath"}, {}]
+                      }
+                    ]
+                  }
+                },
+                "rehypePlugins": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {"enum": ["rehype-mdx-title"]},
+                      {
+                        "type": "array",
+                        "additionalItems": false,
+                        "items": [{"const": "rehype-mdx-title"}, {}]
+                      }
+                    ]
+                  }
+                },
+                "remarkPlugins": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "remark-directives",
+                          "remark-frontmatter",
+                          "remark-gfm",
+                          "remark-mdx-frontmatter"
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "items": [{"const": "remark-mdx-frontmatter"}, {}]
+                      },
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "enum": [
+                              "remark-directives",
+                              "remark-frontmatter",
+                              "remark-gfm"
+                            ]
+                          },
+                          {}
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "enum": [
+                              "remark-directives",
+                              "remark-frontmatter",
+                              "remark-gfm",
+                              "remark-math"
+                            ]
+                          },
+                          {}
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

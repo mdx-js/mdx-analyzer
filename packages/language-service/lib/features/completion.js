@@ -103,7 +103,7 @@ async function fromFilesAndHeadings(options, document, headings, range) {
  *   The text document parsed into micromark events.
  * @param {Position} position
  *   The LSP position of the cursor.
- * @returns {Promisable<CompletionItem[]>}
+ * @returns {Promise<CompletionItem[]>}
  *   LSP completion items at the cursor.
  */
 export function provideCompletion(options, document, events, position) {
@@ -158,5 +158,5 @@ export function provideCompletion(options, document, events, position) {
     })
   }
 
-  return []
+  return Promise.resolve([])
 }

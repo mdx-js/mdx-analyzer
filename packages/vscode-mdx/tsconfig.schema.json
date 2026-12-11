@@ -4,9 +4,7 @@
       "type": "array",
       "items": {
         "if": {
-          "required": [
-            "package"
-          ],
+          "required": ["package"],
           "properties": {
             "package": {
               "const": "@mdx-js/content-mapper",
@@ -19,9 +17,7 @@
             "extensions": {
               "type": "array",
               "markdownDescription": "Custom extensions to apply the content mapper to.",
-              "default": [
-                ".mdx"
-              ],
+              "default": [".mdx"],
               "items": {
                 "anyOf": [
                   {
@@ -94,10 +90,7 @@
                 },
                 "preset": {
                   "markdownDescription": "A preset helps infer MDX props for some popular frameworks.",
-                  "enum": [
-                    "@react-router/fs-routes",
-                    "next"
-                  ],
+                  "enum": ["@react-router/fs-routes", "next"],
                   "markdownEnumDescriptions": [
                     "Infer the props for [React Router](https://reactrouter.com)’s [file route conventions](https://reactrouter.com/how-to/file-route-conventions). This depends on the [route module type safety](https://reactrouter.com/how-to/route-module-type-safety).",
                     "Infer the props for the [Next.js](https://nextjs.org) [App Router](https://nextjs.org/docs/app). This depends on the [route props helpers](https://nextjs.org/docs/app/getting-started/layouts-and-pages#route-props-helpers)."
@@ -113,9 +106,7 @@
                   "items": {
                     "anyOf": [
                       {
-                        "enum": [
-                          "recma-export-filepath"
-                        ]
+                        "enum": ["recma-export-filepath"]
                       },
                       {
                         "type": "array",
@@ -136,9 +127,7 @@
                   "items": {
                     "anyOf": [
                       {
-                        "enum": [
-                          "rehype-mdx-title"
-                        ]
+                        "enum": ["rehype-mdx-title"]
                       },
                       {
                         "type": "array",

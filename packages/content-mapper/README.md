@@ -1,20 +1,40 @@
 # `@mdx-js/content-mapper`
 
-A TypeScript content mapper for MDX content.
+[![Build][build-badge]][build]
+[![Coverage][coverage-badge]][coverage]
+[![Sponsors][sponsors-badge]][collective]
+[![Backers][backers-badge]][collective]
+[![Chat][chat-badge]][chat]
 
-The goal is to eventually merge this into [mdx-analyzer](https://github.com/mdx-js/mdx-analyzer) to
-replace `@mdx-js/typescript-plugin`.
+A [TypeScript][] content mapper for [MDX][] content.
 
-## Installation
+## Contents
+
+* [Install](#install)
+* [Use](#use)
+* [Configuration](#configuration)
+  * [Extensions](#extensions)
+  * [Options](#options)
+* [Security](#security)
+* [Compatibility](#compatibility)
+* [Contribute](#contribute)
+* [Sponsor](#sponsor)
+* [Changelog](#changelog)
+* [License](#license)
+
+## Install
+
+In Node.js (version 22+), install with [npm][]:
 
 ```sh
 npm install @mdx-js/content-mapper
 ```
 
-## Usage
+## Use
 
-After [Configuring](#configuration) the content mapper, you can type check your project, including
-MDX files, using the following command:
+After [Configuring][configuration] the content mapper,
+you can type check your project, including MDX files,
+using the following command:
 
 ```sh
 tsc --runExternalCode
@@ -22,8 +42,9 @@ tsc --runExternalCode
 
 ## Configuration
 
-In your [`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) file, add this package to your
-`contentMappers` array. Create the `contentMappers` array if you don’t have it yet.
+In your [`tsconfig.json`][tsconfig] file, add this package to your
+`contentMappers` array.
+Create the `contentMappers` array if you don’t have it yet.
 
 ```jsonc
 {
@@ -48,10 +69,13 @@ In your [`tsconfig.json`](https://www.typescriptlang.org/tsconfig/) file, add th
 
 ### Extensions
 
-The `extensions` field tells TypeScript which file extensions to let the content mapper handle. It
-defaults to `[".mdx"]`. If you use the MDX compiler to compile regular Markdown files, list every
-extension you want to check, for example `[".mdx", ".md"]`. The list you specify replaces the
-default. TypeScript versions before 7.1 RC don’t read the default, so they need `extensions` listed.
+The `extensions` field tells TypeScript which file extensions the content
+mapper should handle.
+The default is `[".mdx"]`.
+If you use the MDX compiler to compile regular Markdown files,
+list the file extensions you want to check.
+For example: `[".mdx", ".md"]`.
+The list you specify replaces the default.
 
 ### Options
 
@@ -59,65 +83,70 @@ default. TypeScript versions before 7.1 RC don’t read the default, so they nee
 
 If enabled, code blocks with the following languages are type checked:
 
-- `cjs`
-- `cts`
-- `javascript`
-- `javascriptreact`
-- `js`
-- `json`
-- `jsonc`
-- `jsx`
-- `mjs`
-- `mts`
-- `ts`
-- `tsx`
-- `typescript`
-- `typescriptreact`
+* `cjs`
+* `cts`
+* `javascript`
+* `javascriptreact`
+* `js`
+* `json`
+* `jsonc`
+* `jsx`
+* `mjs`
+* `mts`
+* `ts`
+* `tsx`
+* `typescript`
+* `typescriptreact`
 
-Note that you must enable `allowJs` or `checkJs` to allow type checking of JavaScript code blocks.
+Note that you must enable `allowJs` or `checkJs` to allow type checking of
+JavaScript code blocks.
 
 #### `checkMdx`
 
-If you didn’t specify `checkJs` in your compiler options, you can use this option to enable type
-checking for MDX content. Note that you need to specify `allowJs` in the compiler options for this
-to work.
+If you didn’t specify `checkJs` in your compiler options,
+you can use this option to enable type checking for MDX content.
+Note that you need to specify `allowJs` in the compiler options for this to
+work.
 
 #### `mdExtensions`
 
-The MDX compiler compiles `.mdx` files to components, but it can also compile regular markdown
-files. By default it uses the
-[`markdown-extensions`](https://github.com/sindresorhus/markdown-extensions) to determine which file
-to treat as markdown. You can use the `mdExtensions` field to override this.
+The MDX compiler compiles `.mdx` files to components,
+but it can also compile regular markdown files.
+By default it uses the [`markdown-extensions`][markdown-extensions] to
+determine which file to treat as markdown.
+You can use the `mdExtensions` field to override this.
 
-Don’t forget to add any additional extensions you want to check to the [`extensions`](#extensions)
-field as well.
+Don’t forget to add any additional extensions you want to check to the
+[`extensions`][extensions] field as well.
 
 #### `preset`
 
-A preset helps infer MDX props for some popular frameworks. The following presets re supported:
+A preset helps infer MDX props for some popular frameworks.
+The following presets re supported:
 
-- `next`: Infer the props for the [Next.js](https://nextjs.org)
-  [App Router](https://nextjs.org/docs/app). This depends on the
-  [route props helpers](https://nextjs.org/docs/app/getting-started/layouts-and-pages#route-props-helpers).
-- `@react-router/fs-routes`: Infer the props for [React Router](https://reactrouter.com)’s
-  [file route conventions](https://reactrouter.com/how-to/file-route-conventions). This depends on
-  the [route module type safety](https://reactrouter.com/how-to/route-module-type-safety).
+* `next`: Infer the props for the [Next.js][] [App Router][].
+  This depends on the [route props helpers][].
+* `@react-router/fs-routes`: Infer the props for [React Router][]’s
+  [file route conventions][].
+  This depends on the [route module type safety][].
 
 #### `providerImportSource`
 
-This option allows you to define an MDX provider import source from which `useMDXComponents` is
-imported. This is then used to type check the components you provide to your MDX files. This is
-resolved relative to your `tsconfig.json` file.
+This option allows you to define an MDX provider import source from which
+`useMDXComponents` is imported.
+This is then used to type check the components you provide to your MDX files
+This is resolved relative to your `tsconfig.json` file.
 
-Next.js supports the
-[`mdx-components`](https://nextjs.org/docs/app/api-reference/file-conventions/mdx-components) file.
-If you have this file, set this option to `./mdx-components` or `./src/mdx-components` respectively.
+Next.js supports the [`mdx-components`][mdx-components] file.
+If you have this file, set this option to `./mdx-components` or `./src/mdx-components`
+respectively.
 
-If you are using [`@mdx-js/react`](https://mdxjs.com/packages/react/),
-[`@mdx-js/preact`](https://mdxjs.com/packages/preact/), or
-[`@mdx-js/vue`](https://mdxjs.com/packages/vue/), you should ask yourself if you even need this
-package. If you only use the provider in one place, you don’t. Instead, you can create a file named
-`mdx-components.tsx` that exports a function named `useMDXComponents`:
+If you are using [`@mdx-js/react`][mdx-react], [`@mdx-js/preact`][mdx-preact],
+or [`@mdx-js/vue`][mdx-vue], you should ask yourself if you even need this
+package.
+If you only use the provider in one place, you don’t.
+Instead, you can create a file named `mdx-components.tsx` that exports a
+function named `useMDXComponents`:
 
 ```tsx
 import { Banner } from './components/banner'
@@ -135,9 +164,9 @@ export function useMDXComponents(): typeof components {
 }
 ```
 
-Now configure a [subpath import](https://nodejs.org/api/packages.html#subpath-imports) in your
-`package.json` that points `#mdx-components` to this file. This will make your bundler and
-TypeScript understand `#mdx-components` imports.
+Now configure a [subpath import][] in your `package.json` that points
+`#mdx-components` to this file.
+This will make your bundler and TypeScript understand `#mdx-components` imports.
 
 ```jsonc
 {
@@ -152,42 +181,222 @@ TypeScript understand `#mdx-components` imports.
 }
 ```
 
-Now set the MDX option `providerImportSource` to `#mdx-components` in your bundler configuration,
-such as [`vite.config.js`](https://vite.dev/config/) or
-[`webpack.config.js`](https://webpack.js.org/configuration/). Also set this option in the content
-mapper.
+Now set the MDX option `providerImportSource` to `#mdx-components` in your
+bundler configuration, such as [`vite.config.js`][vite config] or
+[`webpack.config.js`][webpack config].
+Also set this option in the content mapper.
 
-If you **must** use multiple providers or provide components dynamically in some other way, you can
-have a look at TypeScript
-[project references](https://www.typescriptlang.org/docs/handbook/project-references.html).
+If you **must** use multiple providers or provide components dynamically in
+some other way, you can have a look at TypeScript [project references][].
 
 #### `recmaPlugins`
 
-An array of recma plugin names or plugin tuples to use. Currently the only supported plugin is
-[`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)
+An array of recma plugin names or plugin tuples to use.
+Currently the only supported plugin is
+[`recma-export-filepath`][recma-export-filepath].
 
 #### `rehypePlugins`
 
-An array of rehype plugin names or plugin tuples to use. Currently the only supported plugin is
-[`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)
+An array of rehype plugin names or plugin tuples to use.
+Currently the only supported plugin is [`rehype-mdx-title`][rehype-mdx-title].
 
 #### `remarkPlugins`
 
-An array of remark plugin names or plugin tuples to use. Currently the only supported transformer
-plugin is [`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter).
+An array of remark plugin names or plugin tuples to use.
+Currently the only supported transformer plugin is
+[`remark-mdx-frontmatter`][remark-mdx-frontmatter].
 
-Additionally, remark plugins are supported that extend MDX at the parser level. If you use such
-plugins, you must make sure they are installed in your `node_modules`. Some popular plugins are:
+Additionally, remark plugins are supported that extend MDX at the parser level.
+If you use such plugins, you must make sure they are installed in your `node_modules`.
+Some popular plugins are:
 
-- [`remark-directives`](https://github.com/remarkjs/remark-directives)
-- [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)
-- [`remark-gfm`](https://github.com/remarkjs/remark-gfm)
-- [`remark-math`](https://github.com/remarkjs/remark-math)
+* [`remark-directives`][remark-directives]
+* [`remark-frontmatter`][remark-frontmatter]
+* [`remark-gfm`][remark-gfm]
+* [`remark-math`][remark-math]
+
+## Security
+
+By default, `tsc` is a self-contained binary that doesn’t execute third party
+code.
+By using content mappers, you are deliberately breaking this trust boundary.
+If you specify any [remark plugins](#remarkplugins), these will be imported.
+Make sure you trust the remark plugins you use.
 
 ## Compatibility
 
-This project is compatible with TypeScript 7.1 or greater and Node.js 22 or greater.
+This project is compatible with TypeScript 7.1 or greater and Node.js 22 or
+greater.
+
+## Contribute
+
+See [§ Contribute][contribute] on our website for ways to get started.
+See [§ Support][support] for ways to get help.
+
+This project has a [code of conduct][].
+By interacting with this repository, organization, or community you agree to
+abide by its terms.
+
+## Sponsor
+
+See [§ Sponsor][sponsor] on our site for how to help financially.
+
+<table>
+<tr valign="middle">
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://vercel.com">Vercel</a><br><br>
+  <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+</td>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://motif.land">Motif</a><br><br>
+  <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+</td>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.hashicorp.com">HashiCorp</a><br><br>
+  <a href="https://www.hashicorp.com"><img src="https://avatars1.githubusercontent.com/u/761456?s=256&v=4" width="128"></a>
+</td>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gitbook.com">GitBook</a><br><br>
+  <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+</td>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+</td>
+</tr>
+<tr valign="middle"></tr>
+<tr valign="middle">
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.netlify.com">Netlify</a><br><br>
+  <!--OC has a sharper image-->
+  <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://themeisle.com">ThemeIsle</a><br><br>
+  <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://expo.io">Expo</a><br><br>
+  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://boostnote.io">Boost Note</a><br><br>
+  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://markdown.space">Markdown Space</a><br><br>
+  <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://www.holloway.com">Holloway</a><br><br>
+  <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+</td>
+<td width="10%"></td>
+<td width="10%"></td>
+</tr>
+<tr valign="middle">
+<td width="100%" align="center" colspan="8">
+  <br>
+  <a href="https://opencollective.com/unified"><strong>You?</strong></a>
+  <br><br>
+</td>
+</tr>
+</table>
+
+## Changelog
+
+Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE.md) © [Remco Haszing](https://github.com/remcohaszing)
+[MIT][] © [Remco Haszing][author]
+
+[app router]: https://nextjs.org/docs/app
+
+[author]: https://github.com/remcohaszing
+
+[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+
+[build]: https://github.com/mdx-js/mdx-analyzer/actions
+
+[build-badge]: https://github.com/mdx-js/mdx-analyzer/workflows/main/badge.svg
+
+[chat]: https://github.com/mdx-js/mdx/discussions
+
+[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+
+[code of conduct]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+
+[collective]: https://opencollective.com/unified
+
+[configuration]: #configuration
+
+[contribute]: https://mdxjs.com/community/contribute/
+
+[coverage]: https://codecov.io/github/mdx-js/mdx-analyzer
+
+[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx-analyzer/main.svg
+
+[extensions]: #extensions
+
+[file route conventions]: https://reactrouter.com/how-to/file-route-conventions
+
+[markdown-extensions]: https://github.com/sindresorhus/markdown-extensions
+
+[mdx]: https://mdxjs.com
+
+[mdx-components]: https://nextjs.org/docs/app/api-reference/file-conventions/mdx-components
+
+[mdx-preact]: https://mdxjs.com/packages/preact/
+
+[mdx-react]: https://mdxjs.com/packages/react/
+
+[mdx-vue]: https://mdxjs.com/packages/vue/
+
+[mit]: LICENSE
+
+[next.js]: https://nextjs.org
+
+[npm]: https://docs.npmjs.com/cli/install
+
+[project references]: https://www.typescriptlang.org/docs/handbook/project-references.html
+
+[react router]: https://reactrouter.com
+
+[recma-export-filepath]: https://github.com/remcohaszing/recma-export-filepath
+
+[rehype-mdx-title]: https://github.com/remcohaszing/rehype-mdx-title
+
+[remark-directives]: https://github.com/remarkjs/remark-directives
+
+[remark-frontmatter]: https://github.com/remarkjs/remark-frontmatter
+
+[remark-gfm]: https://github.com/remarkjs/remark-gfm
+
+[remark-math]: https://github.com/remarkjs/remark-math
+
+[remark-mdx-frontmatter]: https://github.com/remcohaszing/remark-mdx-frontmatter
+
+[route module type safety]: https://reactrouter.com/how-to/route-module-type-safety
+
+[route props helpers]: https://nextjs.org/docs/app/getting-started/layouts-and-pages#route-props-helpers
+
+[sponsor]: https://mdxjs.com/community/sponsor/
+
+[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+
+[subpath import]: https://nodejs.org/api/packages.html#subpath-imports
+
+[support]: https://mdxjs.com/community/support/
+
+[tsconfig]: https://www.typescriptlang.org/tsconfig/
+
+[typescript]: https://www.typescriptlang.org
+
+[vite config]: https://vite.dev/config/
+
+[webpack config]: https://webpack.js.org/configuration/

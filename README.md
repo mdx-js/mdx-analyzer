@@ -11,9 +11,6 @@ This repository contains the code to provide editor tooling support for [MDX][].
 ## Contents
 
 * [Workspaces](#workspaces)
-* [Use](#use)
-  * [TypeScript](#typescript)
-  * [Plugins](#plugins)
 * [Contribute](#contribute)
 * [Sponsor](#sponsor)
 * [License](#license)
@@ -22,155 +19,17 @@ This repository contains the code to provide editor tooling support for [MDX][].
 
 This repository contains the following workspaces:
 
+* [`@mdx-js/content-mapper`][] provides an [TypeScript][] content mapper service
+  for [MDX][].
 * [`@mdx-js/language-service`][] provides an [LSP][]-based programmatic language
-* service for [MDX][].
+  service for [MDX][].
 * [`@mdx-js/language-server`][] provides an MDX language server using the
   [Language Server Protocol][].
 * [`vscode-mdx`][] integrates the MDX language server into
   [Visual Studio Code][], but also provides some Visual Studio Code specific
   features such as syntax highlighting.
 
-## Use
-
-### TypeScript
-
-[MDX][] doesn’t support TypeScript syntax, but it does support
-[types in JSDoc][jsdoc].
-
-MDX type checking support is similar to JavaScript support.
-By default, type hints are subtle.
-To enable strict type checking, you need to specify `mdx.checkMdx` in
-`tsconfig.json`:
-
-```jsonc
-{
-  "compilerOptions": {
-    // …
-  },
-  "mdx": {
-    // Enable strict type checking in MDX files.
-    "checkMdx": true
-  }
-}
-```
-
-#### `Props`
-
-The `Props` type is a special type which is used to determine the type used for
-[`props`][props].
-For example:
-
-```mdx
-{/**
-  * @typedef Props
-  * @property {string} name
-  *   Who to greet.
-  */}
-
-# Hello {props.name}
-```
-
-#### `MDXProvidedComponents`
-
-The special type `MDXProvidedComponents` is used to determine which components
-are [provided][provider].
-For example:
-
-```mdx
-{/**
-  * @typedef MDXProvidedComponents
-  * @property {typeof import('../components/Planet.js').Planet} Planet
-  */}
-
-<Planet name="Earth" />
-```
-
-You can also define this type externally, and import it into your MDX file.
-Based on a [Next.js][next mdx] example:
-
-```typescript
-// mdx-components.ts
-import { Planet } from './components/Planet.js'
-
-const components = {
-  Planet
-}
-
-export type MDXProvidedComponents = typeof components
-
-export function useMDXComponents(): MDXProvidedComponents {
-  return components
-}
-```
-
-Then in your MDX file:
-
-```mdx
-{/**
-  * @import {MDXProvidedComponents} from '../mdx-components.js'
-  */}
-
-<Planet name="Earth" />
-```
-
-Another alternative is to define the `MDXProvidedComponents` type globally.
-This way you don’t have to define `MDXProvidedComponents` in each MDX file.
-Based on a [Next.js][next mdx] example:
-
-```typescript
-// mdx-components.ts
-import { Planet } from './components/Planet.js'
-
-const components = {
-  Planet
-}
-
-declare global {
-  type MDXProvidedComponents = typeof components
-}
-
-export function useMDXComponents(): MDXProvidedComponents {
-  return components
-}
-```
-
-Now you can write the following MDX with full type safety anywhere:
-
-```mdx
-<Planet name="Earth" />
-```
-
-### Plugins
-
-This extension supports remark parser plugins.
-Plugins can be defined in an array of strings or string / options tuples.
-These plugins can be defined in `tsconfig.json` and will be resolved relative to
-that file.
-Transformers such as [`remark-mdx-frontmatter`][remark-mdx-frontmatter] are not
-supported yet.
-Support is tracked in
-[#297](https://github.com/mdx-js/mdx-analyzer/issues/297).
-
-For example, to support [frontmatter][] with YAML and TOML and [GFM][]:
-
-```jsonc
-{
-  "compilerOptions": {
-    // …
-  },
-  "mdx": {
-    "plugins": [
-      [
-        "remark-frontmatter",
-        ["toml", "yaml"]
-      ],
-      "remark-gfm"
-    ]
-  }
-}
-```
-
-For a more complete list, see [remark plugins][].
+See the documentation of each workspace for installation and usage instructions.
 
 ## Contribute
 
@@ -257,6 +116,8 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 
 [1stg.me]: https://www.1stg.me
 
+[`@mdx-js/content-mapper`]: https://github.com/mdx-js/mdx-analyzer/tree/main/packages/content-mapper
+
 [`@mdx-js/language-server`]: https://github.com/mdx-js/mdx-analyzer/tree/main/packages/language-server
 
 [`@mdx-js/language-service`]: https://github.com/mdx-js/mdx-analyzer/tree/main/packages/language-service
@@ -283,13 +144,7 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 
 [coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx-analyzer/main.svg
 
-[frontmatter]: https://github.com/remarkjs/remark-frontmatter
-
-[gfm]: https://github.com/remarkjs/remark-gfm
-
 [jounqin]: https://GitHub.com/JounQin
-
-[jsdoc]: https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html
 
 [language server protocol]: https://microsoft.github.io/language-server-protocol/
 
@@ -299,20 +154,12 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 
 [mit]: http://opensource.org/licenses/MIT
 
-[next mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
-
-[props]: https://mdxjs.com/docs/using-mdx/#props
-
-[provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
-
-[remark plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md
-
-[remark-mdx-frontmatter]: https://github.com/remcohaszing/remark-mdx-frontmatter
-
 [sponsor]: https://mdxjs.com/community/sponsor/
 
 [sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
 
 [support]: https://mdxjs.com/community/support/
+
+[typescript]: https://www.typescriptlang.org
 
 [visual studio code]: https://code.visualstudio.com/

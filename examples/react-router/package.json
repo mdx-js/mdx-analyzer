@@ -7,7 +7,7 @@
     "#mdx-components": "./app/mdx-components.tsx"
   },
   "dependencies": {
-    "@mdx-js/content-mapper": "^0.0.4",
+    "@mdx-js/content-mapper": "^0.1.0",
     "@mdx-js/rollup": "^3.0.0",
     "@react-router/dev": "^8.0.0",
     "@react-router/fs-routes": "^8.0.0",

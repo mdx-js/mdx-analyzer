@@ -13,7 +13,6 @@
 * [Install](#install)
 * [Settings](#settings)
 * [TypeScript](#typescript)
-* [Plugins](#plugins)
 * [Syntax highlighting](#syntax-highlighting)
   * [Custom Languages in Code Blocks](#custom-languages-in-code-blocks)
 * [ESLint](#eslint)
@@ -52,20 +51,11 @@ MDX for VSCode supports the following additional settings:
 
 This extension offers type safety for MDX files based on TypeScript’s
 [types in JSDoc][jsdoc].
-For MDX specific details, see the
-[TypeScript section](https://github.com/mdx-js/mdx-analyzer#typescript) of the
-repository readme.
-
-## Plugins
-
-For information on plugin support, see the
-[Plugins section](https://github.com/mdx-js/mdx-analyzer#plugins) of the
-repository readme.
+For MDX specific details, see the [MDX content mapper][] documentation.
 
 ## Syntax highlighting
 
-Syntax highlighting for MDX is based on the
-[MDX TextMate grammar](https://github.com/wooorm/markdown-tm-language).
+Syntax highlighting for MDX is based on the [MDX TextMate grammar][].
 
 ### Custom Languages in Code Blocks
 
@@ -310,7 +300,11 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [mdx]: https://mdxjs.com
 
+[mdx content mapper]: https://github.com/mdx-js/mdx-analyzer/tree/main/packages/content-mapper
+
 [mdx language server configurations]: https://github.com/mdx-js/mdx-analyzer/blob/main/packages/language-server#configuration
+
+[mdx textmate grammar]: https://github.com/wooorm/markdown-tm-language
 
 [mdxlint]: https://github.com/remcohaszing/mdxlint
 

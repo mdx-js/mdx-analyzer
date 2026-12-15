@@ -19,15 +19,16 @@ This repository contains the code to provide editor tooling support for [MDX][].
 
 This repository contains the following workspaces:
 
-* [`@mdx-js/content-mapper`][] provides an [TypeScript][] content mapper service
+* [`@mdx-js/content-mapper`][] provides a [TypeScript][] content mapper service
   for [MDX][].
-* [`@mdx-js/language-service`][] provides an [LSP][]-based programmatic language
-  service for [MDX][].
+* [`@mdx-js/language-service`][] provides programmatic language service for MDX
+  based on the [language server protocol][].
 * [`@mdx-js/language-server`][] provides an MDX language server using the
-  [Language Server Protocol][].
-* [`vscode-mdx`][] integrates the MDX language server into
-  [Visual Studio Code][], but also provides some Visual Studio Code specific
-  features such as syntax highlighting.
+  [language server protocol][].
+* [`vscode-mdx`][] integrates the MDX content mapper and language server into
+  [Visual Studio Code][].
+  It also provides some Visual Studio Code specific features such as syntax
+  highlighting.
 
 See the documentation of each workspace for installation and usage instructions.
 
@@ -147,8 +148,6 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 [jounqin]: https://GitHub.com/JounQin
 
 [language server protocol]: https://microsoft.github.io/language-server-protocol/
-
-[lsp]: https://microsoft.github.io/language-server-protocol
 
 [mdx]: https://github.com/mdx-js/mdx
 

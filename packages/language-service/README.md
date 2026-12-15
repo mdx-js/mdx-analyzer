@@ -48,14 +48,6 @@ In Node.js (version 22+), install with [npm][]:
 npm install @mdx-js/language-service
 ```
 
-In Deno with [`esm.sh`][esmsh]:
-
-```js
-import {
-  createLanguageService
-} from 'https://esm.sh/@mdx-js/language-service'
-```
-
 In browsers with [`esm.sh`][esmsh]:
 
 ```html
@@ -75,13 +67,29 @@ In browsers with [`esm.sh`][esmsh]:
 * Lastly, provide editor integration by handling editor requests.
 
 ```js
+import {readdir} from 'node:fs/promises'
+
 import {createLanguageService} from '@mdx-js/language-service'
 import {gfm} from 'micromark-extension-gfm'
 import {TextDocument} from 'vscode-languageserver-textdocument'
 import {Position} from 'vscode-languageserver-types'
 
 // Create a stateful language service.
-const ls = createLanguageService()
+const ls = createLanguageService({
+  async readDirectory(uri) {
+    try {
+      const files = await readdir(new URL(uri), {
+        withFileTypes: true
+      })
+      return files.map((dirent) => ({
+        name: dirent.name,
+        isDirectory: dirent.isDirectory()
+      }))
+    } catch {
+      return []
+    }
+  }
+})
 
 // Optionally, configure micromark extensions.
 ls.setExtensions([gfm()])

@@ -4,10 +4,20 @@
     "checkJs": true,
     "composite": true,
     "declarationMap": true,
+    "jsx": "react-jsx",
     "lib": ["esnext"],
     "module": "nodenext",
     "skipLibCheck": true,
     "stripInternal": true,
     "types": ["node"]
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@mdx-js/content-mapper",
+      "extensions": [".md"],
+      "options": {
+        "checkCodeBlocks": true
+      }
+    }
+  ]
 }

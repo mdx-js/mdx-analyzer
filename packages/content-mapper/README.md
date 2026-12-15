@@ -149,9 +149,9 @@ Instead, you can create a file named `mdx-components.tsx` that exports a
 function named `useMDXComponents`:
 
 ```tsx
-import { Banner } from './components/banner'
-import { Button } from './components/button'
-import { Chart } from './components/chart'
+import { Banner } from './components/banner.js'
+import { Button } from './components/button.js'
+import { Chart } from './components/chart.js'
 
 const components = {
   Banner,

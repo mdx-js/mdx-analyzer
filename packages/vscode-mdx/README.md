@@ -53,6 +53,12 @@ This extension offers type safety for MDX files based on TypeScript’s
 [types in JSDoc][jsdoc].
 For MDX specific details, see the [MDX content mapper][] documentation.
 
+Content mappers need [TypeScript][] 7.1 or greater.
+Because of this, you need to install the
+[TypeScript 7 extension][vscode typescript].
+
+TypeScript 7.0 and below are not supported.
+
 ## Syntax highlighting
 
 Syntax highlighting for MDX is based on the [MDX TextMate grammar][].
@@ -320,7 +326,11 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
 
+[typescript]: https://www.typescriptlang.org
+
 [vscode]: https://code.visualstudio.com
+
+[vscode typescript]: https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview
 
 [vscode-eslint]: https://github.com/microsoft/vscode-eslint
 

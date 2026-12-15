@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    {"path": "./packages/content-mapper"},
+    {"path": "./packages/language-server"},
+    {"path": "./packages/language-service"},
+    {"path": "./packages/vscode-mdx"}
+  ]
+}

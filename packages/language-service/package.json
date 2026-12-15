@@ -32,7 +32,7 @@
     "unified"
   ],
   "scripts": {
-    "prepack": "tsc --build --clean && tsc --build",
+    "prepack": "tsc --build --clean && tsc --build --runExternalCode",
     "test-api": "node --test",
     "test": "npm pack && npm run test-api"
   },

@@ -1,6 +1,5 @@
 ---
 "@mdx-js/content-mapper": patch
-"vscode-mdx": patch
 ---
 
 Declare `.mdx` as the default extension in the content mapper manifest.

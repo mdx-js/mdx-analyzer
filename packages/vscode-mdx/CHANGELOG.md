@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0
+
+### Major Changes
+
+- [`56f37e0`](https://github.com/mdx-js/mdx-analyzer/commit/56f37e05208f9a00e3b7a14eed8d0acdc87ab6d1) - Remove support for VSCode 1.145 and below.
+
+- [#548](https://github.com/mdx-js/mdx-analyzer/pull/548) [`9ff58ad`](https://github.com/mdx-js/mdx-analyzer/commit/9ff58ad465060ff8e6d7cf4f70578d4d32ab8780) - Integrate `@mdx-js/content-mapper`.
+
+- [#552](https://github.com/mdx-js/mdx-analyzer/pull/552) [`bd0a9b1`](https://github.com/mdx-js/mdx-analyzer/commit/bd0a9b1a12c9c65a16f73addfd419d066ac3d8df) - Update the MDX language server.
+
 ## 1.8.18
 
 ### Patch Changes

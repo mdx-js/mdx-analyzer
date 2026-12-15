@@ -249,7 +249,6 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
 </td>
 <td width="10%"></td>
-<td width="10%"></td>
 </tr>
 <tr valign="middle">
 <td width="100%" align="center" colspan="8">

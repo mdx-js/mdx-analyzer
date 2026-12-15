@@ -207,10 +207,6 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
 </td>
 <td width="20%" align="center" rowspan="2" colspan="2">
-  <a href="https://motif.land">Motif</a><br><br>
-  <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
-</td>
-<td width="20%" align="center" rowspan="2" colspan="2">
   <a href="https://www.hashicorp.com">HashiCorp</a><br><br>
   <a href="https://www.hashicorp.com"><img src="https://avatars1.githubusercontent.com/u/761456?s=256&v=4" width="128"></a>
 </td>
@@ -241,10 +237,6 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 <td width="10%" align="center">
   <a href="https://expo.io">Expo</a><br><br>
   <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
-</td>
-<td width="10%" align="center">
-  <a href="https://boostnote.io">Boost Note</a><br><br>
-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
 </td>
 <td width="10%" align="center">
   <a href="https://markdown.space">Markdown Space</a><br><br>

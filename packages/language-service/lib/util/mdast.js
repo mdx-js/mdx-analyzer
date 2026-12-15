@@ -3,7 +3,6 @@
  * @import {MarkupContent} from 'vscode-languageserver-types'
  */
 
-import {gfmToMarkdown} from 'mdast-util-gfm'
 import {toMarkdown} from 'mdast-util-to-markdown'
 
 /**
@@ -17,9 +16,6 @@ import {toMarkdown} from 'mdast-util-to-markdown'
 export function toMarkup(...nodes) {
   return {
     kind: 'markdown',
-    value: toMarkdown(
-      {type: 'root', children: nodes},
-      {extensions: [gfmToMarkdown()]}
-    )
+    value: toMarkdown({type: 'root', children: nodes})
   }
 }

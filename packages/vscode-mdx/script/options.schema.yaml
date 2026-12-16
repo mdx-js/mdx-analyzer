@@ -169,14 +169,14 @@ properties:
       Additionally, remark plugins are supported that extend MDX at the parser level. If you use such
       plugins, you must make sure they are installed in your `node_modules`. Some popular plugins are:
 
-      - [`remark-directives`](https://github.com/remarkjs/remark-directives)
+      - [`remark-directive`](https://github.com/remarkjs/remark-directive)
       - [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)
       - [`remark-gfm`](https://github.com/remarkjs/remark-gfm)
       - [`remark-math`](https://github.com/remarkjs/remark-math)
     items:
       anyOf:
         - enum:
-            - remark-directives
+            - remark-directive
             - remark-frontmatter
             - remark-gfm
             - remark-mdx-frontmatter
@@ -187,14 +187,14 @@ properties:
         - type: array
           items:
             - enum:
-                - remark-directives
+                - remark-directive
                 - remark-frontmatter
                 - remark-gfm
             - {}
         - type: array
           items:
             - enum:
-                - remark-directives
+                - remark-directive
                 - remark-frontmatter
                 - remark-gfm
                 - remark-math

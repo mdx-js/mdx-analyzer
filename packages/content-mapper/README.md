@@ -210,7 +210,7 @@ Additionally, remark plugins are supported that extend MDX at the parser level.
 If you use such plugins, you must make sure they are installed in your `node_modules`.
 Some popular plugins are:
 
-* [`remark-directives`][remark-directives]
+* [`remark-directive`][remark-directive]
 * [`remark-frontmatter`][remark-frontmatter]
 * [`remark-gfm`][remark-gfm]
 * [`remark-math`][remark-math]
@@ -362,7 +362,7 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 
 [rehype-mdx-title]: https://github.com/remcohaszing/rehype-mdx-title
 
-[remark-directives]: https://github.com/remarkjs/remark-directives
+[remark-directive]: https://github.com/remarkjs/remark-directive
 
 [remark-frontmatter]: https://github.com/remarkjs/remark-frontmatter
 

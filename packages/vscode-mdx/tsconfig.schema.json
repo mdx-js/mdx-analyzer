@@ -144,12 +144,12 @@
                 },
                 "remarkPlugins": {
                   "type": "array",
-                  "markdownDescription": "An array of remark plugin names or plugin tuples to use. Currently the only supported transformer\nplugin is [`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter).\n\nAdditionally, remark plugins are supported that extend MDX at the parser level. If you use such\nplugins, you must make sure they are installed in your `node_modules`. Some popular plugins are:\n\n- [`remark-directives`](https://github.com/remarkjs/remark-directives)\n- [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)\n- [`remark-gfm`](https://github.com/remarkjs/remark-gfm)\n- [`remark-math`](https://github.com/remarkjs/remark-math)\n",
+                  "markdownDescription": "An array of remark plugin names or plugin tuples to use. Currently the only supported transformer\nplugin is [`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter).\n\nAdditionally, remark plugins are supported that extend MDX at the parser level. If you use such\nplugins, you must make sure they are installed in your `node_modules`. Some popular plugins are:\n\n- [`remark-directive`](https://github.com/remarkjs/remark-directive)\n- [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)\n- [`remark-gfm`](https://github.com/remarkjs/remark-gfm)\n- [`remark-math`](https://github.com/remarkjs/remark-math)\n",
                   "items": {
                     "anyOf": [
                       {
                         "enum": [
-                          "remark-directives",
+                          "remark-directive",
                           "remark-frontmatter",
                           "remark-gfm",
                           "remark-mdx-frontmatter"
@@ -169,7 +169,7 @@
                         "items": [
                           {
                             "enum": [
-                              "remark-directives",
+                              "remark-directive",
                               "remark-frontmatter",
                               "remark-gfm"
                             ]
@@ -182,7 +182,7 @@
                         "items": [
                           {
                             "enum": [
-                              "remark-directives",
+                              "remark-directive",
                               "remark-frontmatter",
                               "remark-gfm",
                               "remark-math"

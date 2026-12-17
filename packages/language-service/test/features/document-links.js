@@ -76,3 +76,59 @@ test('relative', () => {
     }
   ])
 })
+
+test('query', () => {
+  const ls = createTestService()
+  const document = create('file:///home/user/project/test.mdx', [
+    '[](./document.mdx?query=1)',
+    '',
+    '[](https://example.com?query=1)'
+  ])
+
+  const result = ls.provideDocumentLinks(document)
+
+  assert.deepEqual(result, [
+    {
+      range: {
+        end: {character: 25, line: 0},
+        start: {character: 3, line: 0}
+      },
+      target: 'file:///home/user/project/document.mdx'
+    },
+    {
+      range: {
+        end: {character: 30, line: 2},
+        start: {character: 3, line: 2}
+      },
+      target: 'https://example.com/?query=1'
+    }
+  ])
+})
+
+test('hash', () => {
+  const ls = createTestService()
+  const document = create('file:///home/user/project/test.mdx', [
+    '[](./document.mdx#hash)',
+    '',
+    '[](https://example.com#hash)'
+  ])
+
+  const result = ls.provideDocumentLinks(document)
+
+  assert.deepEqual(result, [
+    {
+      range: {
+        end: {character: 22, line: 0},
+        start: {character: 3, line: 0}
+      },
+      target: 'file:///home/user/project/document.mdx'
+    },
+    {
+      range: {
+        end: {character: 27, line: 2},
+        start: {character: 3, line: 2}
+      },
+      target: 'https://example.com/#hash'
+    }
+  ])
+})

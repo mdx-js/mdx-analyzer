@@ -30,7 +30,7 @@ import {mdxjsEsm} from 'micromark-extension-mdxjs-esm'
 
 import {getNextPropsType} from '../presets/next.js'
 import {getReactRouterPropsType} from '../presets/react-router.js'
-import {acorn} from '../util/acorn.js'
+import {acorn, acornOptions} from '../util/acorn.js'
 import {
   appendAliasRange,
   appendJsxClose,
@@ -348,10 +348,10 @@ function transformActual({content, fileName}, project) {
   const extensions = hasExtension(fileName, mdExtensions)
     ? []
     : [
-        mdxExpression({acorn, addResult: true}),
-        mdxJsx({acorn, addResult: true}),
+        mdxExpression({acorn, acornOptions, addResult: true}),
+        mdxJsx({acorn, acornOptions, addResult: true}),
         mdxMd(),
-        mdxjsEsm({acorn, addResult: true})
+        mdxjsEsm({acorn, acornOptions, addResult: true})
       ]
   const visitors = createVisitors()
   const programScope = visitors.scopes[0]

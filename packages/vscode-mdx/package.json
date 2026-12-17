@@ -43,10 +43,11 @@
     "@types/node": "^26.0.0",
     "@types/vscode": "^1.82.0",
     "@vscode/vsce": "^4.0.0",
+    "markdown-extensions": "^2.0.0",
     "rolldown": "^1.0.0",
     "ovsx": "^1.0.0",
     "vscode-languageclient": "^12.0.0",
-    "yaml": "^2.0.0"
+    "vscode-json-languageservice": "^5.0.0"
   },
   "vsce": {
     "dependencies": false

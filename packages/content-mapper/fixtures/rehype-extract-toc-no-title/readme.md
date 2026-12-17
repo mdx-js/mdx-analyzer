@@ -31,6 +31,7 @@ function _createMdxContent(props) {
     <p>
     {''}
     </p>
+    {toc[0].value}
   </_Fragment>
 }
 
@@ -51,4 +52,10 @@ export default function MDXContent(props) {
 // @ts-ignore
 /** @typedef {(void extends Props ? {} : Props) & {components?: {}}} MDXContentProps */
 
+```
+
+## Verbatim mappings
+
+```jsx 936-14 10-14 All
+{toc[0].value}
 ```

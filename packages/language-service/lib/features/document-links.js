@@ -27,6 +27,7 @@ export function provideDocumentLinks(document, events) {
 
     if (
       token.type === 'definitionDestinationString' ||
+      token.type === 'literalAutolink' ||
       token.type === 'resourceDestinationString'
     ) {
       const range = toRange(token)

@@ -1,16 +1,21 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
+import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
+
 import {create, createTestService} from '../test-utils.js'
 
 test('absolute', () => {
   const ls = createTestService()
+  ls.setExtensions([gfmAutolinkLiteral()])
   const document = create('file:///test.mdx', [
     '[](https://example.com/)',
     '',
     '![](https://example.com/image.png)',
     '',
-    '[reference]: https://reference.example'
+    '[reference]: https://reference.example',
+    '',
+    'https://gfm-autolink-literal.example'
   ])
 
   const result = ls.provideDocumentLinks(document)
@@ -36,6 +41,19 @@ test('absolute', () => {
         start: {character: 13, line: 4}
       },
       target: 'https://reference.example/'
+    },
+    {
+      range: {
+        end: {
+          character: 36,
+          line: 6
+        },
+        start: {
+          character: 0,
+          line: 6
+        }
+      },
+      target: 'https://gfm-autolink-literal.example/'
     }
   ])
 })

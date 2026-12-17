@@ -30,7 +30,7 @@ import {provideDocumentLinks} from './features/document-links.js'
 import {provideFoldingRanges} from './features/folding-ranges.js'
 import {provideHover} from './features/hover.js'
 import {provideReferences} from './features/references.js'
-import {acorn} from './util/acorn.js'
+import {acorn, acornOptions} from './util/acorn.js'
 import {parseDocument} from './util/micromark.js'
 
 /**
@@ -141,10 +141,10 @@ export function createLanguageService(options) {
           version: document.version,
           events: parseDocument(text, [
             [
-              mdxExpression({acorn}),
-              mdxJsx({acorn}),
+              mdxExpression({acorn, acornOptions}),
+              mdxJsx({acorn, acornOptions}),
               mdxMd(),
-              mdxjsEsm({acorn}),
+              mdxjsEsm({acorn, acornOptions}),
               ...micromarkExtensions
             ],
             [mdxMd(), ...micromarkExtensions]

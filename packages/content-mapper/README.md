@@ -198,7 +198,10 @@ Currently the only supported plugin is
 #### `rehypePlugins`
 
 An array of rehype plugin names or plugin tuples to use.
-Currently the only supported plugin is [`rehype-mdx-title`][rehype-mdx-title].
+Supported plugins are:
+
+* [`@stefanprobst/rehype-extract-toc`][rehype-extract-toc].
+* [`rehype-mdx-title`][rehype-mdx-title].
 
 #### `remarkPlugins`
 
@@ -359,6 +362,8 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [react router]: https://reactrouter.com
 
 [recma-export-filepath]: https://github.com/remcohaszing/recma-export-filepath
+
+[rehype-extract-toc]: https://github.com/stefanprobst/rehype-extract-toc
 
 [rehype-mdx-title]: https://github.com/remcohaszing/rehype-mdx-title
 

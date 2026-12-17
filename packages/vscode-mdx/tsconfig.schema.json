@@ -127,7 +127,20 @@
                   "items": {
                     "anyOf": [
                       {
-                        "enum": ["rehype-mdx-title"]
+                        "enum": [
+                          "@stefanprobst/rehype-extract-toc",
+                          "rehype-mdx-title"
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "additionalItems": false,
+                        "items": [
+                          {
+                            "const": "@stefanprobst/rehype-extract-toc"
+                          },
+                          {}
+                        ]
                       },
                       {
                         "type": "array",

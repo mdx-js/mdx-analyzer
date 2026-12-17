@@ -67,6 +67,7 @@
     "yaml": "^2.0.0"
   },
   "devDependencies": {
+    "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "@types/estree-jsx": "^1.0.0",
     "@types/node": "^26.0.0",
     "content-mapper-test-utils": "^0.0.2",

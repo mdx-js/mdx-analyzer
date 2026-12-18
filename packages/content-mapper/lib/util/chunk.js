@@ -266,7 +266,12 @@ export function injectComponentsNamespace(chunk, injectionPoints) {
   for (const injectionPoint of injectionPoints.toSorted((a, b) => a - b)) {
     for (; index < mappings.length; index += 1) {
       const mapping = mappings[index]
-      const [virtualStart, mappingLength, originalStart] = mapping
+      const [virtualStart, mappingLength, originalStart, , kind] = mapping
+      if (kind !== /** @satisfies {SpanMapKind.Verbatim} */ (0)) {
+        mapping[0] += totalInjectionPadding
+        continue
+      }
+
       if (injectionPoint < originalStart) {
         mapping[0] += totalInjectionPadding
         continue

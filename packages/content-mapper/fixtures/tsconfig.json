@@ -59,6 +59,7 @@
     {"path": "./remark-mdx-frontmatter-toml/tsconfig.json"},
     {"path": "./remark-mdx-frontmatter-yaml/tsconfig.json"},
     {"path": "./simple/tsconfig.json"},
+    {"path": "./strong-in-jsx/tsconfig.json"},
     {"path": "./syntax-error/tsconfig.json"}
   ]
 }

@@ -1,5 +1,15 @@
 # @mdx-js/content-mapper
 
+## 0.1.1
+
+### Patch Changes
+
+- [#557](https://github.com/mdx-js/mdx-analyzer/pull/557) [`62f36a1`](https://github.com/mdx-js/mdx-analyzer/commit/62f36a12dc18ec2415f34195915b529342a56140) - Support the latest JavaScript syntax, such as import attributes.
+
+- [`ed097ac`](https://github.com/mdx-js/mdx-analyzer/commit/ed097ac62ac44c70b8ce4c4dbce4a3628e6cf7ed) - Add support for `@stefanprobst/rehype-extract-toc`
+
+- [`2d3c326`](https://github.com/mdx-js/mdx-analyzer/commit/2d3c3261d98365bc298262baad66803e2934d454) - Fix mapping of strong tags inside JSX.
+
 ## 0.1.0
 
 ### Minor Changes

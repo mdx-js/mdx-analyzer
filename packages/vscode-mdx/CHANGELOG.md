@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+### Patch Changes
+
+- [`28a6292`](https://github.com/mdx-js/mdx-analyzer/commit/28a629244bce5db149cbe4bf35988b06075abec0) - Rename `remark-directives` to `remark-directive` in the JSON schema.
+
 ## 2.0.0
 
 ### Major Changes

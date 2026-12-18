@@ -824,7 +824,7 @@ function transformActual({content, fileName}, project) {
 
       case 'enter:link':
         appendJsxOpen(jsx, token, 'a')
-        jsx.text += '{}'
+        jsx.text += "{''}"
         appendJsxCloseUnmapped(jsx, 'a')
         break
       case 'enter:image':

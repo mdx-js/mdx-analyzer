@@ -29,24 +29,24 @@ function _createMdxContent(props) {
   _components
   return <_Fragment>
     <p>
-    <_components.a>{}
+    <_components.a>{''}
     {/* @ts-ignore */}
     </_components.a>
     </p>
     <p>
-    <_components.a>{}
-    {/* @ts-ignore */}
-    </_components.a>
-    {''}
-    </p>
-    <p>
-    <_components.a>{}
+    <_components.a>{''}
     {/* @ts-ignore */}
     </_components.a>
     {''}
     </p>
     <p>
-    <_components.a>{}
+    <_components.a>{''}
+    {/* @ts-ignore */}
+    </_components.a>
+    {''}
+    </p>
+    <p>
+    <_components.a>{''}
     {/* @ts-ignore */}
     </_components.a>
     {''}
@@ -80,6 +80,6 @@ export default function MDXContent(props) {
 | Original                                  |    | Virtual |      | Hover | Definition | TypeDefinition | DocumentHighlights |
 | ----------------------------------------- | -: | ------- | ---: | :---: | :--------: | :------------: | :----------------: |
 | `[]()`                                    |  0 | `a`     |  931 |   ✓   |      ✓     |        ✓       |          ✓         |
-| `[alt text]()`                            |  6 | `a`     | 1014 |   ✓   |      ✓     |        ✓       |          ✓         |
-| `[](https://example.com)`                 | 20 | `a`     | 1106 |   ✓   |      ✓     |        ✓       |          ✓         |
-| `[alt text](https://example.com 'title')` | 45 | `a`     | 1198 |   ✓   |      ✓     |        ✓       |          ✓         |
+| `[alt text]()`                            |  6 | `a`     | 1016 |   ✓   |      ✓     |        ✓       |          ✓         |
+| `[](https://example.com)`                 | 20 | `a`     | 1110 |   ✓   |      ✓     |        ✓       |          ✓         |
+| `[alt text](https://example.com 'title')` | 45 | `a`     | 1204 |   ✓   |      ✓     |        ✓       |          ✓         |

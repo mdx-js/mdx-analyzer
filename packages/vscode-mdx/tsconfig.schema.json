@@ -30,12 +30,11 @@
                       ".md",
                       ".markdown",
                       ".mdown",
-                      ".mdwn",
-                      ".mkd",
                       ".mkdn",
+                      ".mkd",
+                      ".mdwn",
                       ".mkdown",
-                      ".ron",
-                      ".ronn"
+                      ".ron"
                     ]
                   }
                 ]
@@ -55,15 +54,14 @@
                 "mdExtensions": {
                   "type": "array",
                   "default": [
-                    ".markdown",
                     ".md",
+                    ".markdown",
                     ".mdown",
-                    ".mdwn",
-                    ".mkd",
                     ".mkdn",
+                    ".mkd",
+                    ".mdwn",
                     ".mkdown",
-                    ".ron",
-                    ".ronn"
+                    ".ron"
                   ],
                   "markdownDescription": "The MDX compiler compiles `.mdx` files to components, but it can also compile regular markdown\nfiles. By default it uses the\n[`markdown-extensions`](https://github.com/sindresorhus/markdown-extensions) to determine which file\nto treat as markdown. You can use the `mdExtensions` field to override this.\n\nDon’t forget to add any additional extensions you want to check to the [`extensions`](#extensions)\nfield as well.\n",
                   "items": {
@@ -77,12 +75,11 @@
                           ".md",
                           ".markdown",
                           ".mdown",
-                          ".mdwn",
-                          ".mkd",
                           ".mkdn",
+                          ".mkd",
+                          ".mdwn",
                           ".mkdown",
-                          ".ron",
-                          ".ronn"
+                          ".ron"
                         ]
                       }
                     ]
@@ -102,18 +99,22 @@
                 },
                 "recmaPlugins": {
                   "type": "array",
-                  "markdownDescription": "An array of recma plugin names or plugin tuples to use. Currently the only supported plugin is\n[`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)\n",
+                  "markdownDescription": "An array of recma plugin names or plugin tuples to use.",
                   "items": {
                     "anyOf": [
                       {
-                        "enum": ["recma-export-filepath"]
+                        "enum": ["recma-export-filepath"],
+                        "markdownEnumDescriptions": [
+                          "[`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)"
+                        ]
                       },
                       {
                         "type": "array",
-                        "additionalItems": false,
+                        "minItems": 1,
                         "items": [
                           {
-                            "const": "recma-export-filepath"
+                            "const": "recma-export-filepath",
+                            "markdownDescription": "[`recma-export-filepath`](https://github.com/remcohaszing/recma-export-filepath)"
                           },
                           {}
                         ]
@@ -123,31 +124,37 @@
                 },
                 "rehypePlugins": {
                   "type": "array",
-                  "markdownDescription": "An array of rehype plugin names or plugin tuples to use. Currently the only supported plugin is\n[`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)\n",
+                  "markdownDescription": "An array of rehype plugin names or plugin tuples to use.",
                   "items": {
                     "anyOf": [
                       {
                         "enum": [
                           "@stefanprobst/rehype-extract-toc",
                           "rehype-mdx-title"
+                        ],
+                        "markdownEnumDescriptions": [
+                          "[`@stefanprobst/rehype-extract-toc`](https://github.com/stefanprobst/rehype-extract-toc)",
+                          "[`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)"
                         ]
                       },
                       {
                         "type": "array",
-                        "additionalItems": false,
+                        "minItems": 1,
                         "items": [
                           {
-                            "const": "@stefanprobst/rehype-extract-toc"
+                            "const": "@stefanprobst/rehype-extract-toc",
+                            "markdownDescription": "[`@stefanprobst/rehype-extract-toc`](https://github.com/stefanprobst/rehype-extract-toc)"
                           },
                           {}
                         ]
                       },
                       {
                         "type": "array",
-                        "additionalItems": false,
+                        "minItems": 1,
                         "items": [
                           {
-                            "const": "rehype-mdx-title"
+                            "const": "rehype-mdx-title",
+                            "markdownDescription": "[`rehype-mdx-title`](https://github.com/remcohaszing/rehype-mdx-title)"
                           },
                           {}
                         ]
@@ -165,43 +172,82 @@
                           "remark-directive",
                           "remark-frontmatter",
                           "remark-gfm",
+                          "remark-math",
                           "remark-mdx-frontmatter"
+                        ],
+                        "markdownEnumDescriptions": [
+                          "[`remark-directive`](https://github.com/remarkjs/remark-directive)",
+                          "[`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)",
+                          "[`remark-gfm`](https://github.com/remarkjs/remark-gfm)",
+                          "[`remark-math`](https://github.com/remarkjs/remark-math)",
+                          "[`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter)"
                         ]
                       },
                       {
                         "type": "array",
+                        "minItems": 1,
                         "items": [
                           {
-                            "const": "remark-mdx-frontmatter"
+                            "const": "remark-directive",
+                            "markdownDescription": "[`remark-directive`](https://github.com/remarkjs/remark-directive)"
                           },
                           {}
                         ]
                       },
                       {
                         "type": "array",
+                        "minItems": 1,
                         "items": [
                           {
-                            "enum": [
-                              "remark-directive",
-                              "remark-frontmatter",
-                              "remark-gfm"
-                            ]
+                            "const": "remark-frontmatter",
+                            "markdownDescription": "[`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)"
                           },
                           {}
                         ]
                       },
                       {
                         "type": "array",
+                        "minItems": 1,
                         "items": [
                           {
-                            "enum": [
-                              "remark-directive",
-                              "remark-frontmatter",
-                              "remark-gfm",
-                              "remark-math"
-                            ]
+                            "const": "remark-gfm",
+                            "markdownDescription": "[`remark-gfm`](https://github.com/remarkjs/remark-gfm)"
                           },
                           {}
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": [
+                          {
+                            "const": "remark-math",
+                            "markdownDescription": "[`remark-math`](https://github.com/remarkjs/remark-math)"
+                          },
+                          {}
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": [
+                          {
+                            "const": "remark-mdx-frontmatter",
+                            "markdownDescription": "[`remark-mdx-frontmatter`](https://github.com/remcohaszing/remark-mdx-frontmatter)"
+                          },
+                          {}
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": [
+                          {
+                            "type": "string"
+                          }
                         ]
                       }
                     ]

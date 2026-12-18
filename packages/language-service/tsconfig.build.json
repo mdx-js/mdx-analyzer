@@ -6,6 +6,10 @@
     "emitDeclarationOnly": true,
     "outDir": "types",
     "rootDir": "lib",
-    "types": ["micromark-extension-gfm", "node"]
+    "types": [
+      "micromark-extension-gfm",
+      "micromark-extension-gfm-autolink-literal",
+      "node"
+    ]
   }
 }

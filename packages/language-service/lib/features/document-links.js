@@ -27,13 +27,24 @@ export function provideDocumentLinks(document, events) {
 
     if (
       token.type === 'definitionDestinationString' ||
+      token.type === 'literalAutolink' ||
       token.type === 'resourceDestinationString'
     ) {
       const range = toRange(token)
       const text = document.getText(range)
-      const target = String(new URL(decodeURI(text), document.uri))
+      const uri = decodeURI(text)
 
-      documentLinks.push({range, target})
+      /** @type {URL} */
+      let target
+      try {
+        target = new URL(uri)
+      } catch {
+        target = new URL(uri, document.uri)
+        target.search = ''
+        target.hash = ''
+      }
+
+      documentLinks.push({range, target: String(target)})
     }
   }
 

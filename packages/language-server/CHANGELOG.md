@@ -1,5 +1,12 @@
 # @mdx-js/language-server
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [[`2aa6316`](https://github.com/mdx-js/mdx-analyzer/commit/2aa63163cdf622747c09b3a0dfc7f713dcdeb0a7), [`6eaf6c1`](https://github.com/mdx-js/mdx-analyzer/commit/6eaf6c1542f5126d0c4dacb895933bd0353ed6fb), [`578aac1`](https://github.com/mdx-js/mdx-analyzer/commit/578aac1c5b2fed7e256864e31e6ffd9eea67a683)]:
+  - @mdx-js/language-service@0.8.1
+
 ## 0.7.0
 
 ### Minor Changes

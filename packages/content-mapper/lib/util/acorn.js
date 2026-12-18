@@ -12,4 +12,4 @@ export const acorn = Parser.extend(jsx())
  *
  * @type {Options}
  */
-export const acornOptions = {ecmaVersion: 'latest'}
+export const acornOptions = {ecmaVersion: 2026}

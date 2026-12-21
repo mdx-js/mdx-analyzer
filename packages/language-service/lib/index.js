@@ -5,6 +5,7 @@
  *   CompletionItem,
  *   DefinitionLink,
  *   DocumentLink,
+ *   DocumentSymbol,
  *   FoldingRange,
  *   Hover,
  *   Location,
@@ -27,6 +28,7 @@ import {toggleStrong} from './commands/toggle-strong.js'
 import {provideCompletion} from './features/completion.js'
 import {provideDefinition} from './features/definition.js'
 import {provideDocumentLinks} from './features/document-links.js'
+import {provideDocumentSymbol} from './features/document-symbol.js'
 import {provideFoldingRanges} from './features/folding-ranges.js'
 import {provideHover} from './features/hover.js'
 import {provideReferences} from './features/references.js'
@@ -83,6 +85,10 @@ import {parseDocument} from './util/micromark.js'
  * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
  *   Provide LSP
  *   [document links](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink)
+ *   for a text document.
+ * @property {(document: TextDocument) => DocumentSymbol[]} provideDocumentSymbol
+ *   Provide LSP
+ *   [document symbols](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentSymbol)
  *   for a text document.
  * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
  *   Provide LSP
@@ -184,6 +190,7 @@ export function createLanguageService(options) {
     provideCompletion: withEvents(withOptions(provideCompletion)),
     provideDefinition: withEvents(provideDefinition),
     provideDocumentLinks: withEvents(provideDocumentLinks),
+    provideDocumentSymbol: withEvents(provideDocumentSymbol),
     provideFoldingRanges: withEvents(provideFoldingRanges),
     provideHover: withEvents(provideHover),
     provideReferences: withEvents(provideReferences),

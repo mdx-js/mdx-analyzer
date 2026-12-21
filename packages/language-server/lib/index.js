@@ -77,6 +77,7 @@ connection.onInitialize(() => ({
     },
     definitionProvider: true,
     documentLinkProvider: {},
+    documentSymbolProvider: {label: 'MDX'},
     executeCommandProvider: {
       commands: Object.keys(ls.commands).map((command) => `mdx.${command}`)
     },
@@ -103,6 +104,7 @@ connection.onDefinition(
   )
 )
 connection.onDocumentLinks(withDocument(ls.provideDocumentLinks))
+connection.onDocumentSymbol(withDocument(ls.provideDocumentSymbol))
 connection.onFoldingRanges(withDocument(ls.provideFoldingRanges))
 connection.onHover(
   withDocument((document, params) => ls.provideHover(document, params.position))

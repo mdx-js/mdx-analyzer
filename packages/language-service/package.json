@@ -53,9 +53,7 @@
   "devDependencies": {
     "@jsonjoy.com/fs-node": "^4.0.0",
     "@types/mdast": "^4.0.0",
-    "@types/node": "^26.0.0",
-    "micromark-extension-gfm": "^3.0.0",
-    "micromark-extension-gfm-autolink-literal": "^2.0.0"
+    "micromark-extension-gfm": "^3.0.0"
   },
   "sideEffects": false
 }

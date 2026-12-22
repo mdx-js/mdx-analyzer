@@ -10,12 +10,6 @@ import {pathToFileURL} from 'node:url'
 
 import {resolve} from 'import-meta-resolve'
 import defaultMdExtensions from 'markdown-extensions'
-import {frontmatter} from 'micromark-extension-frontmatter'
-import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
-import {gfmFootnote} from 'micromark-extension-gfm-footnote'
-import {gfmStrikethrough} from 'micromark-extension-gfm-strikethrough'
-import {gfmTable} from 'micromark-extension-gfm-table'
-import {gfmTaskListItem} from 'micromark-extension-gfm-task-list-item'
 import {unified} from 'unified'
 
 import * as messages from './messages.js'
@@ -236,10 +230,6 @@ async function checkPluginArray(
         return
       }
 
-      if (!configFileName) {
-        return
-      }
-
       try {
         const parent = String(pathToFileURL(configFileName))
         const url = resolve(name, parent)
@@ -287,12 +277,7 @@ export async function normalizeOptions({
 
   /** @type {VirtualCodePluginFunction[]} */
   let plugins
-  if (
-    configFileName ||
-    options.remarkPlugins ||
-    options.rehypePlugins ||
-    options.recmaPlugins
-  ) {
+  if (options.remarkPlugins || options.rehypePlugins || options.recmaPlugins) {
     const processor = unified()
     plugins = (
       await Promise.all([
@@ -320,14 +305,7 @@ export async function normalizeOptions({
     micromarkExtensions = processor.freeze().namespace.micromarkExtensions || []
   } else {
     plugins = []
-    micromarkExtensions = [
-      frontmatter(['toml', 'yaml']),
-      gfmAutolinkLiteral(),
-      gfmFootnote(),
-      gfmStrikethrough(),
-      gfmTable(),
-      gfmTaskListItem()
-    ]
+    micromarkExtensions = []
   }
 
   /** @type {Project} */

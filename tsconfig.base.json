@@ -7,9 +7,21 @@
     "jsx": "react-jsx",
     "lib": ["esnext"],
     "module": "nodenext",
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "stripInternal": true,
-    "types": ["node"]
+    "types": [
+      "micromark-extension-directive",
+      "micromark-extension-frontmatter",
+      "micromark-extension-gfm-autolink-literal",
+      "micromark-extension-gfm-footnote",
+      "micromark-extension-gfm-strikethrough",
+      "micromark-extension-gfm-table",
+      "micromark-extension-gfm-task-list-item",
+      "micromark-extension-math",
+      "node",
+      "remark-parse"
+    ]
   },
   "contentMappers": [
     {

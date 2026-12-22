@@ -8,8 +8,10 @@ export default defineConfig({
     minify: true
   },
   input: {
+    extension: './src/extension.js',
     'mdx-content-mapper': '@mdx-js/content-mapper/lib/server.js',
     'mdx-language-server': '@mdx-js/language-server',
-    extension: './src/extension.js'
+    'remark-frontmatter': './src/remark-frontmatter.js',
+    'remark-gfm': './src/remark-gfm.js'
   }
 })

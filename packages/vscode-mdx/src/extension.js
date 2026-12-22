@@ -69,6 +69,12 @@ async function registerContentMapper(context) {
               context.asAbsolutePath('dist/mdx-content-mapper.js')
             ],
             cwd: extension.extensionUri
+          },
+          options: {
+            remarkPlugins: [
+              context.asAbsolutePath('dist/remark-frontmatter.js'),
+              context.asAbsolutePath('dist/remark-gfm.js')
+            ]
           }
         }
       }

@@ -1,5 +1,13 @@
 # @mdx-js/language-server
 
+## 0.7.2
+
+### Patch Changes
+
+- [`4307a33`](https://github.com/mdx-js/mdx-analyzer/commit/4307a33c1b647335c0d6026caad29154704dcb9b) - Implement document symbols.
+- Updated dependencies [[`4307a33`](https://github.com/mdx-js/mdx-analyzer/commit/4307a33c1b647335c0d6026caad29154704dcb9b)]:
+  - @mdx-js/language-service@0.8.2
+
 ## 0.7.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@mdx-js/language-server",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "type": "module",
   "description": "A language server for MDX",
   "repository": {
@@ -33,7 +33,7 @@
     "test": "npm run test-api"
   },
   "dependencies": {
-    "@mdx-js/language-service": "0.8.1",
+    "@mdx-js/language-service": "0.8.2",
     "micromark-extension-directive": "^4.0.0",
     "micromark-extension-frontmatter": "^2.0.0",
     "micromark-extension-gfm-autolink-literal": "^2.0.0",

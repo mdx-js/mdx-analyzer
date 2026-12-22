@@ -1,5 +1,15 @@
 # @mdx-js/content-mapper
 
+## 0.2.0
+
+### Minor Changes
+
+- [`b6bc88d`](https://github.com/mdx-js/mdx-analyzer/commit/b6bc88d6f60af925285aff96777e376f555c3c85) - Remove special treatment of the default TypeScript project.
+
+### Patch Changes
+
+- [`6551950`](https://github.com/mdx-js/mdx-analyzer/commit/65519509d1eadd22a4225a8608812820f7b5164c) - Properly treat markdown link content as children of that link.
+
 ## 0.1.1
 
 ### Patch Changes

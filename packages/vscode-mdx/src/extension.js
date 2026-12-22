@@ -116,14 +116,16 @@ export async function activate(context) {
      *   The identifier that represents the directory to read.
      */
     ({uri}) =>
-      workspace.fs.readDirectory(Uri.parse(uri)).then((entries) =>
-        entries.map(
-          ([name, fileType]) =>
-            /** @satisfies {FileEntry} */ ({
-              name,
-              isDirectory: fileType === FileType.Directory
-            })
-        )
+      workspace.fs.readDirectory(Uri.parse(uri)).then(
+        (entries) =>
+          entries.map(
+            ([name, fileType]) =>
+              /** @satisfies {FileEntry} */ ({
+                name,
+                isDirectory: fileType === FileType.Directory
+              })
+          ),
+        () => []
       )
   )
 

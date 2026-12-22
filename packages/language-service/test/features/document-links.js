@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 
-import {gfmAutolinkLiteral} from 'micromark-extension-gfm-autolink-literal'
+import {gfm} from 'micromark-extension-gfm'
 
 import {create, createTestService} from '../test-utils.js'
 
 test('absolute', () => {
   const ls = createTestService()
-  ls.setExtensions([gfmAutolinkLiteral()])
+  ls.setExtensions([gfm()])
   const document = create('file:///test.mdx', [
     '[](https://example.com/)',
     '',

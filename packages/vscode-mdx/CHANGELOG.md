@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.2
+
+### Patch Changes
+
+- [`b6bc88d`](https://github.com/mdx-js/mdx-analyzer/commit/b6bc88d6f60af925285aff96777e376f555c3c85) - Provide `remark-frontmatter` and `remark-gfm` to the content mapper inferred project contribution.
+
+- [`0ac6438`](https://github.com/mdx-js/mdx-analyzer/commit/0ac643834b6dbc6f25b7d4a176e00751a8b40fa3) - Handle errors when reading a non-existent directory.
+
+- [`4307a33`](https://github.com/mdx-js/mdx-analyzer/commit/4307a33c1b647335c0d6026caad29154704dcb9b) - Implement document symbols.
+
 ## 2.0.1
 
 ### Patch Changes

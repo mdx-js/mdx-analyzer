@@ -39,6 +39,14 @@
     "generate": "node --conditions development ./script/generate.js",
     "vscode:prepublish": "rolldown --config"
   },
+  "files": [
+    "LICENSE",
+    "assets",
+    "dist",
+    "syntaxes",
+    "tsconfig.schema.json",
+    "language-configuration.json"
+  ],
   "devDependencies": {
     "@types/node": "^26.0.0",
     "@types/vscode": "^1.82.0",

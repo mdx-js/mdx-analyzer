@@ -1,6 +1,6 @@
 {
   "name": "vscode-mdx",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "type": "module",
   "displayName": "MDX",
   "description": "Language support for MDX",

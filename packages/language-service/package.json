@@ -1,6 +1,6 @@
 {
   "name": "@mdx-js/language-service",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "type": "module",
   "description": "An LSP-based language service for MDX.",
   "repository": {

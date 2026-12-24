@@ -1,5 +1,21 @@
 # @mdx-js/language-service
 
+## 0.9.0
+
+### Minor Changes
+
+- [`4f7afdf`](https://github.com/mdx-js/mdx-analyzer/commit/4f7afdf7734e35e87acc77a6622bf282931ebdf4) - Add support for markdown files, not just MDX.
+
+- [`4f7afdf`](https://github.com/mdx-js/mdx-analyzer/commit/4f7afdf7734e35e87acc77a6622bf282931ebdf4) - Don’t process documents that contain unsupported languages.
+
+- [`4f7afdf`](https://github.com/mdx-js/mdx-analyzer/commit/4f7afdf7734e35e87acc77a6622bf282931ebdf4) - Add the new required option `readFile`.
+
+### Patch Changes
+
+- [`9a4c2e4`](https://github.com/mdx-js/mdx-analyzer/commit/9a4c2e4a2c96caa49bedb408323dad85ac6e92c2) - Add support for folding directives.
+
+- [`4f7afdf`](https://github.com/mdx-js/mdx-analyzer/commit/4f7afdf7734e35e87acc77a6622bf282931ebdf4) - Add support for completions of IDs from external files.
+
 ## 0.8.2
 
 ### Patch Changes

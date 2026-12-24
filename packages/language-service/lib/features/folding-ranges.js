@@ -95,6 +95,7 @@ export function provideFoldingRanges(document, events) {
     if (
       (token.type === 'blockQuote' ||
         token.type === 'codeFenced' ||
+        token.type === 'directiveContainer' ||
         token.type === 'listOrdered' ||
         token.type === 'listUnordered') &&
       event === 'enter'

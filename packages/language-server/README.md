@@ -62,12 +62,13 @@ same transports are supported.
 This language server supports the following [LSP][] features:
 
 * [Commands][lsp commands]; See the [Commands](#commands) section.
-* [Completions][lsp completion] for local headings.
+* [Completions][lsp completion] for headings.
 * [Definitions][lsp definition] for local headings and resource references.
 * [Document links][lsp document link] for image and link definitions and
   resources.
-* [Folding ranges][lsp folding range] for block quotes, code fence, lists, and
-  sections.
+* [Document symbols][lsp document symbol] for headings.
+* [Folding ranges][lsp folding range] for block quotes, code fence, directives,
+  lists, and sections.
 * [Hover information][lsp hover] for image previews in image and link
   definitions and resources.
 * [References][lsp references] for resource references.
@@ -344,6 +345,8 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [lsp definition]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition
 
 [lsp document link]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink
+
+[lsp document symbol]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentSymbol
 
 [lsp folding range]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange
 

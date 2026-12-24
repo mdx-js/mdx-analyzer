@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {describe, test} from 'node:test'
 
+import {directive} from 'micromark-extension-directive'
+
 import {create, createTestService} from '../test-utils.js'
 
 describe('block quote', () => {
@@ -92,6 +94,21 @@ describe('list', () => {
       {endLine: 3, startLine: 2}
     ])
   })
+})
+
+describe('directive container', () => {
+  const ls = createTestService()
+  ls.setExtensions([directive()])
+  const document = create('file:///test.mdx', [
+    'before',
+    ':::section',
+    'between',
+    ':::',
+    'after'
+  ])
+
+  const result = ls.provideFoldingRanges(document)
+  assert.deepEqual(result, [{endLine: 3, startLine: 1}])
 })
 
 describe('heading', () => {

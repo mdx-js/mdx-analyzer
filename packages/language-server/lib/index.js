@@ -2,7 +2,7 @@
 
 /**
  * @import {Extension} from 'micromark-util-types'
- * @import {TextDocumentIdentifier} from 'vscode-languageserver'
+ * @import {TextDocumentIdentifier, TextDocumentItem} from 'vscode-languageserver'
  */
 
 import {createLanguageService} from '@mdx-js/language-service'
@@ -35,6 +35,26 @@ const ls = createLanguageService({
       'mdx/fs/readDirectory',
       /** @satisfies {TextDocumentIdentifier} */ ({uri})
     )
+  },
+  async readFile(uri) {
+    const document = documents.get(uri)
+    if (document) {
+      return document
+    }
+
+    /** @type {TextDocumentItem | null} */
+    const textDocumentItem = await connection.sendRequest(
+      'mdx/fs/readFile',
+      /** @satisfies {TextDocumentIdentifier} */ ({uri})
+    )
+    if (textDocumentItem) {
+      return TextDocument.create(
+        textDocumentItem.uri,
+        textDocumentItem.languageId,
+        textDocumentItem.version,
+        textDocumentItem.text
+      )
+    }
   }
 })
 const documents = new TextDocuments(TextDocument)
@@ -180,7 +200,9 @@ connection.onExecuteCommand(async (params) => {
       }
 
       const edit = ls.commands[command](document, range)
-      await connection.workspace.applyEdit(edit)
+      if (edit) {
+        await connection.workspace.applyEdit(edit)
+      }
     }
   }
 })

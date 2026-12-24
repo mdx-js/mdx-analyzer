@@ -79,6 +79,7 @@ describe('toggle strong', () => {
       const uri = 'file:///test.mdx'
       const document = TextDocument.create(uri, 'mdx', 1, testCase.input)
       const result = ls.commands.toggleStrong(document, testCase.range)
+      assert.ok(result)
       const updated = TextDocument.applyEdits(
         document,
         nonNull(result.changes)[uri]

@@ -164,6 +164,16 @@ Each file entry should contain the following fields:
 * `isDirectory` (boolean) — A boolean indicating whether or not the file entry
   is a directory.
 
+#### `mdx/fs/readFile`
+
+##### Parameters
+
+* `uri` — The URI of the file to read.
+
+##### Returns
+
+A [`TextDocumentItem`][] or `null`
+
 ## Editors
 
 MDX language server can be integrated with any editor that supports
@@ -290,6 +300,8 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 ## License
 
 [MIT][] © [Remco Haszing][author]
+
+[`textdocumentitem`]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocumentItem
 
 [author]: https://github.com/remcohaszing
 

@@ -13,13 +13,8 @@
  *   Range,
  *   WorkspaceEdit
  * } from 'vscode-languageserver-types'
- * @import {Promisable} from './util/types.js'
+ * @import {LanguageServiceContext, Promisable} from './util/types.js'
  */
-
-import {mdxExpression} from 'micromark-extension-mdx-expression'
-import {mdxJsx} from 'micromark-extension-mdx-jsx'
-import {mdxMd} from 'micromark-extension-mdx-md'
-import {mdxjsEsm} from 'micromark-extension-mdxjs-esm'
 
 import {toggleDelete} from './commands/toggle-delete.js'
 import {toggleEmphasis} from './commands/toggle-emphasis.js'
@@ -32,7 +27,6 @@ import {provideDocumentSymbol} from './features/document-symbol.js'
 import {provideFoldingRanges} from './features/folding-ranges.js'
 import {provideHover} from './features/hover.js'
 import {provideReferences} from './features/references.js'
-import {acorn, acornOptions} from './util/acorn.js'
 import {parseDocument} from './util/micromark.js'
 
 /**
@@ -45,9 +39,20 @@ import {parseDocument} from './util/micromark.js'
  */
 
 /**
+ * @typedef FileContent
+ *   Metadata about a file.
+ * @property {string} [gettext]
+ *   The text content of the file.
+ * @property {string} [languageId]
+ *   The language ID of the file according to the client.
+ */
+
+/**
  * @typedef MdxLanguageServiceOptions
  *   Options for creating an MDX language service.
  * @property {(directory: string) => Promisable<FileEntry[]>} readDirectory
+ *   Read the contents of a given directory
+ * @property {(uri: string) => Promisable<TextDocument | undefined>} readFile
  *   Read the contents of a given directory
  */
 
@@ -56,13 +61,13 @@ import {parseDocument} from './util/micromark.js'
  *   LSP-based
  *   [commands](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#workspace_executeCommand)
  *   to execute on a markdown document.
- * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleDelete
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit | undefined} toggleDelete
  *   Toggle GFM ~~delete~~ syntax.
- * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleEmphasis
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit | undefined} toggleEmphasis
  *   Toggle markdown *emphasis* syntax.
- * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleInlineCode
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit | undefined} toggleInlineCode
  *   Toggle markdown `inline code` syntax.
- * @property {(document: TextDocument, range: Range) => WorkspaceEdit} toggleStrong
+ * @property {(document: TextDocument, range: Range) => WorkspaceEdit | undefined} toggleStrong
  *   Toggle markdown **strong** syntax.
  */
 
@@ -73,24 +78,25 @@ import {parseDocument} from './util/micromark.js'
  *   LSP-based
  *   [commands](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#workspace_executeCommand)
  *   to execute on a markdown document.
- * @property {(document: TextDocument, position: Position) => Promise<CompletionItem[]>}
+ * @property {(document: TextDocument, position: Position) => Promise<CompletionItem[]> | undefined}
  *     provideCompletion
  *   Provide LSP
  *   [completions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_completion)
  *   for a text document at the given position.
- * @property {(document: TextDocument, position: Position) => DefinitionLink[]} provideDefinition
+ * @property {(document: TextDocument, position: Position) => DefinitionLink[] | undefined}
+ *     provideDefinition
  *   Provide LSP
  *   [definitions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition)
  *   for a text document at the given position.
- * @property {(document: TextDocument) => DocumentLink[]} provideDocumentLinks
+ * @property {(document: TextDocument) => DocumentLink[] | undefined} provideDocumentLinks
  *   Provide LSP
  *   [document links](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink)
  *   for a text document.
- * @property {(document: TextDocument) => DocumentSymbol[]} provideDocumentSymbol
+ * @property {(document: TextDocument) => DocumentSymbol[] | undefined} provideDocumentSymbol
  *   Provide LSP
  *   [document symbols](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentSymbol)
  *   for a text document.
- * @property {(document: TextDocument) => FoldingRange[]} provideFoldingRanges
+ * @property {(document: TextDocument) => FoldingRange[] | undefined} provideFoldingRanges
  *   Provide LSP
  *   [folding ranges](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange)
  *   for a text document at the given position.
@@ -98,7 +104,8 @@ import {parseDocument} from './util/micromark.js'
  *   Provide LSP
  *   [hover information](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_hover)
  *   for a text document at the given position.
- * @property {(document: TextDocument, position: Position) => Location[]} provideReferences
+ * @property {(document: TextDocument, position: Position) => Location[] | undefined}
+ *     provideReferences
  *   Provide LSP
  *   [references](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_references)
  *   for a text document at the given position.
@@ -125,6 +132,34 @@ export function createLanguageService(options) {
   let micromarkExtensions = []
 
   /**
+   * Parse and cache micromark events of a text document.
+   *
+   * @param {TextDocument} document
+   *   The document for which to cache micromark events.
+   * @returns {Event[] | undefined}
+   *   The resulting micromark events, or none if the input is no markdown document.
+   */
+  function cacheEvents(document) {
+    let state = eventMap.get(document)
+
+    if (state?.version !== document.version) {
+      const events = parseDocument(document, micromarkExtensions)
+      if (!events) {
+        return
+      }
+
+      state = {
+        version: document.version,
+        events
+      }
+
+      eventMap.set(document, state)
+    }
+
+    return state.events
+  }
+
+  /**
    * Wrap a function that accepts a text document, so it uses cached micromark
    * events.
    *
@@ -134,34 +169,22 @@ export function createLanguageService(options) {
    *   The return value.
    * @param {(document: TextDocument, events: Event[], ...params: Params) => Returns} fn
    *   The function to wrap, which accepts a text document and events.
-   * @returns {(document: TextDocument, ...params: Params) => Returns}
+   * @returns {(document: TextDocument, ...params: Params) => Returns | undefined}
    *   A function that doesn’t need events.
    */
   function withEvents(fn) {
     return (document, ...params) => {
-      let state = eventMap.get(document)
-
-      if (state?.version !== document.version) {
-        const text = document.getText()
-        state = {
-          version: document.version,
-          events: parseDocument(text, [
-            [
-              mdxExpression({acorn, acornOptions}),
-              mdxJsx({acorn, acornOptions}),
-              mdxMd(),
-              mdxjsEsm({acorn, acornOptions}),
-              ...micromarkExtensions
-            ],
-            [mdxMd(), ...micromarkExtensions]
-          ])
-        }
-
-        eventMap.set(document, state)
+      const events = cacheEvents(document)
+      if (events) {
+        return fn(document, events, ...params)
       }
-
-      return fn(document, state.events, ...params)
     }
+  }
+
+  /** @type {LanguageServiceContext} */
+  const context = {
+    ...options,
+    parseDocument: cacheEvents
   }
 
   /**
@@ -171,13 +194,13 @@ export function createLanguageService(options) {
    *   The function arguments.
    * @template Returns
    *   The return value.
-   * @param {(options: MdxLanguageServiceOptions, ...params: Params) => Returns} fn
+   * @param {(options: LanguageServiceContext, ...params: Params) => Returns} fn
    *   The function to wrap, which accepts a text document and events.
    * @returns {(...params: Params) => Returns}
    *   A function that doesn’t need events.
    */
-  function withOptions(fn) {
-    return (...params) => fn(options, ...params)
+  function withContext(fn) {
+    return (...params) => fn(context, ...params)
   }
 
   return {
@@ -187,7 +210,7 @@ export function createLanguageService(options) {
       toggleInlineCode: withEvents(toggleInlineCode),
       toggleStrong: withEvents(toggleStrong)
     },
-    provideCompletion: withEvents(withOptions(provideCompletion)),
+    provideCompletion: withEvents(withContext(provideCompletion)),
     provideDefinition: withEvents(provideDefinition),
     provideDocumentLinks: withEvents(provideDocumentLinks),
     provideDocumentSymbol: withEvents(provideDocumentSymbol),

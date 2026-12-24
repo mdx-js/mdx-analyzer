@@ -1,4 +1,8 @@
 /**
+ * @import {TextDocument} from 'vscode-languageserver-textdocument'
+ */
+
+/**
  * A set of known image file extensions.
  *
  * @see https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types

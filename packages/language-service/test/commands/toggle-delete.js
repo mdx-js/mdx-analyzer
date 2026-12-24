@@ -81,6 +81,7 @@ describe('toggle delete', () => {
       const uri = 'file:///test.mdx'
       const document = TextDocument.create(uri, 'mdx', 1, testCase.input)
       const result = ls.commands.toggleDelete(document, testCase.range)
+      assert.ok(result)
       const updated = TextDocument.applyEdits(
         document,
         nonNull(result.changes)[uri]

@@ -67,7 +67,8 @@ In browsers with [`esm.sh`][esmsh]:
 * Lastly, provide editor integration by handling editor requests.
 
 ```js
-import {readdir} from 'node:fs/promises'
+import {readdir, readFile} from 'node:fs/promises'
+import {extname} from 'node:path'
 
 import {createLanguageService} from '@mdx-js/language-service'
 import {gfm} from 'micromark-extension-gfm'
@@ -87,6 +88,17 @@ const ls = createLanguageService({
       }))
     } catch {
       return []
+    }
+  },
+  async readFile(uri) {
+    try {
+      const content = await readFile(new URL(uri), 'utf8')
+      const ext = extname(uri)
+      const languageId = ext === 'mdx' ? 'mdx' : ext === 'md' ? 'markdown' : 'plaintext'
+      const version = 1
+      return TextDocument.create(uri, languageId, version, content)
+    } catch {
+      // Do nothing
     }
   }
 })
@@ -139,21 +151,23 @@ An LSP-based language service for MDX documents.
 
 * `commands` ([`MdxLanguageServiceCommands`][mdxlanguageservicecommands])
   — LSP-based [commands][lsp commands] to execute on a markdown document.
-* `provideCompletion(document: TextDocument, position: Position): CompletionItem[]`
+* `provideCompletion(document: TextDocument, position: Position): Promise<CompletionItem[]> | undefined`
   — Provide LSP [completions][lsp completion] for a text document at the given
   position.
-* `provideDefinition(document: TextDocument, position: Position): DefinitionLink[]`
+* `provideDefinition(document: TextDocument, position: Position): DefinitionLink[] | undefined`
   — Provide LSP [definitions][lsp definition] for a text document at the given
   position.
-* `provideDocumentLinks(document: TextDocument): DocumentLink[]`
+* `provideDocumentLinks(document: TextDocument): DocumentLink[] | undefined`
   — Provide LSP [document links][lsp document link] for a text document.
-* `provideFoldingRanges(document: TextDocument): FoldingRange[]`
+* `provideDocumentSymbol(document: TextDocument): DocumentSymbol[] | undefined`
+  — Provide LSP [document symbols][lsp document symbol] for a text document.
+* `provideFoldingRanges(document: TextDocument): FoldingRange[] | undefined`
   — Provide LSP [folding ranges][lsp folding range] for a text document at the
   given position.
 * `provideHover(document: TextDocument, position: Position): Hover | undefined`
   — Provide LSP [hover information][lsp hover] for a text document at the given
   position.
-* `provideReferences(document: TextDocument, position: Position): Location[]`
+* `provideReferences(document: TextDocument, position: Position): Location[] | undefined`
   — Provide LSP [references][lsp references] for a text document at the given
   position.
 * `setExtensions(extensions: Extension[]): undefined`
@@ -165,13 +179,13 @@ LSP-based [commands][lsp commands] to execute on a markdown document.
 
 #### Fields
 
-* `toggleDelete(document: TextDocument, range: Range): WorkspaceEdit`
+* `toggleDelete(document: TextDocument, range: Range): WorkspaceEdit | undefined`
   — Toggle GFM ~~delete~~ syntax.
-* `toggleEmphasis(document: TextDocument, range: Range): WorkspaceEdit`
+* `toggleEmphasis(document: TextDocument, range: Range): WorkspaceEdit | undefined`
   — Toggle markdown *emphasis* syntax.
-* `toggleInlineCode(document: TextDocument, range: Range): WorkspaceEdit`
+* `toggleInlineCode(document: TextDocument, range: Range): WorkspaceEdit | undefined`
   — Toggle markdown `inline code` syntax.
-* `toggleStrong(document: TextDocument, range: Range): WorkspaceEdit`
+* `toggleStrong(document: TextDocument, range: Range): WorkspaceEdit | undefined`
   — Toggle markdown **strong** syntax.
 
 ## Compatibility
@@ -306,6 +320,8 @@ Detailed changes for each release are documented in [CHANGELOG.md](./CHANGELOG.m
 [lsp definition]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition
 
 [lsp document link]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentLink
+
+[lsp document symbol]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_documentSymbol
 
 [lsp folding range]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_foldingRange
 

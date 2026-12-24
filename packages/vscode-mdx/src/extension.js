@@ -2,7 +2,11 @@
  * @import {FileEntry} from '@mdx-js/language-service'
  * @import {ExtensionAPI} from '@typescript/native/vscode'
  * @import {Disposable, ExtensionContext} from 'vscode'
- * @import {ExecuteCommandSignature, TextDocumentIdentifier} from 'vscode-languageclient';
+ * @import {
+ *   ExecuteCommandSignature,
+ *   TextDocumentIdentifier,
+ *   TextDocumentItem
+ * } from 'vscode-languageclient';
  */
 
 // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
@@ -133,6 +137,32 @@ export async function activate(context) {
           ),
         () => []
       )
+  )
+
+  client.onRequest(
+    'mdx/fs/readFile',
+
+    /**
+     * Read a directory in a workspace.
+     *
+     * @param {TextDocumentIdentifier} identifier
+     *   The identifier that represents the file content to read.
+     * @returns {Promise<TextDocumentItem | null>}
+     *   A text document item that includes the language ID and text content.
+     */
+    async ({uri}) => {
+      try {
+        const doc = await workspace.openTextDocument(Uri.parse(uri))
+        return {
+          languageId: doc.languageId,
+          text: doc.getText(),
+          uri: String(doc.uri),
+          version: doc.version
+        }
+      } catch {
+        return null
+      }
+    }
   )
 
   tryRestartServer()

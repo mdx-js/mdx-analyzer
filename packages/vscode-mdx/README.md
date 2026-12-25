@@ -81,7 +81,7 @@ Save the file to `syntaxes/mdx.mermaid.tmLanguage.json`.
 {
   "fileTypes": [],
   // This can be something else.
-  "scopeName": "mdx.mermaid.codeblock",
+  "scopeName": "source.mdx.mermaid.codeblock",
   "injectionSelector": "L:source.mdx",
   "patterns": [
     {
@@ -145,7 +145,7 @@ Replace `mermaid` with your actual language and remove comments.
     "grammars": [
       {
         // This must match the scopeName in the tmLanguage file.
-        "scopeName": "mdx.mermaid.codeblock",
+        "scopeName": "source.mdx.mermaid.codeblock",
         "path": "./syntaxes/mdx.mermaid.tmLanguage.json",
         "injectTo": [
           "source.mdx"

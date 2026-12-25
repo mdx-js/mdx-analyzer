@@ -40,6 +40,7 @@
     "vscode:prepublish": "rolldown --config"
   },
   "files": [
+    "CHANGELOG.md",
     "LICENSE",
     "assets",
     "dist",

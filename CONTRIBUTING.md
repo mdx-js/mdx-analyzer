@@ -79,7 +79,7 @@ bug or suggest a new feature before creating a pull request.
 
 MDX is a monorepo.
 All packages are in `packages/`.
-The `fixtures/` directory contains some workspaces that are used for testing
+The `examples/` directory contains some workspaces that are used for testing
 and debugging.
 
 ### Debug

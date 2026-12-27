@@ -1,7 +1,7 @@
 {
   "exclude": ["dist"],
   "extends": "../../tsconfig.base.json",
-  "references": [{"path": "../language-service/tsconfig.build.json"}],
+  "references": [{"path": "../language-server/tsconfig.build.json"}],
   "compilerOptions": {
     "noEmit": true
   }

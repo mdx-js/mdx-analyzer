@@ -2,7 +2,7 @@
 
 /**
  * @import {Extension} from 'micromark-util-types'
- * @import {TextDocumentIdentifier, TextDocumentItem} from 'vscode-languageserver'
+ * @import {TextDocumentIdentifier} from 'vscode-languageserver'
  */
 
 import {createLanguageService} from '@mdx-js/language-service'
@@ -24,6 +24,7 @@ import {
 import {TextDocument} from 'vscode-languageserver-textdocument'
 
 import pkg from '../package.json' with {type: 'json'}
+import * as request from './request.js'
 import {asRecord} from './utils.js'
 
 process.title = 'mdx-language-server'
@@ -31,10 +32,7 @@ process.title = 'mdx-language-server'
 const connection = createConnection()
 const ls = createLanguageService({
   readDirectory(uri) {
-    return connection.sendRequest(
-      'mdx/fs/readDirectory',
-      /** @satisfies {TextDocumentIdentifier} */ ({uri})
-    )
+    return connection.sendRequest(request.fs.readDirectory, {uri})
   },
   async readFile(uri) {
     const document = documents.get(uri)
@@ -42,11 +40,9 @@ const ls = createLanguageService({
       return document
     }
 
-    /** @type {TextDocumentItem | null} */
-    const textDocumentItem = await connection.sendRequest(
-      'mdx/fs/readFile',
-      /** @satisfies {TextDocumentIdentifier} */ ({uri})
-    )
+    const textDocumentItem = await connection.sendRequest(request.fs.readFile, {
+      uri
+    })
     if (textDocumentItem) {
       return TextDocument.create(
         textDocumentItem.uri,

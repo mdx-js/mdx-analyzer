@@ -2,14 +2,13 @@
  * @import {FileEntry} from '@mdx-js/language-service'
  * @import {ExtensionAPI} from '@typescript/native/vscode'
  * @import {Disposable, ExtensionContext} from 'vscode'
- * @import {
- *   ExecuteCommandSignature,
- *   TextDocumentIdentifier,
- * } from 'vscode-languageclient';
+ * @import {ExecuteCommandSignature} from 'vscode-languageclient';
  */
 
 // eslint-disable-next-line import-x/no-extraneous-dependencies, n/no-extraneous-import
 import pkg from '@mdx-js/content-mapper/package.json' with {type: 'json'}
+// eslint-disable-next-line import-x/no-extraneous-dependencies
+import * as mdx from '@mdx-js/language-server'
 import {
   extensions,
   FileType,
@@ -115,42 +114,24 @@ export async function activate(context) {
     }
   )
 
-  client.onRequest(
-    'mdx/fs/readDirectory',
-
-    /**
-     * Read a directory in a workspace.
-     *
-     * @param {TextDocumentIdentifier} identifier
-     *   The identifier that represents the directory to read.
-     */
-    ({uri}) =>
-      workspace.fs.readDirectory(Uri.parse(uri)).then(
-        (entries) =>
-          entries.map(
-            ([name, fileType]) =>
-              /** @satisfies {FileEntry} */ ({
-                name,
-                isDirectory: fileType === FileType.Directory
-              })
-          ),
-        () => []
-      )
+  client.onRequest(mdx.fs.readDirectory, ({uri}) =>
+    workspace.fs.readDirectory(Uri.parse(uri)).then(
+      (entries) =>
+        entries.map(
+          ([name, fileType]) =>
+            /** @satisfies {FileEntry} */ ({
+              name,
+              isDirectory: fileType === FileType.Directory
+            })
+        ),
+      () => []
+    )
   )
 
-  client.onRequest(
-    'mdx/fs/readFile',
-
-    /**
-     * Read a directory in a workspace.
-     *
-     * @param {TextDocumentIdentifier} identifier
-     *   The identifier that represents the file content to read.
-     */
-    ({uri}) =>
-      workspace
-        .openTextDocument(Uri.parse(uri))
-        .then(client.code2ProtocolConverter.asTextDocumentItem, () => null)
+  client.onRequest(mdx.fs.readFile, ({uri}) =>
+    workspace
+      .openTextDocument(Uri.parse(uri))
+      .then(client.code2ProtocolConverter.asTextDocumentItem, () => null)
   )
 
   tryRestartServer()

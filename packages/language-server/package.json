@@ -13,7 +13,10 @@
   "author": "Remco Haszing <remcohaszing@gmail.com>",
   "funding": "https://opencollective.com/unified",
   "license": "MIT",
-  "exports": "./lib/index.js",
+  "exports": {
+    "types": "./types/request.js",
+    "default": "./lib/request.js"
+  },
   "bin": {
     "mdx-language-server": "./lib/index.js"
   },

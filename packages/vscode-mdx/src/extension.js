@@ -5,7 +5,6 @@
  * @import {
  *   ExecuteCommandSignature,
  *   TextDocumentIdentifier,
- *   TextDocumentItem
  * } from 'vscode-languageclient';
  */
 
@@ -147,22 +146,11 @@ export async function activate(context) {
      *
      * @param {TextDocumentIdentifier} identifier
      *   The identifier that represents the file content to read.
-     * @returns {Promise<TextDocumentItem | null>}
-     *   A text document item that includes the language ID and text content.
      */
-    async ({uri}) => {
-      try {
-        const doc = await workspace.openTextDocument(Uri.parse(uri))
-        return {
-          languageId: doc.languageId,
-          text: doc.getText(),
-          uri: String(doc.uri),
-          version: doc.version
-        }
-      } catch {
-        return null
-      }
-    }
+    ({uri}) =>
+      workspace
+        .openTextDocument(Uri.parse(uri))
+        .then(client.code2ProtocolConverter.asTextDocumentItem, () => null)
   )
 
   tryRestartServer()

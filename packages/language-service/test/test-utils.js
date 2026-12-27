@@ -80,17 +80,21 @@ export function createTestService(files = {}) {
       return result
     },
     readFile(uri) {
-      const content = vol.readFileSync(new URL(uri), 'utf8')
-      if (!content) {
-        return
-      }
+      try {
+        const content = vol.readFileSync(new URL(uri), 'utf8')
+        if (!content) {
+          return
+        }
 
-      const languageId = uri.endsWith('.mdx')
-        ? 'mdx'
-        : uri.endsWith('.md')
-          ? 'markdown'
-          : 'plaintext'
-      return TextDocument.create(uri, languageId, 1, String(content))
+        const languageId = uri.endsWith('.mdx')
+          ? 'mdx'
+          : uri.endsWith('.md')
+            ? 'markdown'
+            : 'plaintext'
+        return TextDocument.create(uri, languageId, 1, String(content))
+      } catch {
+        // Do nothing
+      }
     }
   })
 }

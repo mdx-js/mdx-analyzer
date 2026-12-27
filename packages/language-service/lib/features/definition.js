@@ -2,6 +2,7 @@
  * @import {Event, Token} from 'micromark-util-types'
  * @import {DefinitionLink, Position, Range} from 'vscode-languageserver-types'
  * @import {TextDocument} from 'vscode-languageserver-textdocument';
+ * @import {LanguageServiceContext} from '../util/types.js';
  */
 
 import {
@@ -13,16 +14,18 @@ import {contains, toRange} from '../util/position.js'
 /**
  * Provide LSP definitions for a text document.
  *
+ * @param {LanguageServiceContext} context
+ *   Language service context.
  * @param {TextDocument} document
  *   The text document to provide definitions for.
  * @param {Event[]} events
  *   The text document parsed into micromark events.
  * @param {Position} position
  *   The LSP position of the cursor.
- * @returns {DefinitionLink[]}
+ * @returns {Promise<DefinitionLink[]>}
  *   LSP definitions at the cursor.
  */
-export function provideDefinition(document, events, position) {
+export async function provideDefinition(context, document, events, position) {
   const headings = createDocumentHeadings(document)
   const definitions = createDocumentDefinitions(document)
 
@@ -99,23 +102,63 @@ export function provideDefinition(document, events, position) {
   }
 
   const text = originSelectionText
+  const hashIndex = text.indexOf('#')
 
-  if (!text.startsWith('#')) {
+  if (hashIndex === -1) {
     return []
   }
 
-  const headingTokens = headings.result.get(text.slice(1))
+  if (hashIndex === 0) {
+    const headingTokens = headings.result.get(text.slice(1))
 
-  if (!headingTokens) {
+    if (!headingTokens) {
+      return []
+    }
+
+    return [
+      {
+        originSelectionRange,
+        targetUri: document.uri,
+        targetRange: toRange(headingTokens.heading),
+        targetSelectionRange: toRange(headingTokens.headingText)
+      }
+    ]
+  }
+
+  if (URL.canParse(text)) {
+    return []
+  }
+
+  const targetUrl = new URL(text, document.uri)
+  targetUrl.hash = ''
+  targetUrl.search = ''
+  const externalDocument = await context.readFile(String(targetUrl))
+
+  if (!externalDocument) {
+    return []
+  }
+
+  const externalEvents = context.parseDocument(externalDocument)
+  if (!externalEvents) {
+    return []
+  }
+
+  const externalHeadings = createDocumentHeadings(externalDocument)
+  externalHeadings.collectAll(externalEvents)
+
+  const hash = text.slice(hashIndex + 1)
+  const externalHeadingTokens = externalHeadings.result.get(hash)
+
+  if (!externalHeadingTokens) {
     return []
   }
 
   return [
     {
       originSelectionRange,
-      targetUri: document.uri,
-      targetRange: toRange(headingTokens.heading),
-      targetSelectionRange: toRange(headingTokens.headingText)
+      targetUri: externalDocument.uri,
+      targetRange: toRange(externalHeadingTokens.heading),
+      targetSelectionRange: toRange(externalHeadingTokens.headingText)
     }
   ]
 }

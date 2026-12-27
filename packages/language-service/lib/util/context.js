@@ -1,5 +1,5 @@
 /**
- * @import {Token} from 'micromark-util-types'
+ * @import {Event, Token} from 'micromark-util-types'
  * @import {TextDocument} from 'vscode-languageserver-textdocument';
  */
 
@@ -24,6 +24,8 @@ import {toRange} from './position.js'
  *   A map that maps a heading slug to its relevant tokens.
  * @property {(event: 'enter' | 'exit', token: Token) => undefined} collect
  *   Collect information about document headings.
+ * @property {(events: Event[]) => undefined} collectAll
+ *   Collect all events from a micromark event array.
  */
 
 /**
@@ -49,40 +51,45 @@ export function createDocumentHeadings(document) {
   /** @type {Token | undefined} */
   let headingToken
 
-  return {
-    result,
-    collect(event, token) {
-      if (event === 'exit') {
-        if (
-          token.type === 'atxHeadingText' ||
-          token.type === 'setextHeadingText'
-        ) {
-          const slug = slugger.slug(nonNull(headingText))
-          result.set(slug, {
-            heading: nonNull(headingToken),
-            headingText: nonNull(headingTextToken)
-          })
-          headingText = undefined
-        }
-        return
-      }
-
-      if (token.type === 'atxHeading' || token.type === 'setextHeading') {
-        headingToken = token
-        return
-      }
-
+  /** @type {DocumentHeadings['collect']} */
+  function collect(event, token) {
+    if (event === 'exit') {
       if (
         token.type === 'atxHeadingText' ||
         token.type === 'setextHeadingText'
       ) {
-        headingTextToken = token
-        headingText = ''
-        return
+        const slug = slugger.slug(nonNull(headingText))
+        result.set(slug, {
+          heading: nonNull(headingToken),
+          headingText: nonNull(headingTextToken)
+        })
+        headingText = undefined
       }
+      return
+    }
 
-      if (token.type === 'data' && headingText != null) {
-        headingText += document.getText(toRange(token))
+    if (token.type === 'atxHeading' || token.type === 'setextHeading') {
+      headingToken = token
+      return
+    }
+
+    if (token.type === 'atxHeadingText' || token.type === 'setextHeadingText') {
+      headingTextToken = token
+      headingText = ''
+      return
+    }
+
+    if (token.type === 'data' && headingText != null) {
+      headingText += document.getText(toRange(token))
+    }
+  }
+
+  return {
+    result,
+    collect,
+    collectAll(events) {
+      for (const [event, token] of events) {
+        collect(event, token)
       }
     }
   }

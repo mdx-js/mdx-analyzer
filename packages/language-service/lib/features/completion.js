@@ -103,9 +103,7 @@ function getExternalDocumentCompletions(context, document, path, range) {
   }
 
   const headings = createDocumentHeadings(document)
-  for (const [event, token] of events) {
-    headings.collect(event, token)
-  }
+  headings.collectAll(events)
 
   return Array.from(headings.result, ([key, heading]) => {
     const newText = `${path}#${key}`

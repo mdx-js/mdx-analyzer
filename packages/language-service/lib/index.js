@@ -83,7 +83,7 @@ import {parseDocument} from './util/micromark.js'
  *   Provide LSP
  *   [completions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_completion)
  *   for a text document at the given position.
- * @property {(document: TextDocument, position: Position) => DefinitionLink[] | undefined}
+ * @property {(document: TextDocument, position: Position) => Promise<DefinitionLink[]> | undefined}
  *     provideDefinition
  *   Provide LSP
  *   [definitions](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#textDocument_definition)
@@ -211,7 +211,7 @@ export function createLanguageService(options) {
       toggleStrong: withEvents(toggleStrong)
     },
     provideCompletion: withEvents(withContext(provideCompletion)),
-    provideDefinition: withEvents(provideDefinition),
+    provideDefinition: withEvents(withContext(provideDefinition)),
     provideDocumentLinks: withEvents(provideDocumentLinks),
     provideDocumentSymbol: withEvents(provideDocumentSymbol),
     provideFoldingRanges: withEvents(provideFoldingRanges),

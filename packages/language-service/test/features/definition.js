@@ -4,7 +4,7 @@ import {describe, test} from 'node:test'
 import {create, createTestService} from '../test-utils.js'
 
 describe('link reference', () => {
-  test('one', () => {
+  test('one', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example][example.com]',
@@ -12,7 +12,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 0,
       character: 15
     })
@@ -36,7 +36,7 @@ describe('link reference', () => {
     ])
   })
 
-  test('first entry matches on conflict', () => {
+  test('first entry matches on conflict', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
@@ -46,7 +46,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -70,7 +70,7 @@ describe('link reference', () => {
     ])
   })
 
-  test('implicit', () => {
+  test('implicit', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]',
@@ -78,7 +78,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 0,
       character: 10
     })
@@ -102,7 +102,7 @@ describe('link reference', () => {
     ])
   })
 
-  test('before', () => {
+  test('before', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '',
@@ -111,7 +111,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 0,
       character: 0
     })
@@ -119,7 +119,7 @@ describe('link reference', () => {
     assert.deepEqual(result, [])
   })
 
-  test('after', () => {
+  test('after', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example][example.com]',
@@ -127,7 +127,7 @@ describe('link reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 1,
       character: 0
     })
@@ -137,7 +137,7 @@ describe('link reference', () => {
 })
 
 describe('image reference', () => {
-  test('one', () => {
+  test('one', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '![][yoshi]',
@@ -145,7 +145,7 @@ describe('image reference', () => {
       '[yoshi]: https://image.example/yoshi.png'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 0,
       character: 5
     })
@@ -169,7 +169,7 @@ describe('image reference', () => {
     ])
   })
 
-  test('first entry matches on conflict', () => {
+  test('first entry matches on conflict', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '[example.com]: https://example.com',
@@ -179,7 +179,7 @@ describe('image reference', () => {
       '[example.com]: https://example.com'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -205,7 +205,7 @@ describe('image reference', () => {
 })
 
 describe('heading', () => {
-  test('hash link supports ATX', () => {
+  test('hash link supports ATX', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading A',
@@ -213,7 +213,7 @@ describe('heading', () => {
       '[heading](#heading-a)'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 2,
       character: 15
     })
@@ -237,7 +237,7 @@ describe('heading', () => {
     ])
   })
 
-  test('hash link supports setext', () => {
+  test('hash link supports setext', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       'Heading A',
@@ -246,7 +246,7 @@ describe('heading', () => {
       '[heading](#heading-a)'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 3,
       character: 15
     })
@@ -270,7 +270,7 @@ describe('heading', () => {
     ])
   })
 
-  test('hash link leads to first', () => {
+  test('hash link leads to first', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading',
@@ -279,7 +279,7 @@ describe('heading', () => {
       '[heading](#heading)'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 3,
       character: 15
     })
@@ -303,7 +303,7 @@ describe('heading', () => {
     ])
   })
 
-  test('hash link increments', () => {
+  test('hash link increments', async () => {
     const ls = createTestService()
     const document = create('file:///test.mdx', [
       '# Heading',
@@ -312,7 +312,7 @@ describe('heading', () => {
       '[heading](#heading-1)'
     ])
 
-    const result = ls.provideDefinition(document, {
+    const result = await ls.provideDefinition(document, {
       line: 3,
       character: 15
     })
@@ -334,5 +334,91 @@ describe('heading', () => {
         targetUri: 'file:///test.mdx'
       }
     ])
+  })
+
+  test('external hash link', async () => {
+    const ls = createTestService({
+      '/external.md': '# Heading'
+    })
+    const document = create('file:///test.mdx', [
+      '# Heading A',
+      '',
+      '[heading](./external.md#heading)'
+    ])
+
+    const result = await ls.provideDefinition(document, {
+      line: 2,
+      character: 15
+    })
+
+    assert.deepEqual(result, [
+      {
+        originSelectionRange: {
+          end: {character: 31, line: 2},
+          start: {character: 10, line: 2}
+        },
+        targetRange: {
+          end: {character: 9, line: 0},
+          start: {character: 0, line: 0}
+        },
+        targetSelectionRange: {
+          end: {character: 9, line: 0},
+          start: {character: 2, line: 0}
+        },
+        targetUri: 'file:///external.md'
+      }
+    ])
+  })
+
+  test('external invalid heading', async () => {
+    const ls = createTestService({
+      '/external.md': '# Heading'
+    })
+    const document = create('file:///test.mdx', [
+      '# Heading A',
+      '',
+      '[heading](./external.md#invalid)'
+    ])
+
+    const result = await ls.provideDefinition(document, {
+      line: 2,
+      character: 15
+    })
+
+    assert.deepEqual(result, [])
+  })
+
+  test('external non-existent', async () => {
+    const ls = createTestService()
+    const document = create('file:///test.mdx', [
+      '# Heading A',
+      '',
+      '[heading](./external.md#heading)'
+    ])
+
+    const result = await ls.provideDefinition(document, {
+      line: 2,
+      character: 15
+    })
+
+    assert.deepEqual(result, [])
+  })
+
+  test('external non-markdown', async () => {
+    const ls = createTestService({
+      '/external.js': ''
+    })
+    const document = create('file:///test.mdx', [
+      '# Heading A',
+      '',
+      '[heading](./external.js#heading)'
+    ])
+
+    const result = await ls.provideDefinition(document, {
+      line: 2,
+      character: 15
+    })
+
+    assert.deepEqual(result, [])
   })
 })

@@ -49,7 +49,7 @@
     "language-configuration.json"
   ],
   "devDependencies": {
-    "@mdx-js/language-server": "^0.8.0",
+    "@mdx-js/language-server": "^0.9.0",
     "@types/node": "^26.0.0",
     "@types/vscode": "^1.82.0",
     "@vscode/vsce": "^4.0.0",

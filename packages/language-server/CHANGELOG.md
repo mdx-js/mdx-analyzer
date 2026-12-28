@@ -1,5 +1,16 @@
 # @mdx-js/language-server
 
+## 0.9.0
+
+### Minor Changes
+
+- [`2003c96`](https://github.com/mdx-js/mdx-analyzer/commit/2003c966bb07d5fbd5fd4e7b1ff581fc85462a6f) - The package export now exposes the request types. It no longer points to the language server binary.
+
+### Patch Changes
+
+- Updated dependencies [[`e353af0`](https://github.com/mdx-js/mdx-analyzer/commit/e353af0283e463be00e1e6a3b3f5d71c10093649), [`e353af0`](https://github.com/mdx-js/mdx-analyzer/commit/e353af0283e463be00e1e6a3b3f5d71c10093649)]:
+  - @mdx-js/language-service@0.10.0
+
 ## 0.8.0
 
 ### Minor Changes

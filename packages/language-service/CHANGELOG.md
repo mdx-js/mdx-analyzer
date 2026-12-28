@@ -1,5 +1,15 @@
 # @mdx-js/language-service
 
+## 0.10.0
+
+### Minor Changes
+
+- [`e353af0`](https://github.com/mdx-js/mdx-analyzer/commit/e353af0283e463be00e1e6a3b3f5d71c10093649) - Make `provideDefinition` asynchronous.
+
+### Patch Changes
+
+- [`e353af0`](https://github.com/mdx-js/mdx-analyzer/commit/e353af0283e463be00e1e6a3b3f5d71c10093649) - Add definitions for headings in external markdown or MDX files.
+
 ## 0.9.0
 
 ### Minor Changes

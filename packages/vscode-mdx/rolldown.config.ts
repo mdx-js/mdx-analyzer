@@ -10,7 +10,7 @@ export default defineConfig({
   input: {
     extension: './src/extension.js',
     'mdx-content-mapper': '@mdx-js/content-mapper/lib/server.js',
-    'mdx-language-server': '@mdx-js/language-server',
+    'mdx-language-server': '.bin/mdx-language-server',
     'remark-frontmatter': './src/remark-frontmatter.js',
     'remark-gfm': './src/remark-gfm.js'
   }
